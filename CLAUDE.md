@@ -15,7 +15,7 @@ index.html          casca: topo com busca, menu lateral, conteúdo, painel de ti
 css/style.css       tema (variáveis no :root; --link = azul dos links da wiki)
 js/config.js        URL remota de atualização (REMOTE_BASE_URL)
 data/data.js        categorias, temporada, cozinha, tabelas (fallback offline) -> window.SOT_DATA
-data/wiki-*.js      artigos da wiki -> SOT_DATA.articles (formato no topo de wiki-mundo.js)
+data/wiki-*.js      artigos da wiki -> SOT_DATA.articles (formato no topo de wiki-mundo.js; wiki-ficha.js = ficha técnica)
 js/updater.js       baixa remote/manifest.json e mescla em SOT_DATA (com cache)
 js/timers.js        timers de cozinha (vários ao mesmo tempo, beep via WebAudio; lista + painel fixo)
 js/app.js           rotas (#/, #/c/cat/sub, #/w/artigo, #/cozinha, #/temporada), wiki, busca
@@ -26,16 +26,19 @@ remote/             arquivos publicados na internet (GitHub raw)
 
 ## Wiki
 - Artigo novo = objeto em `data/wiki-*.js` com `id`, `cat`, `sub`, `title`, `img`, `summary`, `info`, `body`, `tips`, `related`, `src`.
-- Links no texto: `[[id]]` ou `[[id|texto]]` (azul). `**negrito**`. Link para artigo inexistente vira texto puro.
+- Links no texto: `[[id]]` ou `[[id|texto]]` (azul). `[[c-<categoria>]]` aponta para um catálogo. `**negrito**`. Link para artigo inexistente vira texto puro.
+- Campo `specs` ([["Rótulo","Valor"]]) mostra a caixa "📐 Ficha técnica" no artigo. A categoria `ficha` (data/wiki-ficha.js) junta os números do jogo.
+- `#/temporada/<id>` abre a Temporada já na descrição da recompensa `<id>` (a busca usa isso).
 - Imagem nova: rode `tools/baixar-imagens.py` com um spec.json e use o id como `img`.
 - Depois de mexer nos dados, valide os links (todo `[[id]]` e `related` precisa existir) e as imagens (`assets/img/<img>.webp`).
 
 ## Sistema de atualização online
 1. `data/data.js` carrega primeiro (sempre funciona).
 2. `updater.js` aplica o cache do `localStorage`, depois busca `REMOTE_BASE_URL + manifest.json`.
-3. O manifest lista arquivos por chave: `{"files": {"season": "season.json"}}`. Cada arquivo **substitui** `SOT_DATA[chave]`.
-4. Checa de novo a cada `AUTO_REFRESH_MIN` minutos e quando o usuário toca no indicador "● atualizado".
-5. Para publicar dados novos: editar `remote/*.json`, **subir a versão no manifest**, dar push.
+3. O manifest lista arquivos por chave: `{"files": {"season": "season.json", "passItems": "pass-items.json"}}`. Cada arquivo **substitui** `SOT_DATA[chave]`.
+4. **Proteção:** o manifest tem `dataVersion` (AAAAMMDDnn). Se for menor que `SOT_DATA.meta.dataVersion` (em `data/data.js`), os dados online e o cache são ignorados, para uma versão velha nunca apagar conteúdo novo.
+5. Checa de novo a cada `AUTO_REFRESH_MIN` minutos e quando o usuário toca no indicador "● atualizado".
+6. Para publicar dados novos: editar `data/data.js`, regenerar `remote/season.json` e `remote/pass-items.json` a partir dele (script node de 3 linhas, ver CONTEXTO.md), **subir `version` e `dataVersion`** no manifest (e o `meta.dataVersion` igual), dar push.
 
 ## Convenções de dados
 - `conf: "verificar"` = não conferido em fonte confiável; a UI mostra a etiqueta "verificar".
@@ -44,7 +47,7 @@ remote/             arquivos publicados na internet (GitHub raw)
 
 ## Roadmap (próximos passos)
 1. **Publicado** em https://nyckz.github.io/sot-guia/ (repo `Nyckz/sot-guia`, Pages na branch `main`, raiz). Publicar = commit + push; o Pages atualiza em ~1 min. Falta testar no overlay da Steam.
-2. **Passe da temporada completo** (Temporada 22 desde 10/12/2026): preencher `remote/season.json` com todos os 50 níveis (free + premium), nome, tipo e imagem opcional. Fazer a tela de Temporada mostrar a trilha em grade com filtro free/premium.
+2. **Passe da temporada**: feito (50 níveis em `season.pass.levels`, descrições em `passItems`). Na próxima temporada, trocar níveis, itens e imagens `r-*`.
 3. **Automação**: GitHub Action agendada (ex.: diária) com script Node que consulta a API MediaWiki da wiki (`https://seaofthieves.wiki.gg/api.php`) e regenera `remote/*.json` + versão do manifest. Validar o JSON antes do commit.
 4. **Ilhas**: hoje são 15 artigos. Importar a lista completa (todas as ilhas, forts, seaposts) com região e coordenada do mapa (ex.: "F7"); adicionar mapa SVG simples clicável por grade.
 5. **Tesouros**: preencher valores base em ouro e calculadora com multiplicador de grau de emissário.

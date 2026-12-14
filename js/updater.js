@@ -7,6 +7,9 @@
   const cfg = window.SOT_CONFIG || {};
   const listeners = [];
   const state = { status: "local", lastCheck: null, remoteVersion: null, error: null };
+  // dados online mais velhos que os do próprio site não podem apagar conteúdo novo
+  const localData = Number(((window.SOT_DATA || {}).meta || {}).dataVersion) || 0;
+  const fresh = v => (Number(v) || 0) >= localData;
 
   function store(key, val) {
     try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* storage indisponível */ }
@@ -37,17 +40,19 @@
     state.status = "checando"; emit();
     try {
       const manifest = await fetchJSON(base + "manifest.json");
-      const payload = {};
-      const files = manifest.files || {};
-      await Promise.all(Object.entries(files).map(async ([key, file]) => {
-        payload[key] = await fetchJSON(base + file);
-      }));
-      merge(payload);
       state.status = "online";
       state.remoteVersion = manifest.version || null;
       state.error = null;
       state.lastCheck = new Date().toISOString();
-      store(cfg.CACHE_KEY, { version: state.remoteVersion, at: state.lastCheck, payload });
+      if (fresh(manifest.dataVersion)) {
+        const payload = {};
+        const files = manifest.files || {};
+        await Promise.all(Object.entries(files).map(async ([key, file]) => {
+          payload[key] = await fetchJSON(base + file);
+        }));
+        merge(payload);
+        store(cfg.CACHE_KEY, { version: state.remoteVersion, dataVersion: manifest.dataVersion, at: state.lastCheck, payload });
+      }
     } catch (e) {
       state.status = state.remoteVersion ? "cache" : "local";
       state.error = String(e.message || e);
@@ -58,7 +63,7 @@
 
   // aplica cache antes de tudo, para abrir rápido
   const cached = load(cfg.CACHE_KEY);
-  if (cached && cached.payload) {
+  if (cached && cached.payload && fresh(cached.dataVersion)) {
     merge(cached.payload);
     state.status = "cache";
     state.remoteVersion = cached.version;

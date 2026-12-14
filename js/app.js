@@ -29,12 +29,14 @@
     .sort((a, b) => (a.order || 0) - (b.order || 0)); // sort estável: sem "order", vale a ordem dos dados
 
   /* ---------- texto rico: [[id|rótulo]] e **negrito** ---------- */
-  function href(id) { return TOOLS[id] ? `#/${id}` : `#/w/${id}`; }
-  function label(id) { return TOOLS[id] ? TOOLS[id].name : (art(id) ? art(id).title : id); }
+  // [[c-<categoria>]] aponta para o catálogo da categoria
+  const catLink = id => id.startsWith("c-") ? cat(id.slice(2)) : null;
+  function href(id) { return TOOLS[id] ? `#/${id}` : catLink(id) ? `#/c/${id.slice(2)}` : `#/w/${id}`; }
+  function label(id) { return TOOLS[id] ? TOOLS[id].name : catLink(id) ? catLink(id).name : (art(id) ? art(id).title : id); }
   function rich(text) {
     return esc(text)
       .replace(/\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g, (m, id, lbl) =>
-        (TOOLS[id] || art(id)) ? `<a class="wl" href="${href(id)}">${lbl || esc(label(id))}</a>` : (lbl || esc(id)))
+        (TOOLS[id] || catLink(id) || art(id)) ? `<a class="wl" href="${href(id)}">${lbl || esc(label(id))}</a>` : (lbl || esc(id)))
       .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
   }
   // versão sem links (para dentro de cards, que já são links, e para a busca)
@@ -237,6 +239,9 @@
             ${a.start && a.end ? (() => { const st = evStatus(a.start, a.end); return `<p class="evstate"><span class="tag st-${st.k}">${esc(st.label)}</span></p>`; })() : ""}
           </aside>` : ""}
           <p class="lead">${rich(a.summary)}</p>
+          ${(a.specs || []).length ? `<section class="specbox"><h2>📐 Ficha técnica</h2>
+            <div class="tablewrap"><table class="table"><tbody>${a.specs.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${rich(v)}</td></tr>`).join("")}</tbody></table></div>
+            ${a.cat !== "ficha" ? `<p class="small muted">Mais números na <a class="wl" href="#/c/ficha">Ficha técnica</a>.</p>` : ""}</section>` : ""}
           ${(a.body || []).map(section).join("")}
           ${tipsBox(a.tips)}
           ${nav}
@@ -252,6 +257,11 @@
       return `
         ${crumbs([{ name: "Temporada" }])}
         <h1>🏴 ${esc(s.name)} <small class="muted">patch ${esc(s.patch)}</small></h1>
+        <div class="chips">
+          <button class="chip" data-goto="calendario">📅 Eventos ↓</button>
+          <button class="chip" data-goto="pass">🎖️ Passe (50 níveis) ↓</button>
+          <button class="chip" data-goto="rewards">📜 Recompensas em detalhe ↓</button>
+        </div>
         <div class="panel season-panel big">
           ${thumb(s.img)}
           <div class="pbody">
@@ -261,7 +271,7 @@
           </div>
         </div>
         <div class="panel"><h2>Destaques</h2><ul>${(s.highlights || []).map(h => `<li>${rich(h)}</li>`).join("")}</ul></div>
-        <div class="panel">
+        <div class="panel" id="calendario">
           <h2>Calendário de eventos</h2>
           <ul class="timeline">${evs.map(e => `
             <li class="st-${e.st.k}"><span class="when">${fmtDate(e.start)} – ${fmtDate(e.end)}</span>
@@ -269,15 +279,9 @@
             <span class="tag st-${e.st.k}">${esc(e.st.label)}</span>${e.desc ? `<p class="muted">${rich(e.desc)}</p>` : ""}</li>`).join("")}
           </ul>
         </div>
-        <div class="panel">
-          <h2>Passe da temporada</h2>
-          <p>${esc(s.passLevels)} níveis, progressão por Renome. Trilha paga: <b>${esc(s.premiumName)}</b>${s.premiumPrice ? ` (${esc(s.premiumPrice)})` : ""}.</p>
-          <div class="tablewrap"><table class="table"><thead><tr><th>Nível</th><th>Trilha</th><th>Recompensa</th></tr></thead><tbody>
-          ${(s.rewards || []).map(r => `<tr><td>${r.level ?? "—"}</td><td><span class="tag ${r.track === "premium" ? "gold" : ""}">${esc(r.track)}</span></td><td>${esc(r.name)} ${confTag(r.conf)}</td></tr>`).join("")}
-          </tbody></table></div>
-          <p class="muted small">A lista completa de recompensas chega pelo sistema de atualização (remote/season.json).</p>
-        </div>
-        ${tipsBox(["Renome sobe com os Deeds da temporada: faça os semanais primeiro.", "Eventos com data marcada costumam dar Renome extra."])}
+        ${passView(s)}
+        ${tipsBox(["Renome sobe com os Deeds da temporada: faça os semanais primeiro.", "Eventos com data marcada costumam dar Renome extra.",
+          "Nos níveis de escolha, pegue o que vale mais na Emporium (o valor aparece em cada recompensa), a não ser que você queira algo específico."])}
         ${(s.sources || []).length ? `<p class="sources">Fontes: ${s.sources.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\//, ""))}</a>`).join(", ")}</p>` : ""}`;
     },
 
@@ -329,6 +333,99 @@
       ${tipsBox(d.treasureTips)}`;
   }
 
+  /* ---------- passe da temporada: trilha de níveis + descrição de cada recompensa ---------- */
+  const TRACK = { free: "grátis", premium: "premium" };
+  const LV_KEY = "sotguia.passLevel";
+  function myLevel() { try { return Number(localStorage.getItem(LV_KEY)) || 0; } catch (e) { return 0; } }
+  const passItem = id => (D().passItems || {})[id];
+  const itemName = (id, n) => { const it = passItem(id); return (n ? n + " " : "") + (it ? it.name : id); };
+
+  function passView(s) {
+    const p = s.pass;
+    if (!p || !(p.levels || []).length) return `<div class="panel"><h2>Passe da temporada</h2><p class="muted">As recompensas ainda não foram cadastradas.</p></div>`;
+    const lv = myLevel();
+    // em quais níveis cada recompensa aparece e em qual trilha
+    const where = {};
+    p.levels.forEach(l => l.ids.forEach(id => { (where[id] = where[id] || { lvs: [], t: l.t }).lvs.push(l.lv); }));
+
+    const opt = (id, l) => {
+      const it = passItem(id) || { name: id };
+      return `<button class="opt" data-goto="rw-${esc(id)}" title="Ver a descrição">
+        ${thumb(it.img, it.imgFit)}<span>${esc(l.n ? l.n + " " + it.name : it.name)}</span><i aria-hidden="true">↓</i></button>`;
+    };
+    const card = l => `
+      <div class="lvl t-${esc(l.t)}${l.star ? " star" : ""}${lv >= l.lv ? " got" : ""}" id="lv-${l.lv}" data-t="${esc(l.t)}">
+        <div class="lvl-head"><b>Nível ${l.lv}</b><span class="tag ${l.t === "premium" ? "gold" : "free"}">${TRACK[l.t] || esc(l.t)}</span></div>
+        ${l.ids.length > 1 ? `<div class="lvl-choose">Escolha 1 de ${l.ids.length}${l.note ? " · " + esc(l.note) : ""}</div>` : l.star ? `<div class="lvl-choose">⭐ Prêmio final</div>` : ""}
+        <div class="opts">${l.ids.map(id => opt(id, l)).join("")}</div>
+      </div>`;
+    const sets = [];
+    for (let i = 0; i < p.levels.length; i += 5) sets.push(p.levels.slice(i, i + 5));
+
+    // descrição detalhada, agrupada
+    const ids = Object.keys(where);
+    const groups = [
+      { h: "💰 Moedas", f: id => (passItem(id) || {}).kind === "moeda" },
+      { h: "🗺️ Viagens à escolha (grátis)", f: id => (passItem(id) || {}).kind === "viagem" },
+      { h: "⛵ Conjunto Forked Tongue (premium)", f: id => where[id].t === "premium" && (passItem(id) || {}).kind !== "moeda" },
+      { h: "🎁 Cosméticos à escolha (grátis)", f: id => where[id].t === "free" && !["moeda", "viagem"].includes((passItem(id) || {}).kind) && !p.levels.some(l => l.star && l.ids.includes(id)) },
+      { h: "⭐ Prêmio final", f: id => p.levels.some(l => l.star && l.ids.includes(id)) }
+    ];
+    const detail = id => {
+      const it = passItem(id) || { name: id }, w = where[id];
+      return `<article class="rw" id="rw-${esc(id)}">
+        <div class="rw-img">${thumb(it.img, it.imgFit || (it.kind === "viagem" ? "" : "contain"))}</div>
+        <div class="rw-body">
+          <h3>${esc(it.name)}${it.pt ? ` <small>${esc(it.pt)}</small>` : ""}</h3>
+          <div class="rw-tags">
+            <span class="tag ${w.t === "premium" ? "gold" : "free"}">${TRACK[w.t]}</span>
+            ${it.type ? `<span class="tag">${plain(it.type)}</span>` : ""}
+            ${it.set ? `<span class="tag">conjunto ${esc(it.set)}</span>` : ""}
+            ${it.value ? `<span class="tag">vale ${esc(it.value)} AC na Emporium</span>` : ""}
+          </div>
+          ${it.quote ? `<blockquote>“${esc(it.quote)}”<small>descrição do jogo</small></blockquote>` : ""}
+          ${it.desc ? `<p>${rich(it.desc)}</p>` : ""}
+          ${(it.info || []).length ? `<dl class="rw-info">${it.info.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${rich(v)}</dd>`).join("")}</dl>` : ""}
+          <div class="rw-lvls">Aparece no${w.lvs.length > 1 ? "s níveis" : " nível"} ${w.lvs.map(n => `<button class="chip small" data-goto="lv-${n}">↑ ${n}</button>`).join("")}</div>
+        </div>
+      </article>`;
+    };
+
+    return `
+      <div class="panel pass" id="pass">
+        <div class="row-between"><h2>🎖️ Passe da temporada · ${esc(s.passLevels || p.levels.length)} níveis</h2>
+          <label class="mylv">Meu nível <input type="number" id="mylv" min="0" max="${p.levels.length}" value="${lv || ""}" placeholder="0" inputmode="numeric"></label></div>
+        <ul class="passinfo">${(p.summary || []).map(t => `<li>${rich(t)}</li>`).join("")}</ul>
+        <div class="passtot">
+          <div><b>${p.totals ? esc(p.totals.doubloons) : "—"}</b><small>Doubloons grátis</small></div>
+          <div><b>${p.totals ? esc(p.totals.ancientCoins) : "—"}</b><small>Ancient Coins (premium)</small></div>
+          <div><b>${esc(s.premiumPrice || "—")}</b><small>preço do premium</small></div>
+        </div>
+        <div class="chips passfilter" role="group" aria-label="Filtrar trilha">
+          <button class="chip active" data-pf="all">Todas</button>
+          <button class="chip" data-pf="free">Só grátis</button>
+          <button class="chip" data-pf="premium">Só premium</button>
+        </div>
+        <p class="muted small">Toque numa recompensa para descer até a explicação dela.</p>
+        <div class="track" data-filter="all">
+          ${sets.map((set, i) => `<h3 class="setname">Conjunto ${i + 1} <small class="muted">níveis ${set[0].lv}–${set[set.length - 1].lv}</small></h3>
+            <div class="lvls">${set.map(card).join("")}</div>`).join("")}
+        </div>
+      </div>
+      <div class="panel" id="rewards">
+        <h2>📜 Recompensas em detalhe</h2>
+        <p class="muted small">O texto entre aspas é a descrição do item no jogo, traduzida. O valor em AC é quanto o item custa na Pirate Emporium, para comparar as escolhas.</p>
+        ${groups.map(g => { const list = ids.filter(g.f); return list.length ? `<h3 class="sect">${g.h}</h3>${list.map(detail).join("")}` : ""; }).join("")}
+      </div>`;
+  }
+
+  function goTo(id, instant) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.scrollIntoView({ behavior: instant ? "auto" : "smooth", block: "start" });
+    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+  }
+
   /* ---------- lista filtrável das categorias ---------- */
   function drawCatList() {
     const box = $("#cat-list");
@@ -360,6 +457,9 @@
       if (score) res.push({ a, score });
     }
     for (const [id, t] of Object.entries(TOOLS)) if (norm(t.name).includes(q)) res.push({ tool: id, score: 4 });
+    for (const [id, it] of Object.entries(D().passItems || {})) {
+      if (norm(it.name).includes(q) || norm(it.pt).includes(q)) res.push({ reward: id, it, score: 1.5 });
+    }
     return res.sort((x, y) => y.score - x.score).slice(0, 8);
   }
   function wireSearch() {
@@ -371,6 +471,8 @@
       if (!input.value.trim()) return close();
       box.innerHTML = results.length ? results.map((r, i) => r.tool
         ? `<a href="#/${r.tool}" class="${i ? "" : "first"}"><span class="qi">${TOOLS[r.tool].icon}</span><span><b>${esc(TOOLS[r.tool].name)}</b><small>Ferramenta</small></span></a>`
+        : r.reward
+        ? `<a href="#/temporada/${esc(r.reward)}" class="${i ? "" : "first"}">${thumb(r.it.img, "contain")}<span><b>${esc(r.it.name)}</b><small>Passe da temporada${r.it.pt ? " · " + esc(r.it.pt) : ""}</small></span></a>`
         : `<a href="#/w/${esc(r.a.id)}" class="${i ? "" : "first"}">${thumb(r.a.img, r.a.imgFit)}<span><b>${esc(r.a.title)}</b><small>${esc((cat(r.a.cat) || {}).name || "")}${r.a.pt && r.a.pt !== r.a.title ? " · " + esc(r.a.pt) : ""}</small></span></a>`).join("")
         : '<p class="muted">Nada encontrado.</p>';
       box.hidden = false;
@@ -379,7 +481,8 @@
     input.addEventListener("focus", draw);
     input.addEventListener("keydown", e => {
       if (e.key === "Enter" && results[0]) {
-        location.hash = results[0].tool ? "#/" + results[0].tool : "#/w/" + results[0].a.id;
+        const r0 = results[0];
+        location.hash = r0.tool ? "#/" + r0.tool : r0.reward ? "#/temporada/" + r0.reward : "#/w/" + r0.a.id;
         input.value = ""; close(); input.blur();
       }
       if (e.key === "Escape") { input.value = ""; close(); input.blur(); }
@@ -417,7 +520,7 @@
     if (!a) return { view: "home" };
     if (a === "c") return { view: "category", cat: b, sub: c };
     if (a === "w") return { view: "article", art: b };
-    if (TOOLS[a]) return { view: a };
+    if (TOOLS[a]) return { view: a, arg: b };
     return { view: "notFound" };
   }
 
@@ -437,6 +540,7 @@
     document.title = (a ? a.title : r.cat && cat(r.cat) ? cat(r.cat).name : TOOLS[r.view] ? TOOLS[r.view].name : "Início") + " · Guia do Pirata";
     document.body.classList.remove("nav-open");
     if (keepScroll !== true) window.scrollTo(0, 0);
+    if (r.arg && keepScroll !== true) setTimeout(() => goTo("rw-" + r.arg, true), 50); // #/temporada/<recompensa>
   }
 
   function wire() {
@@ -451,6 +555,18 @@
     if (clr) clr.addEventListener("click", () => window.SOT_TIMERS.clear());
     const cq = $("#cat-q");
     if (cq) { cq.addEventListener("input", drawCatList); drawCatList(); }
+    // passe: botões que descem até a descrição (e voltam para o nível)
+    main.querySelectorAll("[data-goto]").forEach(b => b.addEventListener("click", () => goTo(b.dataset.goto)));
+    main.querySelectorAll("[data-pf]").forEach(b => b.addEventListener("click", () => {
+      main.querySelectorAll("[data-pf]").forEach(x => x.classList.toggle("active", x === b));
+      $(".track", main).dataset.filter = b.dataset.pf;
+    }));
+    const ml = $("#mylv", main);
+    if (ml) ml.addEventListener("input", () => {
+      const n = Math.max(0, Math.min(Number(ml.max) || 50, Number(ml.value) || 0));
+      try { localStorage.setItem(LV_KEY, String(n)); } catch (e) { /* sem storage: só não lembra */ }
+      main.querySelectorAll(".lvl").forEach(c => c.classList.toggle("got", Number(c.id.slice(3)) <= n));
+    });
   }
 
   let shownVersion = null;

@@ -1,7 +1,9 @@
 {
-  "version": "2026.12.14-1",
+  "version": "2026.12.14-2",
   "updated": "2026-12-14",
+  "dataVersion": 2026121402,
   "files": {
-    "season": "season.json"
+    "season": "season.json",
+    "passItems": "pass-items.json"
   }
 }

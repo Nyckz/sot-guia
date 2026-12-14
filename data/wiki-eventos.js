@@ -22,6 +22,7 @@ window.SOT_DATA.articles = (window.SOT_DATA.articles || []).concat([
       ["Ondas", "~12 normais + 3 de chefes"],
       ["Sob demanda", "Raid Voyage “A Raid on a Skeleton Fort” (Captain's Table)"]
     ],
+    specs: [["Ao mesmo tempo", "1 Skeleton Fort por servidor"], ["Onde pode surgir", "Nas ilhas-fortaleza do mapa (ver [[servidor]])"]],
     body: [
       { h: "Como funciona", p: [
         "Só um evento mundial fica ativo por servidor. Quando a caveira aparece, os canhões do forte passam a ser operados por esqueletos e o cofre fica trancado. Perto do forte toca uma música própria do evento.",
@@ -124,6 +125,7 @@ window.SOT_DATA.articles = (window.SOT_DATA.articles || []).concat([
       ["Ondas", "3 ondas de 1–2 navios"],
       ["Sob demanda", "“A Battle with a Skeleton Fleet” (Captain's Table)"]
     ],
+    specs: [["Ao mesmo tempo", "1 evento mundial por servidor"], ["Nuvem some em", "~30 min se ninguém ativar"], ["Ondas", "3"], ["Navios por onda", "1–2"]],
     body: [
       { h: "Como funciona", p: [
         "O evento começa quando um navio entra na área da nuvem. Surgem três ondas de 1–2 [[skeleton-ship|navios esqueleto]], e a nuvem passa a soltar raios brancos de onde seriam os canhões.",
@@ -390,6 +392,7 @@ window.SOT_DATA.articles = (window.SOT_DATA.articles || []).concat([
       ["Tiros para matar", "Sloop 10–13 · Brig 15–18 · Galeão 30–32"],
       ["Loot", "4–6 carnes + 5–12 tesouros"]
     ],
+    specs: [["Balas para matar", "Sloop 10–13 · Brig 15–18 · Galeão 30–32"], ["Ancient Megalodon", "Vida escala com a tripulação"], ["Feared Redmaw", "~70 balas (sloop solo) · ~100 (dupla)"], ["Furos por mordida", "1 a 5, conforme o navio"]],
     body: [
       { h: "Como funciona", p: [
         "Começa com a música do Megalodon. Ele sobe do fundo atrás do navio e fica rondando. De vez em quando dá uma investida e morde o casco, abrindo de 1 a 5 furos dependendo do navio.",
@@ -428,6 +431,7 @@ window.SOT_DATA.articles = (window.SOT_DATA.articles || []).concat([
       ["Tentáculos", "Sloop 2–3 · Brig 5–6 · Galeão 7–8"],
       ["Loot", "1 carne + 1–2 tesouros por tentáculo"]
     ],
+    specs: [["Quantos por servidor", "1"], ["Quando pode aparecer", "Sem outro evento mundial ativo"], ["Onde", "Mar aberto, longe de ilhas"], ["Chance (servidor cheio)", "1 em 5 de ser o seu navio"], ["Tentáculos para ir embora", "Sloop 2–3 · Brig 5–6 · Galeão 7–8"], ["Carne cozida", "Cura 100% + regeneração"], ["Tempo de cozimento", "2 min (ver [[cozinha]])"]],
     body: [
       { h: "Quando aparece", p: [
         "Só aparece quando nenhum outro evento mundial está ativo, logo depois que um termina. Não tem nuvem. Tudo indica que ele prefere navios com muito tesouro, como quem acabou de fazer um [[skeleton-fort]] ou uma [[skeleton-fleet]]."
@@ -457,6 +461,7 @@ window.SOT_DATA.articles = (window.SOT_DATA.articles || []).concat([
       ["Como ver", "Nuvem escura enorme, visível de longe"],
       ["Exclusivo", "Stormfish (só no centro da tempestade)"]
     ],
+    specs: [["Quantas", "1, no mesmo lugar em todos os servidores"], ["Regiões", "Wilds, Ancient Isles, Shores of Plenty"], ["Nunca vai", "Devil's Roar"], ["Volta completa", "~250 dias do jogo (4 dias e 4 h reais)"]],
     body: [
       { h: "Como funciona", p: [
         "A borda é tempestade leve e o centro é tempestade pesada. Tem chuva, ondas altas, vento forte e raios que causam dano e incendeiam o navio.",
@@ -556,6 +561,7 @@ window.SOT_DATA.articles = (window.SOT_DATA.articles || []).concat([
     img: "volcanoes", imgCap: "Ícone de vulcão", imgFit: "contain",
     summary: "Na Devil's Roar, vulcões entram em erupção e jogam pedras de fogo no navio.",
     info: [["Tipo", "Perigo ambiental"], ["Onde", "Só na Devil's Roar"]],
+    specs: [["Erupção", "5 a 10 min"], ["Pausa entre erupções", "5 a 20 min"], ["Aviso", "Terremoto + fumaça preta"], ["Onde", "Só na Devil's Roar"]],
     body: [
       { h: "Perigos", list: [
         "Pedras vulcânicas que abrem furos e quebram leme, cabrestante e mastros.",
@@ -763,6 +769,7 @@ window.SOT_DATA.articles = (window.SOT_DATA.articles || []).concat([
     img: "ocean-crawlers", imgCap: "Tipos de Ocean Crawler",
     summary: "Criaturas do mar em vários tipos que atacam em ilhas, Shrines e Treasuries.",
     info: [["Tipo", "Inimigo"], ["Onde", "Ilhas, [[siren-shrines]], [[siren-treasuries]]"]],
+    specs: [["Eel-ectric", "150 de vida"], ["Hermit", "~175 de vida"], ["Crab", "~235 de vida"]],
     body: [
       { h: "Tipos", list: [
         "**Eel-ectric** (enguia): dá choque. Morrer para ela dá a chama branca do [[fort-of-the-damned]].",

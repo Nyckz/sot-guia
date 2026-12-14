@@ -179,6 +179,7 @@ window.SOT_DATA.articles = (window.SOT_DATA.articles || []).concat([
   { id: "ferry-of-the-damned", cat: "ilhas", sub: "outros", title: "Ferry of the Damned", pt: "Balsa dos Malditos", type: "Local especial",
     img: "ferry-of-the-damned", summary: "O barco do Ferryman, para onde todo pirata vai quando morre.",
     info: [["Tipo", "Local especial"], ["Como chegar", "Morrendo"]],
+    specs: [["Espera mínima (tripulação derrotada)", "Solo 15 s · dupla 19 s · trio 23 s · quarteto 25 s"], ["Armoury", "Sim: troque de arma antes de voltar"]],
     body: [{ h: "Para que serve", list: [
       "Pegar as Flames of Fate do [[fort-of-the-damned]]. A cor depende de como você morreu.",
       "Começar a lorota [[tt-fate-of-the-morningstar]]."
