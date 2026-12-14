@@ -1,0 +1,89 @@
+{
+  "number": 22,
+  "name": "Temporada 22",
+  "patch": "3.10.0",
+  "img": "season-22",
+  "start": "2026-12-10T10:00:00Z",
+  "endEstimate": "2027-03-11T10:00:00Z",
+  "endIsEstimate": true,
+  "passLevels": 50,
+  "premiumName": "Season Pass: Premium Tier",
+  "premiumPrice": "999 Ancient Coins",
+  "highlights": [
+    "Novo modo **Spotlight**: partidas curtas direto do menu, valendo Renome e Doubloons ([[spotlight-sailors-scrap]])",
+    "Mais opções nas Custom Seas",
+    "Passe de 50 níveis, progressão por Renome. Os níveis free somam 425 Doubloons",
+    "Premium Tier: 999 Ancient Coins, com Renome mais rápido. Até 10 níveis podem ser comprados por 150 cada"
+  ],
+  "events": [
+    {
+      "id": "spotlight-sailors-scrap",
+      "name": "Spotlight: Sailor's Scrap",
+      "start": "2026-12-10T10:00:00Z",
+      "end": "2026-12-17T10:00:00Z"
+    },
+    {
+      "id": "festival-of-giving-2026",
+      "name": "Festival of Giving",
+      "start": "2026-12-17T10:00:00Z",
+      "end": "2026-12-29T10:00:00Z"
+    },
+    {
+      "id": "emporium-extravaganza-2026",
+      "name": "Emporium Extravaganza",
+      "start": "2026-12-17T10:00:00Z",
+      "end": "2027-01-06T10:00:00Z"
+    },
+    {
+      "id": "last-ship-standing",
+      "name": "Last Ship Standing: Brigantines",
+      "start": "2026-12-22T10:00:00Z",
+      "end": "2026-12-29T10:00:00Z"
+    },
+    {
+      "id": "grogmanay-2026",
+      "name": "Grogmanay",
+      "start": "2026-12-29T10:00:00Z",
+      "end": "2027-01-04T10:00:00Z"
+    },
+    {
+      "id": "great-ancient-coin-caper",
+      "name": "Great Ancient Coin Caper",
+      "start": "2027-01-08T10:00:00Z",
+      "end": "2027-01-11T10:00:00Z"
+    },
+    {
+      "id": "bilge-rats-weekender",
+      "name": "Bilge Rats Weekender",
+      "start": "2027-01-15T10:00:00Z",
+      "end": "2027-01-18T10:00:00Z"
+    }
+  ],
+  "rewards": [
+    {
+      "level": 1,
+      "track": "free",
+      "name": "10 Doubloons",
+      "type": "moeda",
+      "conf": "ok"
+    },
+    {
+      "level": 2,
+      "track": "premium",
+      "name": "50 Ancient Coins",
+      "type": "moeda",
+      "conf": "ok"
+    },
+    {
+      "level": 4,
+      "track": "free",
+      "name": "Forked Tongue Flag",
+      "type": "cosmético",
+      "conf": "ok"
+    }
+  ],
+  "sources": [
+    "https://www.seaofthieves.com/season-22",
+    "https://seaofthieves.wiki.gg/wiki/Season_22"
+  ]
+}

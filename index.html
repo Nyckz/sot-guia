@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Guia do Pirata</title>
+  <meta name="description" content="Wiki de bolso do Sea of Thieves em português: eventos, lorotas, ilhas, facções, tesouros e timers de cozinha, para usar no overlay da Steam ou no celular.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <button id="menu" class="menu-btn" type="button" aria-label="Abrir menu">☰</button>
+    <a class="brand" href="#/" aria-label="Início">
+      <svg class="compass" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M16 4 L19 16 L16 28 L13 16 Z" fill="currentColor" opacity=".9"/>
+        <path d="M4 16 L16 13 L28 16 L16 19 Z" fill="currentColor" opacity=".45"/>
+      </svg>
+      <span>Guia do Pirata</span>
+    </a>
+    <div class="searchwrap">
+      <input id="q" class="search" type="search" placeholder="Buscar na wiki…  ( / )" autocomplete="off" aria-label="Buscar">
+      <div id="qres" class="qres" hidden></div>
+    </div>
+    <button id="sync" class="sync" type="button" title="Verificar atualizações"><i></i><span>dados locais</span></button>
+  </header>
+
+  <div class="layout">
+    <nav id="side" class="side" aria-label="Seções"></nav>
+    <main id="view" class="view"></main>
+  </div>
+  <div id="scrim" class="scrim"></div>
+
+  <aside id="dock" class="dock" aria-label="Timers de cozinha">
+    <div class="dock-head"><a href="#/cozinha">🍳 Timers</a><button id="dock-clear" class="icon-btn" type="button" title="Limpar todos">limpar</button></div>
+    <div id="dock-list"></div>
+  </aside>
+
+  <footer class="foot">
+    <svg class="waves" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 5 Q 7.5 0 15 5 T 30 5 T 45 5 T 60 5 T 75 5 T 90 5 T 105 5 T 120 5" fill="none" stroke="currentColor" stroke-width="1"/>
+    </svg>
+    <p>Projeto de fã, sem vínculo com a Rare ou a Microsoft. Textos baseados na <a href="https://seaofthieves.wiki.gg" target="_blank" rel="noopener">wiki da comunidade</a> (CC BY-NC-SA) e no site oficial. Imagens © Rare Ltd.</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="data/data.js"></script>
+  <script src="data/wiki-eventos.js"></script>
+  <script src="data/wiki-lorotas.js"></script>
+  <script src="data/wiki-mundo.js"></script>
+  <script src="js/updater.js"></script>
+  <script src="js/timers.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

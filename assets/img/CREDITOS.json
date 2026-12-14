@@ -1,0 +1,398 @@
+{
+ "skeleton-fort": {
+  "file": "Fortress Skull.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Fortress_Skull.png"
+ },
+ "fort-of-fortune": {
+  "file": "Fof.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Fof.png"
+ },
+ "reaper-fortress": {
+  "file": "Reapers Fortresses Event.jpg",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Reapers_Fortresses_Event.jpg"
+ },
+ "skeleton-fleet": {
+  "file": "SkeletonShipsCloud.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:SkeletonShipsCloud.png"
+ },
+ "fleet-of-fortune": {
+  "file": "Fleet of Fortune.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Fleet_of_Fortune.png"
+ },
+ "ghost-fleet": {
+  "file": "Ghost Fleet tornado.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Ghost_Fleet_tornado.png"
+ },
+ "ashen-winds-cloud": {
+  "file": "Ashen Tornado.webp",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Ashen_Tornado.webp"
+ },
+ "ashen-winds": {
+  "file": "Ashen Lords.jpg",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Ashen_Lords.jpg"
+ },
+ "burning-blade-cloud": {
+  "file": "Blade's Beacon.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Blade%27s_Beacon.png"
+ },
+ "burning-blade": {
+  "file": "Burning Blade promo.jpg",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Burning_Blade_promo.jpg"
+ },
+ "fort-of-the-damned-cloud": {
+  "file": "Fort of the Damned Cloud Close.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Fort_of_the_Damned_Cloud_Close.png"
+ },
+ "fort-of-the-damned": {
+  "file": "Fort of the Damned (Raid).png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Fort_of_the_Damned_(Raid).png"
+ },
+ "legend-of-the-veil": {
+  "file": "Legend of the Veil Final Chapter.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Legend_of_the_Veil_Final_Chapter.png"
+ },
+ "skeleton-ship": {
+  "file": "Skeleton Ships.jpeg",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Skeleton_Ships.jpeg"
+ },
+ "megalodon": {
+  "file": "Megalodon Shrouded Spoils promo.jpg",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Megalodon_Shrouded_Spoils_promo.jpg"
+ },
+ "kraken": {
+  "file": "Kraken screenshot.jpg",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Kraken_screenshot.jpg"
+ },
+ "meg-hungering-one": {
+  "file": "The Hungering One thumb.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:The_Hungering_One_thumb.png"
+ },
+ "meg-crested-queen": {
+  "file": "The Crested Queen thumb.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:The_Crested_Queen_thumb.png"
+ },
+ "meg-shadowmaw": {
+  "file": "The Shadowmaw thumb.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:The_Shadowmaw_thumb.png"
+ },
+ "meg-ancient-terror": {
+  "file": "The Ancient Terror thumb.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:The_Ancient_Terror_thumb.png"
+ },
+ "meg-shrouded-ghost": {
+  "file": "The Shrouded Ghost thumb.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:The_Shrouded_Ghost_thumb.png"
+ },
+ "meg-feared-redmaw": {
+  "file": "Ancient Feared Redmaw thumb.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Ancient_Feared_Redmaw_thumb.png"
+ },
+ "meg-barnacled-dread": {
+  "file": "Ancient Barnacled Dread thumb.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Ancient_Barnacled_Dread_thumb.png"
+ },
+ "sea-forts": {
+  "file": "Sea Forts.jpg",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Sea_Forts.jpg"
+ },
+ "skeleton-camps": {
+  "file": "Skeleton Camps promo.jpg",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Skeleton_Camps_promo.jpg"
+ },
+ "vaults": {
+  "file": "Gold Hoarder Treasure Vaults.jpg",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Gold_Hoarder_Treasure_Vaults.jpg"
+ },
+ "volcanoes": {
+  "file": "Volcanoes1.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Volcanoes1.png"
+ },
+ "storms": {
+  "file": "Storms.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Storms.png"
+ },
+ "shipwrecks": {
+  "file": "Shipwreck screenshot.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Shipwreck_screenshot.png"
+ },
+ "mermaid-statues": {
+  "file": "Cursed_Mermaid_Statues.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Cursed_Mermaid_Statues.png"
+ },
+ "message-in-a-bottle": {
+  "file": "Message_in_a_Bottle.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Message_in_a_Bottle.png"
+ },
+ "sunken-kingdom": {
+  "file": "The Sunken Kingdom promo.jpg",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:The_Sunken_Kingdom_promo.jpg"
+ },
+ "siren-shrines": {
+  "file": "Siren Shrines.jpg",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Siren_Shrines.jpg"
+ },
+ "siren-treasuries": {
+  "file": "Siren Treasuries.jpg",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Siren_Treasuries.jpg"
+ },
+ "sirens": {
+  "file": "Siren.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Siren.png"
+ },
+ "ocean-crawlers": {
+  "file": "Ocean Crawlers.jpg",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Ocean_Crawlers.jpg"
+ },
+ "festival-of-giving-2026": {
+  "file": "Festival of Giving 2025.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Festival_of_Giving_2025.png"
+ },
+ "grogmanay-2026": {
+  "file": "Grogmanay 2026.jpg",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Grogmanay_2026.jpg"
+ },
+ "season-22": {
+  "file": "Season 22.jpg",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Season_22.jpg"
+ },
+ "tt-maiden-voyage": {
+  "file": "Maiden_Voyage.jpg",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Maiden_Voyage.jpg"
+ },
+ "tt-shroudbreaker": {
+  "file": "The Shroudbreaker quest.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:The_Shroudbreaker_quest.png"
+ },
+ "tt-cursed-rogue": {
+  "file": "The Cursed Rogue quest.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:The_Cursed_Rogue_quest.png"
+ },
+ "tt-legendary-storyteller": {
+  "file": "The Legendary Storyteller quest.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:The_Legendary_Storyteller_quest.png"
+ },
+ "tt-stars-of-a-thief": {
+  "file": "Stars of a Thief quest.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Stars_of_a_Thief_quest.png"
+ },
+ "tt-wild-rose": {
+  "file": "Wild Rose quest.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Wild_Rose_quest.png"
+ },
+ "tt-art-of-the-trickster": {
+  "file": "The Art of the Trickster quest.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:The_Art_of_the_Trickster_quest.png"
+ },
+ "tt-fate-of-the-morningstar": {
+  "file": "The Fate of the Morningstar quest.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:The_Fate_of_the_Morningstar_quest.png"
+ },
+ "tt-revenge-of-the-morningstar": {
+  "file": "Revenge of the Morningstar quest.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Revenge_of_the_Morningstar_quest.png"
+ },
+ "tt-shores-of-gold": {
+  "file": "Shores of Gold quest.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Shores_of_Gold_quest.png"
+ },
+ "tt-seabound-soul": {
+  "file": "Seabound_Soul_Promo.jpg",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Seabound_Soul_Promo.jpg"
+ },
+ "tt-heart-of-fire": {
+  "file": "Heart of Fire (quest).jpg",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Heart_of_Fire_(quest).jpg"
+ },
+ "tt-a-pirates-life": {
+  "file": "Ach A Pirate's Life.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Ach_A_Pirate%27s_Life.png"
+ },
+ "tt-sunken-pearl": {
+  "file": "Ach The Sunken Pearl.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Ach_The_Sunken_Pearl.png"
+ },
+ "tt-captains-of-the-damned": {
+  "file": "Ach Captains of the Damned.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Ach_Captains_of_the_Damned.png"
+ },
+ "tt-dark-brethren": {
+  "file": "Ach Dark Brethren.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Ach_Dark_Brethren.png"
+ },
+ "tt-lords-of-the-sea": {
+  "file": "Ach Lords of the Sea.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Ach_Lords_of_the_Sea.png"
+ },
+ "tt-journey-to-melee-island": {
+  "file": "The Journey to Mêlée Island.webp",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:The_Journey_to_M%C3%AAl%C3%A9e_Island.webp"
+ },
+ "tt-quest-for-guybrush": {
+  "file": "The Quest for Guybrush.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:The_Quest_for_Guybrush.png"
+ },
+ "tt-lair-of-lechuck": {
+  "file": "The Lair of LeChuck.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Ach_Legend_of_Monkey_Island.png"
+ },
+ "tales-icon": {
+  "file": "Tall Tales icon.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Tall_Tales_icon.png"
+ },
+ "sanctuary-outpost": {
+  "file": "Sanctuary_Outpost.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Sanctuary_Outpost.png"
+ },
+ "golden-sands-outpost": {
+  "file": "Port_Merrick.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Port_Merrick.png"
+ },
+ "plunder-outpost": {
+  "file": "PlunderOutpost_3.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:PlunderOutpost_3.png"
+ },
+ "dagger-tooth-outpost": {
+  "file": "DaggerToothOutpost_1.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:DaggerToothOutpost_1.png"
+ },
+ "galleons-grave-outpost": {
+  "file": "GalleonsGraveOutpost_2.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:GalleonsGraveOutpost_2.png"
+ },
+ "ancient-spire-outpost": {
+  "file": "AncientSpireOutpost_1.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:AncientSpireOutpost_1.png"
+ },
+ "morrows-peak-outpost": {
+  "file": "Morrow's_Peak_Outpost.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Morrow%27s_Peak_Outpost.png"
+ },
+ "crooks-hollow": {
+  "file": "CrooksHollow_1.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:CrooksHollow_1.png"
+ },
+ "plunder-valley": {
+  "file": "Plunder_Valley.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Plunder_Valley.png"
+ },
+ "thieves-haven": {
+  "file": "Thieves'_Haven.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Thieves%27_Haven.png"
+ },
+ "fetchers-rest": {
+  "file": "Fetcher's_Rest-s.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Fetcher%27s_Rest-s.png"
+ },
+ "flintlock-peninsula": {
+  "file": "Flintlock_Peninsula.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Flintlock_Peninsula.png"
+ },
+ "shipwreck-bay": {
+  "file": "ShipwreckBay_1.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:ShipwreckBay_1.png"
+ },
+ "north-star-seapost": {
+  "file": "The_North_Star_Seapost.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:The_North_Star_Seapost.png"
+ },
+ "ferry-of-the-damned": {
+  "file": "Ferry_of_the_damned.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Ferry_of_the_damned.png"
+ },
+ "gold-hoarders": {
+  "file": "Gold_Hoarders.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Gold_Hoarders.png"
+ },
+ "order-of-souls": {
+  "file": "Order_of_Souls.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Order_of_Souls.png"
+ },
+ "merchant-alliance": {
+  "file": "Merchant_Alliance.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Merchant_Alliance.png"
+ },
+ "athenas-fortune": {
+  "file": "Athena's_Fortune.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Athena%27s_Fortune.png"
+ },
+ "reapers-bones": {
+  "file": "Reaper's_Bones.jpg",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Reaper%27s_Bones.jpg"
+ },
+ "hunters-call": {
+  "file": "The_Hunter's_Call.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:The_Hunter%27s_Call.png"
+ },
+ "ritual-skull": {
+  "file": "Ritual_Skull.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Ritual_Skull.png"
+ },
+ "captains-chest": {
+  "file": "Captain's_Chest.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Captain%27s_Chest.png"
+ },
+ "chest-of-legends": {
+  "file": "Chest_of_Legends.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Chest_of_Legends.png"
+ },
+ "villainous-skull": {
+  "file": "Villainous_Bounty_Skull.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Villainous_Bounty_Skull.png"
+ },
+ "orb-of-secrets": {
+  "file": "Orb_of_Secrets.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Orb_of_Secrets.png"
+ },
+ "emissary-flag": {
+  "file": "Emissary_Flags.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Emissary_Flags.png"
+ },
+ "cooking": {
+  "file": "Ach_Hook_Line_and_Sinker.jpg",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Ach_Hook_Line_and_Sinker.jpg"
+ },
+ "food-fish": {
+  "file": "Fish.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Fish.png"
+ },
+ "food-meat": {
+  "file": "Chicken_(meat)_inventory_panel.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Chicken_(meat)_inventory_panel.png"
+ },
+ "food-monster": {
+  "file": "Kraken_(meat)_inventory_panel.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Kraken_(meat)_inventory_panel.png"
+ },
+ "food-merfruit": {
+  "file": "Merfruit_inventory_panel.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Merfruit_inventory_panel.png"
+ },
+ "food-fruit": {
+  "file": "Banana_inventory_panel.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Banana_inventory_panel.png"
+ },
+ "pvp-naval": {
+  "file": "Cannon.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Cannon.png"
+ },
+ "pvp-land": {
+  "file": "Blunderbuss.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Blunderbuss.png"
+ },
+ "season-21": {
+  "file": "Season 21.jpg",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Season_21.jpg"
+ },
+ "last-ship-standing": {
+  "file": "Last_Ship_Standing_-_Brigantines.jpg",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Last_Ship_Standing_-_Brigantines.jpg"
+ },
+ "bilge-rats-weekender": {
+  "file": "Bilge_Rats_Weekender.jpg",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Bilge_Rats_Weekender.jpg"
+ },
+ "spotlight": {
+  "file": "Spotlight.jpg",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Spotlight.jpg"
+ }
+}
