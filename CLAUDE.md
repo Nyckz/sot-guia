@@ -43,7 +43,7 @@ remote/             arquivos publicados na internet (GitHub raw)
 - Fontes preferidas: seaofthieves.wiki.gg, seaofthieves.com (notícias/release notes).
 
 ## Roadmap (próximos passos)
-1. **Git + GitHub Pages**: criar repo `NyckZ/sot-guia`, ativar Pages (branch main). A URL do Pages é a que vai pro overlay da Steam (file:// não abre no overlay).
+1. **Publicado** em https://nyckz.github.io/sot-guia/ (repo `Nyckz/sot-guia`, Pages na branch `main`, raiz). Publicar = commit + push; o Pages atualiza em ~1 min. Falta testar no overlay da Steam.
 2. **Passe da temporada completo** (Temporada 22 desde 10/12/2026): preencher `remote/season.json` com todos os 50 níveis (free + premium), nome, tipo e imagem opcional. Fazer a tela de Temporada mostrar a trilha em grade com filtro free/premium.
 3. **Automação**: GitHub Action agendada (ex.: diária) com script Node que consulta a API MediaWiki da wiki (`https://seaofthieves.wiki.gg/api.php`) e regenera `remote/*.json` + versão do manifest. Validar o JSON antes do commit.
 4. **Ilhas**: hoje são 15 artigos. Importar a lista completa (todas as ilhas, forts, seaposts) com região e coordenada do mapa (ex.: "F7"); adicionar mapa SVG simples clicável por grade.
