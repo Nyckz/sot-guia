@@ -1,0 +1,240 @@
+480	Entregue 50 Lava Devilfishes.
+481	Entregue 50 Moon Wreckers.
+482	Entregue 50 Moonsky Pondies.
+483	Entregue 50 Moss Islehoppers.
+484	Entregue 50 Ocean Wildsplashes.
+485	Entregue 50 Olive Plentifins.
+486	Entregue 50 Orchid Pondies.
+487	Entregue 50 pedaços de frango cozido.
+488	Entregue 50 pedaços de Kraken cozido.
+489	Entregue 50 pedaços de Megalodon cozido.
+490	Entregue 50 pedaços de porco cozido.
+491	Entregue 50 pedaços de tubarão cozido.
+492	Entregue 50 pedaços de cobra cozida.
+493	Entregue 50 peças de Treacherous Plunder.
+494	Entregue 50 Rag and Bone Crates nos Seaposts certos.
+495	Entregue 50 Rose Wreckers.
+496	Entregue 50 Ruby Splashtails.
+497	Entregue 50 Rum Battlegills.
+498	Entregue 50 Russet Wildsplashes.
+499	Entregue 50 Sandy Wildsplashes.
+500	Entregue 50 Sapphire Ancientscales.
+501	Entregue 50 Seafoam Splashtails.
+502	Entregue 50 Seashell Devilfishes.
+503	Entregue 50 Shores Stormfishes.
+504	Entregue 50 Sky Battlegills.
+505	Entregue 50 Smoke Ancientscales.
+506	Entregue 50 Starshine Ancientscales.
+507	Entregue 50 Stone Islehoppers.
+508	Entregue 50 Sun Wreckers.
+509	Entregue 50 Sunny Splashtails.
+510	Entregue 50 Trophy Fish.
+511	Entregue 50 Twilight Stormfishes.
+512	Entregue 50 Watery Plentifins.
+513	Entregue 50 Wild Stormfishes.
+514	Entregue 50 Wood Crates ou Crates of Crude Repair Materials.
+515	Entregue 50 baús roubados na Arena.
+516	Entregue 500 animais no prazo, como Pirate Legend.
+517	Entregue 500 caixas de carga no prazo e em perfeito estado, como Pirate Legend.
+518	Entregue 60 Skeleton Fort Skulls à [[order-of-souls|Order of Souls]].
+519	Entregue 600 encomendas da Merchant Alliance com a bandeira de emissário da Merchant Alliance hasteada.
+520	Entregue 90 Foul Bounty Skulls à [[order-of-souls|Order of Souls]].
+521	Entregue Black Powder Barrels à Smugglers' League. (15 vezes)
+522	Entregue Classic Paintings à Smugglers' League. (15 vezes)
+523	Entregue Dark Demise Rum em perfeito estado à Smugglers' League. (10 vezes)
+524	Entregue Exquisite Paintings à Smugglers' League. (5 vezes)
+525	Entregue Floral Fate Rum em perfeito estado à Smugglers' League. (15 vezes)
+526	Entregue Golden Greed Rum em perfeito estado à Smugglers' League. (5 vezes)
+527	Entregue Refined Paintings à Smugglers' League. (10 vezes)
+528	Entregue um Generous Gift.
+529	Entregue um Humble Gift.
+530	Entregue uma Rag and Bone Crate no prazo no Brian's Bazaar Seapost.
+531	Entregue uma Rag and Bone Crate no prazo no Roaring Traders Seapost.
+532	Entregue uma Rag and Bone Crate no prazo no Stephen's Spoils Seapost.
+533	Entregue uma Rag and Bone Crate no prazo no The Finest Trading Post.
+534	Entregue uma Rag and Bone Crate no prazo no The Spoils of Plenty Seapost.
+535	Entregue uma Rag and Bone Crate no prazo no The Three Paces East Seapost.
+536	Entregue uma Rag and Bone Crate no prazo no The Wild Treasures Store.
+537	Entregue uma Rag and Bone Crate no prazo no [[north-star-seapost|The North Star Seapost]].
+538	Entregue uma Rag and Bone Crate no prazo em cada um dos oito Seaposts.
+539	Entregue uma Reaper's Bounty no Reaper's Hideout.
+540	Entregue uma Rag and Bone Crate roubada no Stephen's Spoils Seapost.
+541	Entregue uma Rag and Bone Crate roubada no The Three Paces East Seapost.
+542	Entregue uma Rag and Bone Crate roubada no The Wild Treasures Store.
+543	Entregue uma Rag and Bone Crate roubada no [[north-star-seapost|The North Star Seapost]].
+544	Entregue todos os tipos de Ancientscale.
+545	Entregue todos os tipos de Battlegill.
+546	Entregue todos os tipos de Devilfish.
+547	Entregue todos os tipos de Islehopper.
+548	Entregue todos os tipos de Plentifin.
+549	Entregue todos os tipos de Pondie.
+550	Entregue todos os tipos de Splashtail.
+551	Entregue todos os tipos de Stormfish.
+552	Entregue todos os tipos de Wildsplash.
+553	Entregue todos os tipos de Wrecker.
+554	Entregue a carga perdida do cidadão de Mêlée.
+555	Destrua 100 [[mermaid-statues|Cursed Mermaid Statues]].
+556	Destrua 15 Cursed Mermaid Statues de esmeralda.
+557	Destrua 15 Cursed Mermaid Statues de rubi.
+558	Destrua 15 Cursed Mermaid Statues de safira.
+559	Destrua 200 esqueletos ou phantoms afetados por qualquer bala amaldiçoada.
+560	Destrua 3 Cursed Mermaid Statues de esmeralda.
+561	Destrua 3 Cursed Mermaid Statues de rubi.
+562	Destrua 3 Cursed Mermaid Statues de safira.
+563	Destrua 5 esqueletos de uma vez atirando num Gunpowder Skeleton num [[skeleton-fort|Skeleton Fort]] ativo, com pelo menos 1 outra tripulação na ilha.
+564	Destrua 5 esqueletos de uma vez atirando num Gunpowder Skeleton num [[skeleton-fort|Skeleton Fort]] ativo, com pelo menos 1 outra tripulação na ilha. (20 vezes)
+565	Destrua 5 esqueletos ou phantoms afetados pela Grogball.
+566	Destrua 5 esqueletos ou phantoms afetados pela Jigball.
+567	Destrua 5 esqueletos ou phantoms afetados pela Limpball.
+568	Destrua 5 esqueletos ou phantoms afetados pela Venomball.
+569	Destrua 5 esqueletos ou phantoms afetados pela Wearyball.
+570	Destrua 50 esqueletos ou phantoms afetados por qualquer bala amaldiçoada.
+571	Destrua Siren Statues. (10 vezes)
+572	Destrua um Cannon of Rage num navio inimigo usando a Maldição do Esqueleto.
+573	Detone um Gunpowder Barrel usando um Black Powder Dart.
+574	Desenterre 100 baús na Arena.
+575	Desenterre 100 baús com a Glorious Sea Dog Shovel na Arena ou na Aventura. Vale qualquer tesouro enterrado.
+576	Desenterre Chests ou Keys of Siren Song.
+577	Desenterre tesouros usando todas as peças da roupa Constant Navigator.
+578	Desarme armadilhas inimigas.
+579	Descubra 100 tesouros escondidos em [[sea-forts|Sea Forts]].
+580	Descubra Ashen Reaches na Devil's Roar.
+581	Descubra Brimstone Rock na Devil's Roar.
+582	Descubra Cinder Islet na Devil's Roar.
+583	Descubra Cursewater Shores na Devil's Roar.
+584	Descubra Flame's End na Devil's Roar.
+585	Descubra Glowstone Cay na Devil's Roar.
+586	Descubra os diários de Jack a bordo do Pérola Negra.
+587	Descubra Magma's Tide na Devil's Roar.
+588	Descubra Roaring Sands na Devil's Roar.
+589	Descubra Ruby's Fall na Devil's Roar.
+590	Descubra Scorched Pass na Devil's Roar.
+591	Descubra Smugglers' Caches. (5 vezes)
+592	Descubra o esconderijo de Stitcher Jim.
+593	Descubra os diários de Stitcher Jim.
+594	Descubra a luneta encantada de Sudds.
+595	Descubra The Devil's Thirst na Devil's Roar.
+596	Descubra The Forsaken Brink na Devil's Roar.
+597	Descubra [[fetchers-rest|Fetcher's Rest]] na Devil's Roar.
+598	Descubra [[flintlock-peninsula|Flintlock Peninsula]] na Devil's Roar.
+599	Descubra [[morrows-peak-outpost|Morrow's Peak]] na Devil's Roar.
+600	Descubra outro jeito de descer.
+601	Descubra um esconderijo de objetos de valor e entregue aos piratas amaldiçoados.
+602	Descubra os 6 [[siren-shrines|Shrines]] do [[sunken-kingdom|Sunken Kingdom]].
+603	Descubra todos os diários de Briggsy.
+604	Descubra todos os diários de Briggsy.
+605	Descubra todos os diários de Eli Slate.
+606	Descubra todos os diários do Caçador de Fantasmas.
+607	Descubra todos os diários de Mercia.
+608	Descubra todas as anotações de Sudds.
+609	Descubra todos os diários do Pirate Lord em Old Sailor Isle. (10)
+610	Descubra todos os diários de Umbra.
+611	Descubra todos os diários do Caçador de Recompensas.
+612	Descubra todos os bilhetes dos Amantes.
+613	Descubra todos os diários do Trapmaker.
+614	Descubra todos os diários escondidos na Coral Fortress.
+615	Descubra todos os murais de sereia escondidos na Coral Fortress.
+616	Descubra e prenda botes da Reaper's Bones no seu navio. (10 vezes)
+617	Descubra um tesouro escondido num [[sea-forts|Sea Fort]].
+618	Descubra os 3 Ashen Artefacts.
+619	Descubra o Cofre Ancestral.
+620	Descubra os diários do Ashen Dragon. (5)
+621	Descubra a Chave do Cálice.
+622	Descubra o Cálice da Ressurreição.
+623	Descubra o Chest of Rage.
+624	Descubra a Chave da Coroa.
+625	Descubra os diários do Capitão Amaldiçoado em Sailor's Grave.
+626	Descubra o maior tesouro do Ferryman.
+627	Descubra a moeda dos Gold Hoarders.
+628	Descubra os diários de piratas abandonados, presos no Sea of the Damned.
+629	Descubra os diários do capitão do Headless Monkey.
+630	Descubra os diários do capitão do Silver Blade.
+631	Descubra os diários perdidos pelo Sea of the Damned.
+632	Descubra o diário de bordo do Magpie's Wing.
+633	Descubra a roupa da tripulação do Morningstar.
+634	Descubra a Rum Bottle Spyglass.
+635	Descubra o Shrine of Ancient Tears no [[sunken-kingdom|Sunken Kingdom]].
+636	Descubra o Shrine of Flooded Embrace no [[sunken-kingdom|Sunken Kingdom]].
+637	Descubra o Shrine of Hungering no [[sunken-kingdom|Sunken Kingdom]].
+638	Descubra o Shrine of Ocean's Fortune no [[sunken-kingdom|Sunken Kingdom]].
+639	Descubra o Shrine of Tribute no [[sunken-kingdom|Sunken Kingdom]].
+640	Descubra o Shrine of the Coral Tomb no [[sunken-kingdom|Sunken Kingdom]].
+641	Descubra a caveira do Captain Douglas.
+642	Descubra os diários dos moradores.
+643	Descubra a chave do Trapmaker.
+644	Descubra o bote em Old Sailor's Isle.
+645	Descubra o segredo de Sailor's Grave.
+646	Descubra o tesouro do Captain Briggsy.
+647	Elimine outros piratas com armadilhas enterradas.
+648	Dissipe 25 Haunted Islands.
+649	Dissipe a névoa amaldiçoada que cobre Mêlée Island.
+650	Dissipe sua primeira [[legend-of-the-veil|Haunted Island]].
+651	Prenda botes numa Ashen Garrison. (3)
+652	Prenda no seu navio um bote com a pintura Azure Scout.
+653	Prenda no seu navio um bote com a pintura Flaming Jackal.
+654	Prenda no seu navio um bote com a pintura Golden Chaser.
+655	Prenda no seu navio um bote com a pintura Good Boy.
+656	Prenda no seu navio um bote com a pintura Lucky Rover.
+657	Prenda no seu navio um bote com a pintura Order of Bone and Blade.
+658	Prenda no seu navio um bote com a pintura Reaper's Bones.
+659	Prenda no seu navio um bote com a pintura Regal Hound.
+660	Prenda no seu navio um bote de cada pintura. (6)
+661	Doe mapas de Treasure Stash a um Quest Board. (25 mapas)
+662	Doe mapas navegando numa Guilda de Distinção 4 ou maior. (20)
+663	Conquiste 15 condecorações da Hunter's Call no grau 5.
+664	Ganhe 150.000 de ouro com os [[gold-hoarders|Gold Hoarders]].
+665	Ganhe 150.000 de ouro com a [[merchant-alliance|Merchant Alliance]].
+666	Ganhe 150.000 de ouro com a [[order-of-souls|Order of Souls]].
+667	Ganhe 300.000 de ouro com [[chest-of-legends|Chests of Legends]].
+668	Ganhe 300.000 de prata na Arena.
+669	Conquiste 35 condecorações da Hunter's Call no grau 5.
+670	Conquiste 57 condecorações da Hunter's Call no grau 5.
+671	Conquiste Duke Departed, Ashen Chest Seeker e todas as condecorações Ashen Key Seeker.
+672	Conquiste uma Distinção na [[athenas-fortune|Athena's Fortune]].
+673	Conquiste uma Distinção na [[hunters-call|The Hunter's Call]].
+674	Conquiste uma Distinção na [[reapers-bones|Reaper's Bones]].
+675	Conquiste uma Distinção nos [[gold-hoarders|Gold Hoarders]].
+676	Conquiste uma Distinção na [[merchant-alliance|Merchant Alliance]].
+677	Conquiste uma Distinção na [[order-of-souls|Order of Souls]].
+678	Conquiste todas as condecorações de entrega de tesouros do Sunken Kingdom.
+679	Faça uma sequência de Lealdade de 10 pelos Guardians of Fortune.
+680	Faça uma sequência de Lealdade de 10 pelos Servants of the Flame.
+681	Faça uma sequência de Lealdade de 3 pelos Guardians of Fortune.
+682	Faça uma sequência de Lealdade de 3 pelos Servants of the Flame.
+683	Faça uma sequência de Lealdade de 5 pelos Guardians of Fortune.
+684	Faça uma sequência de Lealdade de 5 pelos Servants of the Flame.
+685	Ganhe ouro coletando Sands of Fate para os Guardians of Fortune.
+686	Ganhe ouro coletando Sands of Fate para os Servants of the Flame.
+687	Ganhe ouro com a [[hunters-call|The Hunter's Call]].
+688	Conquiste as condecorações Silencer of Siren Song e Vanquisher of the Crawler's Curse.
+689	Saboreie um delicioso Grog Classic.
+690	Entre no The Reaper's Lair usando a Maldição Fantasma.
+691	Entre na Taverna das Lendas usando a Maldição do Esqueleto.
+692	Fuja quando o passado alcançar você.
+693	Apague um incêndio durante um encontro com um Ancient Feared Redmaw.
+694	Apague um incêndio no seu navio com o Horn of Fair Winds.
+695	Encontre 50 Gold Hoarder Treasure Vault Keys.
+696	Encontre George.
+697	Encontre Rose.
+698	Encontre Ship Manifests.
+699	Encontre Umbra em Lagoon of Whispers e comece a desvendar as histórias de piratas lendários.
+700	Encontre o livro de Umbra na Wild Treasures Store, um Seapost nas Wilds.
+701	Encontre o livro de Umbra no esconderijo dos Pirate Legends, guardado na estante.
+702	Encontre o livro de Umbra no [[fort-of-the-damned|Fort of the Damned]], falando do sobrenatural.
+703	Encontre o livro de Umbra em Crescent Isle, onde Salty descansou um dia.
+704	Encontre o livro de Umbra em Devil's Ridge, de frente para o mar.
+705	Encontre o livro de Umbra em Hidden Spring Keep, com vista para o forte.
+706	Encontre o livro de Umbra em Kraken's Fall, perto de um acampamento a nordeste e dos restos de um [[kraken|Kraken]].
+707	Encontre o livro de Umbra em The Crooked Masts, sob a luz de um farol.
+708	Encontre o livro de Umbra em The Devil's Thirst, num pequeno acampamento.
+709	Encontre o livro de Umbra em [[shipwreck-bay|Shipwreck Bay]], escondido dentro de um naufrágio.
+710	Encontre um jeito de entrar num forte abandonado há muito tempo.
+711	Encontre um jeito de abrir a porta de um navio trancado.
+712	Encontre todos os diários de Merrick. (3)
+713	Encontre todos os diários de Glitterbeard pelo mar. (22 diários)
+714	Encontre todos os diários de Wanda. (3)
+715	Encontre todos os desenhos feitos pela amada de Stitcher Jim. (5)
+716	Encontre todas as anotações sobre as aventuras de Briggsy e Legendary Louise (6 anotações).
+717	Encontre e acenda todos os faróis do Sea of Thieves com uma Chama do Destino. Pode ser feito ao longo de várias sessões.
+718	Encontre e sente no Skeleton Throne de Cannon Cove junto com outra tripulação.
+719	Encontre e sente no Skeleton Throne de Devil's Ridge.

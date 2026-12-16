@@ -16,10 +16,12 @@ css/style.css       tema (variáveis no :root; --link = azul dos links da wiki)
 js/config.js        URL remota de atualização (REMOTE_BASE_URL)
 data/data.js        categorias, temporada, cozinha, tabelas (fallback offline) -> window.SOT_DATA
 data/wiki-*.js      artigos da wiki -> SOT_DATA.articles (formato no topo de wiki-mundo.js; wiki-ficha.js = ficha técnica)
+data/condecoracoes.js  condecorações (commGroups, comms, commLinks) — GERADO por tools/condecoracoes (ver LEIAME.md)
+data/glossario.js   nomes oficiais em PT-BR; app.js aplica na hora de mostrar (gl)
 js/updater.js       baixa remote/manifest.json e mescla em SOT_DATA (com cache)
 js/timers.js        timers de cozinha (vários ao mesmo tempo, beep via WebAudio; lista + painel fixo)
-js/app.js           rotas (#/, #/c/cat/sub, #/w/artigo, #/cozinha, #/temporada), wiki, busca
-assets/img/         imagens WebP da seaofthieves.wiki.gg + CREDITOS.json
+js/app.js           rotas (#/, #/c/cat/sub, #/w/artigo, #/cozinha, #/temporada, #/cond...), wiki, busca, glossário
+assets/img/         imagens WebP da seaofthieves.wiki.gg + CREDITOS.json (emblemas das condecorações em assets/img/cm/)
 tools/              baixar-imagens.py (baixa e converte imagens da wiki)
 remote/             arquivos publicados na internet (GitHub raw)
 ```
@@ -30,6 +32,9 @@ remote/             arquivos publicados na internet (GitHub raw)
 - Campo `specs` ([["Rótulo","Valor"]]) mostra a caixa "📐 Ficha técnica" no artigo. A categoria `ficha` (data/wiki-ficha.js) junta os números do jogo.
 - `#/temporada/<id>` abre a Temporada já na descrição da recompensa `<id>` (a busca usa isso).
 - Imagem nova: rode `tools/baixar-imagens.py` com um spec.json e use o id como `img`.
+- `[[k:<id>]]` aponta para uma condecoração (`#/cond/<id>`).
+- **Nomes**: escreva nos dados o nome em inglês da wiki. O glossário (`data/glossario.js`) troca pelo nome oficial em PT-BR na tela; o artigo mostra o inglês como subtítulo. Termo novo vai no glossário, com "o" (visto no site oficial pt-br) ou "p" (provável). Nome composto em inglês que não deve mudar vai em `keep`. Recompensas e nomes de condecorações/itens não passam pelo glossário.
+- **Condecorações**: rotas `#/cond`, `#/cond/g/<grupo>`, `#/cond/s/<grupo>/<seção>[/<foco>]`, `#/cond/<id>`. O botão "Voltar" da condecoração leva à seção-mãe com ela em destaque. As relacionadas aparecem sozinhas no fim do artigo (via `commLinks`).
 - Depois de mexer nos dados, valide os links (todo `[[id]]` e `related` precisa existir) e as imagens (`assets/img/<img>.webp`).
 
 ## Sistema de atualização online
@@ -51,7 +56,7 @@ remote/             arquivos publicados na internet (GitHub raw)
 3. **Automação**: GitHub Action agendada (ex.: diária) com script Node que consulta a API MediaWiki da wiki (`https://seaofthieves.wiki.gg/api.php`) e regenera `remote/*.json` + versão do manifest. Validar o JSON antes do commit.
 4. **Ilhas**: hoje são 15 artigos. Importar a lista completa (todas as ilhas, forts, seaposts) com região e coordenada do mapa (ex.: "F7"); adicionar mapa SVG simples clicável por grade.
 5. **Tesouros**: preencher valores base em ouro e calculadora com multiplicador de grau de emissário.
-6. **Facções**: níveis, recompensas por nível, commendations principais.
+6. **Facções**: níveis e recompensas por nível (as condecorações já estão em `#/cond`).
 7. **PvE/PvP**: conferir itens marcados "verificar"; adicionar armas e arremessáveis com dicas.
 8. Extras: marcador de favoritos, modo compacto pro overlay, PWA (service worker) para offline real.
 

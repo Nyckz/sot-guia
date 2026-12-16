@@ -1,0 +1,199 @@
+1200	Venda o Tome of Resurrection III.
+1201	Venda o Tome of Resurrection IV.
+1202	Venda o Tome of Resurrection V.
+1203	Venda os raros tesouros reais (Kingly) que existem no Sea of Thieves.
+1204	Venda tesouros que você ou outro pirata conquistou em viagens de Companhias de Comércio.
+1205	Mande o Stan numa viagem pelo oceano.
+1206	Ponha fogo em 50 jogadores inimigos com a Obsidian Ashen Winds Skull usando a Maldição do Esqueleto.
+1207	Liberte Dinger.
+1208	Liberte Eli Slate.
+1209	Liberte Fontaine.
+1210	Encha uma vela por completo usando o Horn of Fair Winds.
+1211	Monte uma armadilha no seu navio com um sinalizador vermelho carregado e faça outro pirata ou inimigo ativá-la.
+1212	Monte uma armadilha com uma Jigball carregada e faça pelo menos dois inimigos dançarem.
+1213	Ponha fogo em 10 [[skeleton-ship|navios esqueleto]] com a Ashen Winds Skull.
+1214	Ponha fogo em 100 esqueletos com a Ashen Winds Skull.
+1215	Ponha fogo em 20 esqueletos com a Ashen Winds Skull.
+1216	Solte um fogo de artifício do Captain Flameheart usando a Maldição do Esqueleto.
+1217	Dispare um sinalizador quando outra tripulação estiver por perto.
+1218	Provoque uma reação em cadeia entre Gunpowder Skeletons.
+1219	Provoque uma reação em cadeia entre Gunpowder Skeletons. (50 vezes)
+1220	Solte uma queima de cinco ou mais fogos de artifício à noite.
+1221	Solte um fogo de artifício da Athena's Fortune usando a Maldição Fantasma.
+1222	Solte fogos de artifício estando numa aliança.
+1223	Zarpe num navio inscrito numa Guilda da qual você faz parte.
+1224	Monte armadilhas enterrando Gunpowder Barrels armados. (10 vezes)
+1225	Divida um beliche com outro pirata.
+1226	Atire em outro navio usando um bote com canhão (Cannon Rowboat). (25 vezes)
+1227	Mostre à Umbra a tintura Amethyst Angel Hair falando com ela enquanto a usa.
+1228	Mostre à Umbra a Legacy Beard falando com ela enquanto a usa.
+1229	Mostre à Umbra a Sea Dog Pegleg falando com ela enquanto a usa.
+1230	Mostre à Umbra a maquiagem Stream Sailor falando com ela enquanto a usa.
+1231	Tenha piedade dos prisioneiros.
+1232	Afunde um navio Campeão representando os Guardians of Fortune nas Batalhas de Facção.
+1233	Afunde um navio Campeão representando os Servants of the Flame nas Batalhas de Facção.
+1234	Afunde navios como emissário grau 5 da Reaper's Bones representando os Servants of the Flame nas Batalhas de Facção.
+1235	Afunde navios como emissário grau 5 da Athena's Fortune representando os Guardians of Fortune nas Batalhas de Facção.
+1236	Afunde navios estando num navio com capitão (Captaincy) representando os Guardians of Fortune nas Batalhas de Facção.
+1237	Afunde navios estando num navio com capitão (Captaincy) representando os Servants of the Flame nas Batalhas de Facção.
+1238	Sente na cadeira do capitão do seu [[galleon|Galleon]] enquanto ele afunda.
+1239	Durma numa cama a bordo do navio de outra tripulação.
+1240	Deslize pela corda bamba de um arpão de volta para o seu navio.
+1241	Prenda Herman na própria armadilha.
+1242	Resolva 25 enigmas do Sudds.
+1243	Resolva um enigma do Sudds.
+1244	Fale com todo mundo a bordo do Pérola Negra. (3)
+1245	Passe todo o tempo do efeito Mimic a bordo de um navio inimigo sem levar dano.
+1246	Aviste navios com capitão (Captaincy) usando todas as peças da roupa Constant Navigator.
+1247	Ponha fogo no navio de outra tripulação soltando um fogo de artifício.
+1248	Impeça 10 rituais como emissário de qualquer companhia que não seja a [[reapers-bones|Reaper's Bones]].
+1249	Contam histórias de um pirata tão atrevido que pichou até o [[ferry-of-the-damned|Ferry of the Damned]]!
+1250	Faça live por 20 horas.
+1251	Faça live por 5 minutos.
+1252	Acerte um navio com uma Wraithball usando a Maldição Fantasma.
+1253	Acerte 2000 balas de canhão em navios ou jogadores com os Glorious Sea Dog Cannons (na Arena ou na Aventura).
+1254	Atravesse a Dead Man's Grotto.
+1255	Conserte, tire água, carregue canhão ou cozinhe disfarçado de inimigo num navio inimigo.
+1256	Afunde navios representando os Guardians of Fortune nas Batalhas de Facção.
+1257	Afunde navios representando os Servants of the Flame nas Batalhas de Facção.
+1258	Invoque o Ferry of the Damned em Sailor's Grave.
+1259	Sobreviva a uma batalha feroz a bordo de um navio.
+1260	Sobreviva a um duelo de piratas.
+1261	Leve o Murray num passeio pelos pontos principais da cidade.
+1262	Sente-se a bordo do seu navio enquanto ele pega fogo.
+1263	Sente-se entre as Lendas no esconderijo da Athena's Fortune.
+1264	Sente-se numa mesa de taverna junto com outros piratas.
+1265	Sente-se na ponta de um cais durante o pôr do sol.
+1266	Sente-se em todas as tavernas do Sea of Thieves.
+1267	Sente-se no Scumm Bar.
+1268	Sente-se na Tesouraria durante a lorota '[[tt-captains-of-the-damned|Captains of the Damned]]'.
+1269	Sente-se numa ilha da Devil's Roar enquanto o [[volcanoes|vulcão]] dela entra em erupção.
+1270	Sente-se no trono durante a lorota '[[tt-shores-of-gold|Shores of Gold]]'.
+1271	Sente-se com outro pirata no The Reaper's Lair usando a Maldição do Esqueleto.
+1272	Sente-se com outro pirata na Taverna das Lendas usando a Maldição Fantasma.
+1273	Aprecie a vista em todos os pontos de memória.
+1274	Aprecie a vista em todos os pontos de memória. (10)
+1275	Aprecie a vista do pico mais alto das Ancient Isles ao meio-dia.
+1276	Aprecie a vista do pico mais alto das Shores of Plenty durante o pôr do sol.
+1277	Aprecie a vista do pico mais alto das Wilds durante o nascer do sol.
+1278	Participe da cerimônia da Bênção da Athena's Fortune.
+1279	Participe do Ritual da Chama.
+1280	Siga o caminho do Coração Ardente.
+1281	Siga o caminho do Rei Eterno.
+1282	Siga o caminho da Chama Abandonada.
+1283	A loja de armas de Galleon's Grave tem um cliente famoso.
+1284	A taverna do [[ancient-spire-outpost|Ancient Spire Outpost]] tem uma placa incomum dedicada a um pirata incomum.
+1285	Há um acampamento escondido em Mermaid's Hideaway, feito por um pirata famoso.
+1286	Deve haver uma história por trás dessa placa de taverna incomum no [[sanctuary-outpost|Sanctuary Outpost]].
+1287	Dizem que um pirata encontrou seu destino nas praias de Mermaid's Hideaway.
+1288	Dizem que o Shark Fin Camp já foi derrotado de um jeito muito incomum.
+1289	Dizem que uma entrega mercante incomum foi parar no cais de Morrow's Peak.
+1290	Dizem que onde Merrick acampava em Shark Bait Cove, o filho dele agora expõe um retrato.
+1291	Este pirata se perdeu na praia de Marauder's Arch e tentou sobreviver só de bananas...
+1292	Faça cócegas na Fera.
+1293	Encontre os esconderijos do Rum Runner na sua primeira Mercenary Voyage!
+1294	Percorra uma distância usando o Grapple Gun.
+1295	Triunfe quando a adversidade chega sem aviso.
+1296	Dois piratas tagarelas deixaram as canecas num [[golden-sands-outpost|Outpost]] de areia dourada, um lugar perfeito para conversar.
+1297	Umbra ouviu dizer que no [[sanctuary-outpost|Sanctuary Outpost]] o balde de um trabalhador incansável foi pendurado com orgulho.
+1298	Desvende as Legends of the Sea para a Umbra. (60)
+1299	Descubra o destino de Hepzibah Jones na Devil's Roar.
+1300	Descubra o destino de Old Coop na Devil's Roar.
+1301	Descubra o destino de Ruby Carter na Devil's Roar.
+1302	Descubra o destino de [[fetchers-rest|'Fetcher' Farley]] na Devil's Roar.
+1303	Descubra o destino de [[flintlock-peninsula|'Flintlock' Bert]] na Devil's Roar.
+1304	Desenterre tesouros valiosos enterrados por outras tripulações. (25 tesouros)
+1305	Desenterre Ancient Pillars. (15 vezes)
+1306	Desenterre esqueletos da Order of Bone and Blade enterrados nas ilhas. (30 vezes)
+1307	Destranque Chests of Siren Song.
+1308	Destranque Weapons Caches durante uma [[reaper-fortress|Reaper Fortress]] ativa. (3 vezes)
+1309	Destranque as 3 [[siren-treasuries|Treasuries]] do [[sunken-kingdom|Sunken Kingdom]].
+1310	Destranque o Sanctuary of the Dark Widow.
+1311	Destranque o Sanctuary of the Unending Flame.
+1312	Destranque o Sanctuary of the Veil.
+1313	Destranque a Treasury of Sunken Shores no [[sunken-kingdom|Sunken Kingdom]].
+1314	Destranque a Treasury of the Lost Ancients no [[sunken-kingdom|Sunken Kingdom]].
+1315	Destranque a Treasury of the Secret Wilds no [[sunken-kingdom|Sunken Kingdom]].
+1316	Use um Lure Dart num Eternal Guard.
+1317	Use um Trident of the Banished no Custodian of the Treasury.
+1318	Use uma Ashen Key roubada.
+1319	Use uma tirolesa nas Ancient Isles.
+1320	Use uma tirolesa nas Shores of Plenty.
+1321	Use uma tirolesa nas Wilds.
+1322	Use todos os insultos e respostas na Luta de Espadas com Insultos. (20)
+1323	Use fogo contra 1.000 esqueletos. Conta só para você (não é dividida com a tripulação).
+1324	Use fogo contra 3 Bone Skeletons de uma vez, 10 vezes.
+1325	Use fogo contra 3 Bone Skeletons de uma vez, 50 vezes.
+1326	Use fogo contra 3 Gold Skeletons de uma vez, 10 vezes.
+1327	Use fogo contra 3 Gold Skeletons de uma vez, 50 vezes.
+1328	Use fogo contra 3 Plant Skeletons de uma vez, 10 vezes.
+1329	Use fogo contra 3 Plant Skeletons de uma vez, 50 vezes.
+1330	Use fogo contra 3 Shadow Skeletons de uma vez, 10 vezes.
+1331	Use fogo contra 3 Shadow Skeletons de uma vez, 50 vezes.
+1332	Use fogo contra 5 esqueletos de uma vez, num forte ativo com outra tripulação presente, 10 vezes.
+1333	Use fogo contra 5 esqueletos de uma vez, num [[skeleton-fort|forte]] ativo com outra tripulação presente.
+1334	Use lanças de caça num Eternal Guard. (10)
+1335	Use a Cotton Swab Key.
+1336	Use a Follower's Flame para achar onde descansam os esqueletos da Order of Bone and Blade. (15 vezes)
+1337	Com um Black Powder Dart, acenda outro Black Powder Dart.
+1338	Com um Lure Dart, atraia Gold Skeletons para a água.
+1339	Com um Lure Dart, acerte um esqueleto que carrega um Gunpowder Barrel (25 vezes).
+1340	Com um Lure Dart, acerte um inimigo e faça outros 5 inimigos persegui-lo enquanto toca música por 10 segundos.
+1341	Com um Lure Dart, convença inimigos a destruir o próprio capitão.
+1342	Com um só Black Powder Dart, acenda um grupo de 3 ou mais Phantoms atraídos por um Lure Dart.
+1343	Com o Grapple Gun, aborde um navio esqueleto.
+1344	Com o Grapple Gun, aborde um navio inimigo e volte para o seu.
+1345	Com o Grapple Gun, puxe um jogador inimigo do navio dele para o seu.
+1346	Com água, apague o Black Powder Dart de um pirata inimigo.
+1347	Derrote [[skeleton-ship|navios esqueleto]] usando a Maldição Fantasma.
+1348	Visite todos os [[sea-forts|Sea Forts]] do Sea of Thieves.
+1349	Visite ilhas com o seu navio usando todas as peças da roupa Heroic Helm.
+1350	Ao abordar um navio inimigo, pendure-se em todos os pontos de pendurar.
+1351	Agachado, fique escondido perto de um pirata inimigo por 10 segundos sem ser visto.
+1352	Agachado, entre escondido em [[skeleton-ship|navios esqueleto]] e roube suprimentos.
+1353	Agachado, entre escondido em navios piratas inimigos e roube suprimentos.
+1354	Agachado, percorra uma distância em navios piratas inimigos ou [[skeleton-ship|navios esqueleto]] (1500 de distância).
+1355	Disfarçado, ande escondido por uma distância num navio de jogador inimigo.
+1356	Pendurado num [[skeleton-ship|navio esqueleto]], percorra uma distância.
+1357	Pendurado num navio pirata inimigo, percorra uma distância.
+1358	Disfarçado de barril, seja descoberto por um pirata inimigo que interagir com você.
+1359	Disfarçado de baú, seja descoberto por um pirata inimigo que interagir com você.
+1360	Usando a Maldição Fantasma, forme uma aliança com outra tripulação de fantasmas.
+1361	Usando a Maldição Fantasma, toque 'We Shall Sail Together' com pelo menos outro fantasma.
+1362	Usando a Maldição Fantasma, afunde navios representando os Guardians of Fortune nas Batalhas de Facção.
+1363	Usando a Maldição Fantasma, mate um pirata que esteja com a Maldição do Esqueleto.
+1364	Usando a Maldição Fantasma, veja outro pirata receber a Bênção da Athena's Fortune.
+1365	Usando a Maldição do Esqueleto, exploda um pirata segurando um barril de pólvora.
+1366	Usando a Maldição do Esqueleto, forme uma aliança com outra tripulação de piratas esqueleto.
+1367	Usando a Maldição do Esqueleto, toque 'Seek the Dead' com pelo menos outro pirata esqueleto.
+1368	Usando a Maldição do Esqueleto, afunde navios representando os Servants of the Flame nas Batalhas de Facção.
+1369	Usando a Maldição do Esqueleto, mate um pirata que esteja com a Maldição Fantasma.
+1370	Usando a Maldição do Esqueleto, veja outro pirata passar pelo Ritual da Chama.
+1371	Vença 'The Battle for The Shores of Plenty'.
+1372	Vença 'The Battles for The Ancient Isles'.
+1373	Vença 'The Final Stand of The Ancient Isles' numa aliança em que todos usem as velas das Ancient Isles.
+1374	Vença 'The Final Stand of The Shores of Plenty' numa aliança em que todos usem as velas das Shores of Plenty.
+1375	Vença 'The Final Stand of The Wilds'.
+1376	Vença 'The Final Stand of The Wilds' numa aliança em que todos usem as velas das Wilds.
+1377	Vença 100 disputas usando pelo menos 5 peças de roupa Glorious Sea Dog (roupas e itens de vaidade contam).
+1378	Vença 100 disputas na Arena com a carranca, âncora, leme e canhões Glorious Sea Dog equipados.
+1379	Vença Batalhas de Facção navegando numa Guilda de Distinção 8 ou maior. (3)
+1380	Vença uma disputa tendo todas as roupas, itens de vaidade, equipamentos, armas e peças de navio Glorious Sea Dog.
+1381	Vença uma disputa tendo todas as roupas, itens de vaidade, equipamentos, armas e peças de navio Triumphant Sea Dog.
+1382	Vença todas as batalhas.
+1383	Vença qualquer batalha numa [[brigantine|Brigantine]].
+1384	Vença qualquer batalha num [[galleon|Galleon]].
+1385	Vença qualquer batalha numa [[sloop|Sloop]].
+1386	Vença batalhas no Last Ship Standing.
+1387	Testemunhe um reencontro mais que atrasado.
+1388	Falam de um barril incomum no [[sanctuary-outpost|Sanctuary Outpost]], perto da caixa d'água.
+1389	Você quebrou o selo de Reaper's Chests em Shrines ou Treasuries. (10 vezes)
+1390	Você quebrou o selo de Reaper's Chests em [[sea-forts|Sea Forts]]. (10 vezes)
+1391	Você quebrou o selo de Reaper's Chests em [[skeleton-fort|fortes]] ou no [[fort-of-the-damned|Fort of the Damned]]. (10 vezes)
+1392	Você quebrou o selo de um Reaper's Chest ou Chest of Bones. (20 vezes)
+1393	Você doou um mapa de Treasure Stash com uma enorme quantidade de tesouros marcados.
+1394	Você conheceu o chefe e desvendou o mistério do Wayfinder.
+1395	Você prestou suas últimas homenagens no túmulo de Legendary Louise.
+1396	Você descobriu a verdade e o destino trágico do Sea Dog DeMarco.
+1397	O [[ancient-spire-outpost|Ancient Spire Outpost]] recebeu uma musicista gentil e talentosa, que depois vendeu seu instrumento.
+1398	O [[sanctuary-outpost|Sanctuary Outpost]] é um lugar lindo. Dizem que a taverna guarda uma arte lendária.

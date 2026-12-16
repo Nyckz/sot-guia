@@ -72,6 +72,12 @@ window.SOT_DATA.articles = (window.SOT_DATA.articles || []).concat([
       ]},
       { h: "Recompensa", p: [
         "O cofre traz tesouro de alto valor, incluindo itens de [[athenas-fortune]]. É um dos eventos que mais atraem PvP."
+      ]},
+      { h: "🧭 O que tem no cofre", p: ["A chave (Fort of Fortune Key) cai do Ashen Lord da última onda. O cofre embaixo do forte pode ter:"], list: [
+        "1 [[chest-of-legends]], 2 Kegs of Ancient Black Powder e 4 Crates of Legendary Voyages",
+        "4–7 Gilded Relics of Ancient Fortune, 0–3 Chalices of Ancient Fortune, 1–2 Villainous Skulls of Ancient Fortune e 0–1 Skull of Ancient Fortune",
+        "3 Stronghold Chests, 2 Crates of Ancient Bone Dust, 2 Stronghold Gunpowder Barrels e 1 Stronghold Skull",
+        "3 [[captains-chest|Captain's Chests]], 3 caixas de mercadoria, 1–5 Mermaid Gems e 1 **Cannon of Rage**"
       ]}
     ],
     tips: [
@@ -102,6 +108,11 @@ window.SOT_DATA.articles = (window.SOT_DATA.articles || []).concat([
       ]},
       { h: "Recompensa", p: [
         "O cofre tem tesouros valorizados pelos [[reapers-bones]] e pela Smugglers' League."
+      ]},
+      { h: "🧭 O que tem no Weapon Cache", p: ["Aberto com a Skull of Arms do Master of Arms:"], list: [
+        "Firebomb Crate, Storage Crate (balas, pranchas e comida) e Storage Crate de munição especial (Bone Callers, Firebombs e Blunderbombs)",
+        "Cannonball Crate of the Damned, Horn of Fair Winds, Skull of Siren Sorrow e Obsidian Ashen Winds Skull",
+        "No forte que surge sozinho (emergente): também Cannon of Rage e Trident of Dark Tides"
       ]}
     ],
     tips: [
@@ -134,11 +145,10 @@ window.SOT_DATA.articles = (window.SOT_DATA.articles || []).concat([
       { h: "Recompensa", p: [
         "Cada navio comum dá o loot normal de navio esqueleto. O navio do capitão costuma deixar:"
       ], list: [
-        "4 Skeleton Captain's Chests",
-        "4 Skeleton Captain's Skulls",
-        "3 [[ritual-skull|Ritual Skulls]] (abrem o [[fort-of-the-damned]])",
-        "3 Ashen Chests",
-        "+ o loot normal de navio esqueleto"
+        "8 Skeleton Captain's Chests e 6 Skeleton Captain's Skulls",
+        "1 [[ritual-skull]] (abre o [[fort-of-the-damned]])",
+        "2 Ashen Chests e 2 Ashen Keys",
+        "+ o loot de um navio esqueleto comum"
       ]}
     ],
     tips: [
@@ -166,7 +176,11 @@ window.SOT_DATA.articles = (window.SOT_DATA.articles || []).concat([
     body: [
       { h: "Como funciona", p: [
         "Igual à [[skeleton-fleet]], com navios mais resistentes. O último navio derruba o **Chest of Fortune**, um dos baús mais valiosos do jogo."
-      ]}
+      ]},
+      { h: "🧭 Recompensa", p: ["Os navios comuns dão o loot normal de [[skeleton-ship|navio esqueleto]] (até 12 itens cada). O navio do capitão deixa:"], list: [
+        "1 **Chest of Fortune**", "1 [[ritual-skull]]", "2 Ashen Keys e 2 Ashen Chests", "8 Skeleton Captain's Chests e 6 Skeleton Captain's Skulls",
+        "+ o loot de um navio esqueleto comum"
+      ]}, { p: ["Os navios afundando ainda andam um pouco e podem bater nas rochas: marque onde cada um afundou para não perder loot."] }
     ],
     tips: [
       "Leve balas de corrente para derrubar o mastro dos esqueletos e escolher a distância.",
@@ -201,6 +215,12 @@ window.SOT_DATA.articles = (window.SOT_DATA.articles || []).concat([
       ]},
       { h: "Não confunda", p: [
         "O tornado da [[legend-of-the-veil]] é **mais grosso**. O da Ghost Fleet é bem fino. Já o tornado vermelho é o [[ashen-winds]]."
+      ]},
+      { h: "🧭 Ondas e números", list: [
+        "**1ª e 3ª onda:** 7 navios fantasma comuns cada. Cada um cai com **3 tiros** de qualquer bala. Alguns largam Storage Crates of the Damned (balas, pranchas e frutas).",
+        "**2ª onda:** dois navios-capitão com as velas do Ashen Dragon, **10 tiros** cada. Cada um deixa 7–9 tesouros fantasmagóricos.",
+        "**Onda final:** o [[burning-blade]] fantasma com dois Ashen Dragons. Só o Burning Blade precisa cair (**24 tiros**). Ele deixa 15 tesouros fantasmagóricos, 1 Captain Skull of the Damned e 1 Cannonball Crate of the Damned.",
+        "Navio fantasma que atravessa o seu causa muito dano no casco, mas não fere a tripulação. Atrás deles ficam minas fantasmas."
       ]}
     ],
     tips: [
@@ -230,6 +250,11 @@ window.SOT_DATA.articles = (window.SOT_DATA.articles || []).concat([
       { h: "Recompensa", list: [
         "**Ashen Winds Skull**: pode ser vendida para a [[order-of-souls]] (ou [[reapers-bones]]) ou usada como lança-chamas.",
         "15 tesouros na versão Devil's Roar (Ashen)."
+      ]},
+      { h: "🧭 O que cai do Ashen Lord", list: [
+        "Garantidos: **Ashen Winds Skull**, **Chest of Rage** e [[ritual-skull]].",
+        "Mais ~15 tesouros Ashen e da Devil's Roar, que sobem do chão por gêiseres: baús Ashen, artefatos, caveiras, caixas de mercadoria, um Collector's Chest e um Ashen Chest destrancado.",
+        "Sob demanda: a Raid Voyage “A Duel with an Ashen Lord” coloca o chefe só para a sua tripulação (sem a nuvem)."
       ]}
     ],
     tips: [
@@ -242,32 +267,88 @@ window.SOT_DATA.articles = (window.SOT_DATA.articles || []).concat([
   },
   {
     id: "burning-blade", cat: "eventos", sub: "ceu",
-    title: "Burning Blade", pt: "Lâmina Ardente", aka: ["flameheart", "navio do flameheart"],
+    title: "Burning Blade", pt: "Lâmina Ardente", aka: ["flameheart", "navio do flameheart", "lamina das almas", "blade of souls", "espada", "ritual", "rituais"],
     img: "burning-blade", imgCap: "O navio de Flameheart", cloud: "burning-blade-cloud",
     sky: "Feixe giratório vermelho-alaranjado saindo do mastro central",
-    summary: "O navio de Flameheart. Afunde e pegue o loot, ou tome o navio e faça rituais para aumentar o valor.",
+    summary: "O navio de Flameheart. Afunde e pegue a Blade of Souls, ou tome o navio e faça rituais nos Skeleton Camps: cada ritual vale 26.000 de ouro.",
     info: [
       ["Tipo", "Evento mundial / navio"],
       ["Sinal no céu", "Feixe de fogo giratório"],
-      ["Canhões", "10 (5 por lado)"],
+      ["Canhões", "10 (5 por lado) + Ashen Roar"],
       ["Tripulação", "Obsidian Skeletons (100 HP, renascem)"],
-      ["Ritual", "+26.000 de ouro por ritual concluído"]
+      ["Ritual", "**+26.000** de ouro cada"],
+      ["Onde fazer rituais", "6 [[skeleton-camps]]"],
+      ["Devolver em", "Reaper's Hideout"]
+    ],
+    specs: [
+      ["Afunda", "Enche de água na **metade** da velocidade de um [[galleon|Galleon]]"],
+      ["Fogo", "Imune (mas explosivos e balas amaldiçoadas funcionam)"],
+      ["Mastros", "Só caem com jogadores no comando: 2 chainshots (ou 1 chainshot + 1 bala)"],
+      ["Derrotado (IA)", "Fica boiando até **10 min** antes de afundar"],
+      ["Ashen Roar", "Duas bolas de fogo para a frente, recarga de **2 min**, uso infinito"],
+      ["Estoque a bordo", "~88 comida, ~284 balas, ~160 pranchas (estimativa da wiki)"],
+      ["Botes", "Leva 2 na popa"]
     ],
     body: [
       { h: "Como funciona", p: [
-        "O navio só ataca se você atirar nele ou chegar muito perto. Depois de derrotar a tripulação, você escolhe:"
-      ], list: [
-        "**Afundar o navio:** encerra o evento e solta o loot, incluindo a Blade of Souls.",
-        "**Jurar lealdade a Flameheart** e assumir o navio. Com ele, você completa rituais nos [[skeleton-camps]] e o valor do navio sobe a cada ritual antes da entrega."
+        "O navio navega sozinho de [[skeleton-camps|Skeleton Camp]] em Skeleton Camp, tripulado por Obsidian Skeletons. Ele só ataca se você **chegar muito perto** ou **atirar nele**. Os esqueletos tampam furos rápido, mas não tiram água. Eles usam Bone Callers, Firebombs e o **Ashen Roar**.",
+        "Com bastante água no porão, o navio solta um pulso laranja: está derrotado. A partir daí você tem 10 minutos para escolher entre os dois caminhos abaixo."
+      ]},
+      { h: "Caminho 1: afundar (a espada)", p: [
+        "Continue atirando até ele afundar. Sai o loot de baixo do convés e a **Blade of Souls** (a espada) é garantida. Se jogadores estavam no comando, ainda cai uma Broken Emissary Flag da [[reapers-bones]]."
+      ]},
+      { h: "Caminho 2: jurar lealdade (o navio)", list: [
+        "Com o navio derrotado, a **maioria** da tripulação segura Interagir na Quest Table da cabine do capitão e jura lealdade a Flameheart.",
+        "O seu navio antigo **afunda** (scuttle). O Burning Blade volta inteiro, sem água, e vira automaticamente um emissário da [[reapers-bones]] grau 1. Alianças são desfeitas.",
+        "Enquanto estiver nele, não dá para começar viagens nem [[lorotas-como-funciona|lorotas]]. Outras tripulações não podem jurar lealdade a ele, só afundá-lo.",
+        "Os Obsidian Skeletons continuam a bordo: atiram e consertam sozinhos, com munição e pranchas infinitas. Mas **não** tiram água, não erguem mastro, não mexem nas velas nem no leme. Isso é com vocês. Eles renascem um número limitado de vezes."
+      ]},
+      { h: "Rituais nos Skeleton Camps", p: [
+        "Com o navio, a tripulação faz rituais nos seis [[skeleton-camps]]. Cada ritual completo **soma 26.000 de ouro** ao navio e **repõe** os Obsidian Skeletons. Não há limite de rituais. O total aparece em qualquer mesa de mapa e na Captain's Table do navio."
+      ], table: { head: ["Skeleton Camp", "Coordenada", "Região"], rows: [
+        ["Picaroon Palms", "I-4", "Shores of Plenty"], ["Lagoon of Whispers", "D-12", "Shores of Plenty"],
+        ["Blind Man's Lagoon", "N-6", "The Wilds"], ["Shiver Retreat", "Q-11", "The Wilds"],
+        ["Lookout Point", "I-20", "Ancient Isles"], ["Barnacle Cay", "O-15", "Ancient Isles"]
+      ]}},
+      { h: "Como fazer o ritual", list: [
+        "Acenda as **duas lanternas** dos lados da porta da torre e desça até o Ancient Temple (escada ou alçapão da alavanca).",
+        "Acenda o **Stargazer** com a sua lanterna. Use o Stargazer junto com o **Skyturner** (gira o céu) para ligar as estrelas e formar as **três constelações** mostradas sobre a cripta.",
+        "Como tripulação do Burning Blade **não vêm ondas**: a cripta abre direto. Acenda as **quatro tochas** nos cantos da mesa do ritual e segure Interagir.",
+        "As constelações sobre os quatro **Ancient Stone Coffers** abrem cofres menores, com 3 pilhas de ouro cada (até ~15.000). Valem para qualquer tripulação."
+      ]},
+      { h: "Quanto vale", p: [
+        "Valores base da wiki, sem bônus de emissário. A espada vale **metade** do navio porque herda os rituais que o navio tinha quando afundou."
+      ], table: { head: ["Rituais", "Devolver o navio", "Vender a Blade of Souls"], rows: [
+        ["0", "14.000", "10.000"], ["1", "26.000", "13.000"], ["2", "52.000", "26.000"], ["3", "78.000", "39.000"],
+        ["4", "104.000", "52.000"], ["5", "130.000", "65.000"], ["10", "260.000", "130.000"]
+      ]}},
+      { h: "A espada: Blade of Souls", list: [
+        "Sai **sempre** que o Burning Blade afunda, seja com esqueletos ou com jogadores no comando. Ela carrega os rituais do navio: afundar um Burning Blade de jogadores com muitos rituais dá uma espada muito valiosa.",
+        "A espada **não faz rituais** sozinha. Para ela valer mais, os rituais precisam ter sido feitos com o navio antes de ele afundar.",
+        "Funciona como um cutlass: dá para correr com ela, golpe de 45, combo de 3 × 45 e investida (segurar o ataque) de 90, que não dá para bloquear. Cada acerto **põe fogo** no alvo.",
+        "Não dá para guardar no inventário, só carregar e largar. Fica marcada em **todas** as mesas de mapa e solta um feixe laranja: todo mundo sabe onde ela está.",
+        "Venda para qualquer companhia com o emissário dela hasteado, ou para a [[reapers-bones]] sem emissário. Se você estava no comando do Burning Blade, só a [[reapers-bones]] compra, no Reaper's Hideout."
+      ]},
+      { h: "Devolver o navio", list: [
+        "Leve o Burning Blade até Captain Flameheart no **Reaper's Hideout**. A maioria da tripulação precisa votar.",
+        "Não dá para devolver em combate nem com navio rival por perto. Se o navio se afastar da ilha, o voto é zerado.",
+        "Você recebe ouro e reputação da [[reapers-bones]] pelos rituais. O navio é afundado e uma sereia leva todos ao navio antigo, que reaparece em outra ilha.",
+        "Devolver o navio **não vende** o tesouro a bordo. Venda tudo antes, aproveitando o emissário da Reaper's Bones."
+      ]},
+      { h: "Tesouro a bordo", p: ["Fica no convés de baixo e pode ser pego sem afundar o navio:"], list: [
+        "1 Ashen Chest of Legends ou Chest of Ancient Tributes", "1–2 Humble Gifts e 1–2 Generous Gifts", "1 Obsidian Ashen Winds Skull",
+        "1 Ashen Captain's Chest e 1 Ashen Marauder's Chest", "3 Magma's Grails", "2 Storage Crates"
       ]}
     ],
     tips: [
-      "Rituais seguidos dão as commendations “Feeding the Fire”.",
-      "Navegar o Burning Blade chama atenção: outros navios vão querer o loot.",
-      "Os Obsidian Skeletons renascem: limpe rápido e tome o leme."
+      "Antes de jurar lealdade, venda ou leve o loot do seu navio: ele **afunda** na hora.",
+      "Faça os rituais em sequência: 4 seguidos contam para a condecoração [[k:feeding-the-fire|Feeding the Fire]].",
+      "Navegar o Burning Blade chama atenção: o valor dele aparece no mapa. Devolva quando achar que já arriscou o bastante.",
+      "Vai caçar um Burning Blade de jogadores? Use explosivos e balas amaldiçoadas (fogo não funciona) e derrube os mastros com chainshot.",
+      "Os Obsidian Skeletons renascem: limpe rápido e tome o leme antes de jurar lealdade."
     ],
-    related: ["skeleton-camps", "ghost-fleet", "ashen-winds", "orb-of-secrets"],
-    src: ["Burning Blade (World Event)", "Encounters"]
+    related: ["skeleton-camps", "orb-of-secrets", "ghost-fleet", "ashen-winds", "reapers-bones"],
+    src: ["Burning Blade (World Event)", "Blade of Souls", "Skeleton Camps", "Encounters"]
   },
   {
     id: "fort-of-the-damned", cat: "eventos", sub: "ceu",
@@ -335,6 +416,10 @@ window.SOT_DATA.articles = (window.SOT_DATA.articles || []).concat([
       ]},
       { h: "Não confunda", p: [
         "O tornado dessa viagem costuma ser confundido com o da [[ghost-fleet]]. O da Veil é bem mais grosso."
+      ]},
+      { h: "🧭 Recompensa", p: ["Cada capítulo dá tesouro de alto valor e de [[athenas-fortune]]. A maior parte fica na entrada da Ghost Garrison central, no fim do último capítulo:"], list: [
+        "1 [[chest-of-legends]]", "1 Ancient Chest com 1 Veil Stone e 2 tesouros da Athena's Fortune", "3 tesouros da Athena's Fortune",
+        "20–30 Chests, Skulls e Ashes of the Damned (mistura aleatória)"
       ]}
     ],
     tips: ["Tornado fino = Ghost Fleet. Tornado grosso = Legend of the Veil. Tornado vermelho = [[ashen-winds]]."],
@@ -409,6 +494,12 @@ window.SOT_DATA.articles = (window.SOT_DATA.articles || []).concat([
       ]},
       { h: "Ancient Megalodons", p: [
         "Os dois Ancients aparecem marcados no Map Table para quem chega ao Grau V de emissário do [[hunters-call]]. Eles são bem mais resistentes e têm habilidades próprias."
+      ]},
+      { h: "🧭 Recompensa", p: ["Qualquer Megalodon comum deixa, onde morreu:"], list: [
+        "4–6 pedaços de carne de Megalodon",
+        "5–12 tesouros aleatórios: caixas e pacotes do Hunter's Call, baús comuns, Ashen e amaldiçoados, Skeleton Captain's Chests e Skulls, itens Stronghold, artefatos, Mermaid Gems e Collector's Chests",
+        "Só no encontro que surge sozinho: 0–2 Pristine Boar Tusks e 0–2 Pristine Megalodon Scales",
+        "Navegando como emissário de uma companhia (menos Reaper's Bones), matar o Megalodon também sobe o grau do emissário."
       ]}
     ],
     tips: [
@@ -441,6 +532,10 @@ window.SOT_DATA.articles = (window.SOT_DATA.articles || []).concat([
       ]},
       { h: "Como evitar", p: [
         "O Kraken **não ataca** navio que esteja perto de ilha, seapost ou [[shipwrecks|naufrágio]]. Depois de um evento, fique perto de terra até o próximo começar."
+      ]},
+      { h: "🧭 Recompensa", p: ["Onde cada tentáculo morre, pássaros marcam o loot, que pode ser pego antes do fim da luta. Cada tentáculo deixa:"], list: [
+        "1 pedaço de carne de Kraken (cozinhe: ver [[cozinha]])",
+        "1–2 tesouros de quase qualquer tipo (baús, artefatos, caveiras, Mermaid Gems, caixas de mercadoria, garrafas). Nunca Chest of Legends."
       ]}
     ],
     tips: [
@@ -499,6 +594,9 @@ window.SOT_DATA.articles = (window.SOT_DATA.articles || []).concat([
         "Uma **Store Room Key** fica escondida no forte e abre a sala de cima.",
         "Fogão que cozinha 4 itens de uma vez.",
         "Barris com 50 balas de canhão e ~15 pranchas cada."
+      ]},
+      { h: "🧭 Recompensa", p: ["Três lugares com tesouro: a **Treasury** (aberta com a Fortress Treasury Key do capitão), o **Store Room** (Store Room Key escondida) e os **esconderijos secretos** espalhados. Tudo junto vale entre **15.000 e 25.000** de ouro sem emissário."], list: [
+        "Também tem 3–6 barris de pólvora e um baú vazio para carregar loot."
       ]}
     ],
     tips: [
@@ -528,6 +626,17 @@ window.SOT_DATA.articles = (window.SOT_DATA.articles || []).concat([
         "As constelações sobre os Stone Coffers abrem baús menores.",
         "Alinhando as três constelações da cripta, começam ondas de Obsidian Skeletons. A última traz o Raider of Secrets.",
         "Na cripta fica a [[orb-of-secrets]]: com ela você **para** o ritual ou, se estiver navegando o [[burning-blade]], **completa** o ritual e ganha Ancient Knowledge."
+      ]},
+      { h: "Onde ficam", table: { head: ["Skeleton Camp", "Coordenada", "Região"], rows: [
+        ["Picaroon Palms", "I-4", "Shores of Plenty"], ["Lagoon of Whispers", "D-12", "Shores of Plenty"],
+        ["Blind Man's Lagoon", "N-6", "The Wilds"], ["Shiver Retreat", "Q-11", "The Wilds"],
+        ["Lookout Point", "I-20", "Ancient Isles"], ["Barnacle Cay", "O-15", "Ancient Isles"]
+      ]}},
+      { h: "🧭 O que dá pra fazer", list: [
+        "**Parar o ritual (qualquer tripulação):** alinhe as três constelações da cripta e vença as ondas de Obsidian Skeletons e Obsidian Gunpowder Skeletons. A última traz o Raider of Secrets (os esqueletos que sobram não fogem). A cripta abre: segure Interagir na mesa. Prêmio: 1 [[orb-of-secrets]] e 4 pilhas de ouro.",
+        "**Completar o ritual (só tripulação do [[burning-blade]]):** sem ondas. Acenda as quatro tochas da mesa e segure Interagir: +26.000 de ouro no valor do navio e os Obsidian Skeletons do navio são repostos.",
+        "**Cofres de pedra (todos):** cada um dos quatro Ancient Stone Coffers abre por um tempo quando você completa a constelação desenhada sobre ele. Cada um tem 3 pilhas de ouro (até ~15.000).",
+        "**Raid sob demanda:** a viagem “A Raid on a Skeleton Camp” troca a Orb of Secrets por tesouro da companhia."
       ]}
     ],
     tips: [
@@ -598,7 +707,8 @@ window.SOT_DATA.articles = (window.SOT_DATA.articles || []).concat([
       ]},
       { h: "Como destruir", p: [
         "Qualquer arma funciona. Um tiro de Flintlock equivale a um combo de 3 golpes de Cutlass, e o Eye of Reach e o Blunderbuss à queima-roupa batem mais forte. Barril de pólvora só funciona bem com a estátua encalhada."
-      ]}
+      ]},
+      { h: "🧭 Recompensa", p: ["Cada estátua destruída solta **1 a 3 Mermaid Gems** da cor dela (safira, esmeralda ou rubi). Elas vendem para qualquer companhia."] }
     ],
     tips: [
       "Esvazie o Blunderbuss ou o Eye of Reach e termine na espada, sem parar.",

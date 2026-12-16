@@ -1,6 +1,7 @@
 /*
  * App principal: wiki com categorias, catálogo, artigos e ferramentas.
- * Rotas por hash: #/ (início), #/c/<categoria>[/<sub>], #/w/<artigo>, #/cozinha, #/temporada.
+ * Rotas por hash: #/ (início), #/c/<categoria>[/<sub>], #/w/<artigo>, #/cozinha, #/temporada,
+ *   #/cond (condecorações) · #/cond/g/<grupo> · #/cond/s/<grupo>/<seção>[/<foco>] · #/cond/<id>.
  * Tudo que vem de dados é escapado com esc(), porque parte pode vir da internet.
  */
 (function () {
@@ -27,20 +28,74 @@
   const subOf = (c, id) => (c && c.subs || []).find(s => s.id === id);
   const inCat = (cid, sid) => (D().articles || []).filter(a => a.cat === cid && (!sid || a.sub === sid))
     .sort((a, b) => (a.order || 0) - (b.order || 0)); // sort estável: sem "order", vale a ordem dos dados
+  // categoria "comms" (condecorações) não tem artigos: conta e abre as condecorações
+  const catCount = c => c.comms ? (D().comms || []).length : inCat(c.id).length;
+  const catHref = c => c.comms ? "#/cond" : "#/c/" + c.id;
+
+  /* ---------- condecorações (data/condecoracoes.js) ---------- */
+  let CM = null;
+  function cmIndex() {
+    const list = D().comms || [];
+    if (CM && CM.list === list) return CM;
+    const rev = {}; // condecoração -> artigos que a citam
+    for (const [aid, ids] of Object.entries(D().commLinks || {})) ids.forEach(id => (rev[id] = rev[id] || []).push(aid));
+    CM = { list, by: new Map(list.map(c => [c.id, c])), groups: D().commGroups || [], rev };
+    return CM;
+  }
+  const comm = id => cmIndex().by.get(id);
+  const cgroup = id => cmIndex().groups.find(g => g.id === id);
+  const csec = (g, id) => (g && g.secs || []).find(s => s.id === id);
+  const inSec = (gid, sid) => cmIndex().list.filter(c => c.g === gid && (!sid || c.s === sid));
+  const cimg = id => `assets/img/cm/${encodeURIComponent(id)}.webp`;
+  const secHref = (gid, sid, focus) => `#/cond/s/${gid}/${sid}${focus ? "/" + focus : ""}`;
 
   /* ---------- texto rico: [[id|rótulo]] e **negrito** ---------- */
-  // [[c-<categoria>]] aponta para o catálogo da categoria
+  // [[c-<categoria>]] aponta para o catálogo da categoria; [[k:<id>]] para uma condecoração
   const catLink = id => id.startsWith("c-") ? cat(id.slice(2)) : null;
-  function href(id) { return TOOLS[id] ? `#/${id}` : catLink(id) ? `#/c/${id.slice(2)}` : `#/w/${id}`; }
-  function label(id) { return TOOLS[id] ? TOOLS[id].name : catLink(id) ? catLink(id).name : (art(id) ? art(id).title : id); }
-  function rich(text) {
+  const known = id => id.startsWith("k:") ? comm(id.slice(2)) : (TOOLS[id] || catLink(id) || art(id));
+  function href(id) { return id.startsWith("k:") ? `#/cond/${id.slice(2)}` : TOOLS[id] ? `#/${id}` : catLink(id) ? `#/c/${id.slice(2)}` : `#/w/${id}`; }
+  function label(id) {
+    if (id.startsWith("k:")) return comm(id.slice(2)) ? comm(id.slice(2)).n : id.slice(2);
+    return TOOLS[id] ? TOOLS[id].name : catLink(id) ? catLink(id).name : (art(id) ? tt(art(id)) : id);
+  }
+  const LINK_RX = /\[\[((?:k:)?[a-z0-9-]+)(?:\|([^\]]+))?\]\]/g;
+
+  /* ---------- glossário: troca o nome em inglês pelo oficial em PT-BR (data/glossario.js) ---------- */
+  let GL = null;
+  function glInit() {
+    const g = D().glossary || {};
+    const rxEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/['’]/g, "['’]");
+    const map = new Map();
+    (g.keep || []).forEach(k => map.set(k.replace(/’/g, "'"), k));
+    (g.terms || []).forEach(([en, pt]) => map.set(en.replace(/’/g, "'"), pt));
+    const all = [...map.keys()].sort((a, b) => b.length - a.length); // o mais comprido ganha
+    GL = { src: g, map, rx: all.length ? new RegExp(`(?<![\\wÀ-ÿ'’])(?:${all.map(rxEsc).join("|")})(?![\\wÀ-ÿ'’])`, "g") : null,
+      fixes: (g.fixes || []).map(([r, s]) => [new RegExp(r, "g"), s]) };
+  }
+  const glWords = s => s.replace(GL.rx, m => GL.map.get(m.replace(/’/g, "'")) ?? m);
+  function gl(text) {
+    if (!GL || GL.src !== D().glossary) glInit();
+    let s = String(text ?? "");
+    if (!GL.rx || !s) return s;
+    // link sem rótulo ganha o nome mostrado, para o acerto de gênero ("da Ossos" -> "dos Ossos") funcionar
+    s = s.replace(/\[\[((?:k:)?[a-z0-9-]+)\]\]/g, (m, id) => known(id) ? `[[${id}|${label(id)}]]` : m);
+    // troca no texto e nos rótulos dos links, nunca no id do link
+    s = s.split(/(\[\[(?:k:)?[a-z0-9-]+\|?)/).map(p => p.startsWith("[[") ? p : glWords(p)).join("");
+    for (const [r, t] of GL.fixes) s = s.replace(r, t);
+    return s;
+  }
+  const tt = a => gl(a.title); // título mostrado (PT oficial quando existe)
+  // subtítulo: o nome em inglês quando o título foi traduzido; senão a tradução descritiva
+  const subT = a => tt(a) !== a.title ? a.title : (a.pt && a.pt !== a.title ? a.pt : "");
+
+  function richRaw(text) { // sem glossário: recompensas e nomes de itens ficam como no jogo
     return esc(text)
-      .replace(/\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g, (m, id, lbl) =>
-        (TOOLS[id] || catLink(id) || art(id)) ? `<a class="wl" href="${href(id)}">${lbl || esc(label(id))}</a>` : (lbl || esc(id)))
+      .replace(LINK_RX, (m, id, lbl) => known(id) ? `<a class="wl" href="${href(id)}">${lbl || esc(label(id))}</a>` : (lbl || esc(id)))
       .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
   }
+  const rich = text => richRaw(gl(text));
   // versão sem links (para dentro de cards, que já são links, e para a busca)
-  const plainRaw = t => String(t || "").replace(/\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g, (m, id, l) => l || label(id)).replace(/\*\*/g, "");
+  const plainRaw = t => gl(t).replace(LINK_RX, (m, id, l) => l || label(id)).replace(/\*\*/g, "");
   const plain = t => esc(plainRaw(t));
 
   const confTag = c => c === "verificar" ? '<span class="tag warn" title="Algumas informações ainda precisam ser conferidas">verificar</span>' : "";
@@ -82,15 +137,15 @@
     return `<a class="xcard" href="#/w/${esc(a.id)}"${a.color ? ` style="--fc:${esc(a.color)}"` : ""}>
       ${thumb(a.img, a.imgFit)}
       <div class="xbody">
-        <div class="xtitle">${esc(a.title)}</div>
-        ${a.pt && a.pt !== a.title ? `<div class="xpt">${esc(a.pt)}</div>` : ""}
+        <div class="xtitle">${esc(tt(a))}</div>
+        ${subT(a) ? `<div class="xpt">${esc(subT(a))}</div>` : ""}
         <p>${plain(a.summary)}</p>
         <div class="xfoot">${badgeFor(a)} ${confTag(a.conf)}</div>
       </div></a>`;
   }
   const cards = list => list.length ? `<div class="cards">${list.map(card).join("")}</div>` : '<p class="muted">Nada encontrado.</p>';
   function mini(a) {
-    return `<a class="mini" href="#/w/${esc(a.id)}">${thumb(a.img, a.imgFit)}<span><b>${esc(a.title)}</b><small>${plain(a.summary)}</small></span></a>`;
+    return `<a class="mini" href="#/w/${esc(a.id)}">${thumb(a.img, a.imgFit)}<span><b>${esc(tt(a))}</b><small>${plain(a.summary)}</small></span></a>`;
   }
   function crumbs(parts) {
     return `<nav class="crumbs" aria-label="Você está em"><a href="#/">Início</a>${parts.map(p =>
@@ -104,15 +159,24 @@
       const list = (D().articles || []).filter(a => a.sky);
       return `<div class="skygrid">${list.map(a => `
         <a class="sky" href="#/w/${esc(a.id)}">${thumb(a.cloud || a.img)}
-          <b>${esc(a.title)}</b><small>${plain(a.sky)}</small></a>`).join("")}</div>`;
+          <b>${esc(tt(a))}</b><small>${plain(a.sky)}</small></a>`).join("")}</div>`;
     },
     tales() {
       const c = cat("lorotas");
       return c.subs.map(s => {
         const list = inCat("lorotas", s.id);
         return list.length ? `<h4>${esc(s.name)}</h4><ol class="talelist">${list.map(a =>
-          `<li><a class="wl" href="#/w/${esc(a.id)}">${esc(a.title)}</a> <span class="muted">· ${plain((a.info.find(r => r[0] === "Onde começa") || [])[1] || "")}</span></li>`).join("")}</ol>` : "";
+          `<li><a class="wl" href="#/w/${esc(a.id)}">${esc(tt(a))}</a> <span class="muted">· ${plain((a.info.find(r => r[0] === "Onde começa") || [])[1] || "")}</span></li>`).join("")}</ol>` : "";
       }).join("");
+    },
+    glossario() {
+      const t = ((D().glossary || {}).terms || []).filter(([en, pt]) => /^[A-Z]/.test(en) && en !== pt && !/^The /.test(en))
+        .slice().sort((a, b) => norm(a[1]).localeCompare(norm(b[1])));
+      return `<div class="filterbar"><input class="search" data-glq placeholder="Procurar nome em português ou inglês..." autocomplete="off"></div>
+        <div class="tablewrap"><table class="table" id="gltab"><thead><tr><th>Em português</th><th>Em inglês</th><th>Situação</th></tr></thead><tbody>
+        ${t.map(([en, pt, st]) => `<tr data-q="${esc(norm(en + " " + pt))}"><td><b>${esc(pt)}</b></td><td>${esc(en)}</td>
+          <td>${st === "o" ? '<span class="tag free">oficial</span>' : '<span class="tag warn" title="Segue o padrão oficial, mas ainda não foi visto escrito pela Rare">provável</span>'}</td></tr>`).join("")}
+        </tbody></table></div>`;
     },
     pvpNaval: () => pvpList(D().pvpNaval),
     pvpLand: () => pvpList(D().pvpLand)
@@ -120,15 +184,169 @@
   const pvpList = arr => (arr || []).map(x => `<div class="pvp-item"><b>${esc(x.title)}</b><p>${rich(x.text)}</p></div>`).join("");
 
   function section(s) {
-    let h = s.h ? `<h2>${esc(s.h)}</h2>` : "";
+    let h = s.h ? `<h2>${esc(gl(s.h))}</h2>` : "";
     if (s.p) h += [].concat(s.p).map(t => `<p>${rich(t)}</p>`).join("");
     if (s.list) h += `<ul>${s.list.map(t => `<li>${rich(t)}</li>`).join("")}</ul>`;
-    if (s.table) h += `<div class="tablewrap"><table class="table"><thead><tr>${s.table.head.map(x => `<th>${esc(x)}</th>`).join("")}</tr></thead>
+    if (s.table) h += `<div class="tablewrap"><table class="table"><thead><tr>${s.table.head.map(x => `<th>${esc(gl(x))}</th>`).join("")}</tr></thead>
       <tbody>${s.table.rows.map(r => `<tr>${r.map(c => `<td>${rich(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
     if (s.gallery) h += `<div class="gallery">${s.gallery.map(g => `<figure>${thumb(g.img, "contain")}<figcaption>${rich(g.cap)}</figcaption></figure>`).join("")}</div>`;
     if (s.widget && widgets[s.widget]) h += widgets[s.widget]();
     return `<section>${h}</section>`;
   }
+
+  /* ---------- peças das condecorações ---------- */
+  const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+  const num = v => /^\d+$/.test(v) ? Number(v).toLocaleString("pt-BR") : v;
+  const ONE = { vezes: "vez", jornadas: "jornada", "baús": "baú", peixes: "peixe", tesouros: "tesouro", navios: "navio", caixas: "caixa",
+    caveiras: "caveira", disputas: "disputa", "peças": "peça", jogadores: "jogador", esqueletos: "esqueleto", fortes: "forte", mapas: "mapa",
+    "missões": "missão", chaves: "chave", animais: "animal", barris: "barril", encomendas: "encomenda", bandeiras: "bandeira", milhas: "milha",
+    "milhas náuticas": "milha náutica", mercadorias: "mercadoria", "condecorações": "condecoração", pratos: "prato", tiros: "tiro",
+    inimigos: "inimigo", mastros: "mastro", ilhas: "ilha", "tubarões": "tubarão", rituais: "ritual", artefatos: "artefato", phantoms: "phantom" };
+  const qty = (v, u) => { u = gl(u || ""); return num(v) + (u ? " " + (v === "1" && ONE[u] ? ONE[u] : u) : ""); };
+  function cmTags(c) {
+    const t = [];
+    if (c.gr && c.gr.length > 1) t.push(`<span class="tag">${c.gr.length} graus</span>`);
+    if (c.ti) t.push(`<span class="tag gold">título</span>`);
+    if (c.d) t.push(`<span class="tag">🪙 ${c.d} doubloons</span>`);
+    if (c.tl) t.push(`<span class="tag st-soon">tempo limitado</span>`);
+    if (c.hs) t.push(`<span class="tag" title="Só conta no modo Aventura (mar aberto)">só Aventura</span>`);
+    if (c.rm) t.push(`<span class="tag warn">removida</span>`);
+    if (c.dc) t.push(`<span class="tag warn">descontinuada</span>`);
+    return t.join(" ");
+  }
+  const cmQ = c => esc(norm(c.n + " " + plainRaw(c.t) + " " + (c.ti || "")));
+  function cmRow(c, focus) {
+    return `<a class="cmrow${c.rm || c.dc ? " off" : ""}${focus === c.id ? " flash" : ""}" id="cm-${esc(c.id)}" href="#/cond/${esc(c.id)}" data-q="${cmQ(c)}">
+      <span class="cmimg"><img src="${cimg(c.id)}" alt="" loading="lazy" ${IMG_ERR}></span>
+      <span class="cmtxt"><b>${esc(c.n)}</b><small>${plain(c.t)}</small><span class="cmtags">${cmTags(c)}</span></span></a>`;
+  }
+  const cmRows = (list, focus) => `<div class="cmlist">${list.map(c => cmRow(c, focus)).join("")}</div>`;
+  const cmFilter = what => `<input class="search" data-cmfilter placeholder="Filtrar ${esc(what)}..." autocomplete="off">`;
+  const cmCrumbs = (g, s, last) => {
+    const p = [{ name: "Condecorações", href: "#/cond" }];
+    if (g) p.push({ name: gl(g.name), href: "#/cond/g/" + g.id });
+    if (s) p.push({ name: gl(s.name), href: secHref(g.id, s.id) });
+    if (last) p.push({ name: last });
+    p[p.length - 1] = { name: p[p.length - 1].name }; // último item sem link
+    return crumbs(p);
+  };
+  // bloco "Condecorações relacionadas" no fim dos artigos
+  function cmRelated(a) {
+    const groups = cmIndex().groups;
+    const g = groups.find(x => x.art === a.id);
+    const secs = [];
+    groups.forEach(x => x.secs.forEach(s => { if (s.art === a.id) secs.push([x, s]); }));
+    const ids = (D().commLinks || {})[a.id] || [];
+    const list = ids.map(comm).filter(Boolean);
+    if (!g && !secs.length && !list.length) return "";
+    const FIRST = 8;
+    return `<section class="cmrel"><h2>🎖️ Condecorações relacionadas</h2>
+      ${g ? `<a class="cmgo" href="#/cond/g/${esc(g.id)}">Ver as ${inSec(g.id).length} condecorações de ${esc(gl(g.name))} →</a>` : ""}
+      ${secs.length ? `<div class="chips">${secs.map(([x, s]) => `<a class="chip" href="${secHref(x.id, s.id)}">${x.icon} ${esc(gl(s.name))} · ${inSec(x.id, s.id).length}</a>`).join("")}</div>` : ""}
+      ${list.length ? cmRows(list.slice(0, FIRST)) + (list.length > FIRST ? `<details class="cmmore"><summary>Mostrar mais ${list.length - FIRST}</summary>${cmRows(list.slice(FIRST))}</details>` : "") : ""}
+    </section>`;
+  }
+
+  const condViews = {
+    index() {
+      const { list, groups } = cmIndex();
+      return `
+        ${crumbs([{ name: "Condecorações" }])}
+        <h1>🎖️ Condecorações <small class="muted">Commendations</small></h1>
+        <p class="lead">As ${list.length.toLocaleString("pt-BR")} condecorações do jogo, separadas como na aba Reputação. Toque numa para ver as metas de cada grau, o que ela libera e onde fazer.</p>
+        <div class="panel">
+          <h2>Como funcionam</h2>
+          <ul>
+            <li>A maioria das condecorações das companhias tem <b>5 graus</b>: o progresso continua de um grau para o outro, só a meta aumenta.</li>
+            <li>Elas liberam <b>cosméticos</b> para comprar, <b>títulos</b> e às vezes <b>doubloons</b>. Salvo aviso, a recompensa vem no último grau.</li>
+            <li>Toda condecoração de companhia também dá um pouco de <b>reputação</b> (uma vez por grau).</li>
+            <li>No jogo: menu ▸ Reputação ▸ escolha a companhia. A etiqueta <span class="tag">só Aventura</span> marca as que não contam em Mares Personalizados nem em eventos à parte.</li>
+          </ul>
+        </div>
+        <div class="filterbar">
+          <input class="search" id="cm-q" placeholder="Buscar entre todas as condecorações (nome ou descrição)..." autocomplete="off">
+        </div>
+        <div id="cm-res"></div>
+        <div class="catgrid" id="cm-groups">${groups.map(g => `
+          <a class="catcard" href="#/cond/g/${esc(g.id)}">${thumb(g.img)}
+            <div><b>${g.icon} ${esc(gl(g.name))}</b> <span class="tag">${inSec(g.id).length}</span><p>${esc(gl(g.desc))}</p></div></a>`).join("")}
+        </div>
+        <p class="sources">Fonte: <a href="${wikiUrl("Commendations")}" target="_blank" rel="noopener">Commendations</a> (seaofthieves.wiki.gg). Descrições traduzidas por nós; os nomes ficam como no jogo.</p>`;
+    },
+
+    group(gid) {
+      const g = cgroup(gid);
+      if (!g) return views.notFound();
+      const body = g.folders
+        ? `<div class="catgrid cmfolders">${g.secs.map(s => { const l = inSec(g.id, s.id); return `
+            <a class="catcard" href="${secHref(g.id, s.id)}" data-q="${esc(norm(s.name + " " + l.map(c => c.n).join(" ")))}">
+              <div class="thumb contain"><img src="${cimg(l[0].id)}" alt="" loading="lazy" ${IMG_ERR}></div>
+              <div><b>${esc(gl(s.name))}</b> <span class="tag">${l.length}</span><p>${s.yr ? esc(s.yr) : ""}${s.art && art(s.art) ? `${s.yr ? " · " : ""}${esc(tt(art(s.art)))}` : ""}</p></div></a>`; }).join("")}</div>`
+        : g.secs.map(s => `<h2 class="sect"><a href="${secHref(g.id, s.id)}">${esc(gl(s.name))}</a> <span class="tag">${inSec(g.id, s.id).length}</span></h2>
+            ${cmRows(inSec(g.id, s.id))}`).join("");
+      return `
+        ${cmCrumbs(g)}
+        <h1>${g.icon} ${esc(gl(g.name))}</h1>
+        <p class="lead">${esc(gl(g.desc))}</p>
+        ${g.art && art(g.art) ? `<div class="panel">${mini(art(g.art))}</div>` : ""}
+        <div class="filterbar">${cmFilter(g.folders ? "seções" : "condecorações")}</div>
+        <div data-cmbox>${body}</div>`;
+    },
+
+    section(gid, sid, focus) {
+      const g = cgroup(gid), s = csec(g, sid);
+      if (!s) return views.notFound();
+      const i = g.secs.indexOf(s), p = g.secs[i - 1], n = g.secs[i + 1];
+      return `
+        ${cmCrumbs(g, s)}
+        <h1>${g.icon} ${esc(gl(s.name))} ${s.yr ? `<small class="muted">${esc(s.yr)}</small>` : ""}</h1>
+        <p class="lead">${inSec(g.id, s.id).length} condecorações de ${esc(gl(g.name))}.</p>
+        ${s.art && art(s.art) ? `<div class="panel"><div class="small muted">Onde fazer</div>${mini(art(s.art))}</div>` : ""}
+        <div class="filterbar">${cmFilter("condecorações")}</div>
+        <div data-cmbox>${cmRows(inSec(g.id, s.id), focus)}</div>
+        ${p || n ? `<nav class="talenav">${p ? `<a href="${secHref(g.id, p.id)}">← ${esc(gl(p.name))}</a>` : "<span></span>"}${n ? `<a href="${secHref(g.id, n.id)}">${esc(gl(n.name))} →</a>` : ""}</nav>` : ""}`;
+    },
+
+    item(id) {
+      const c = comm(id);
+      if (!c) return views.notFound();
+      const g = cgroup(c.g), s = csec(g, c.s);
+      const sibs = inSec(c.g, c.s).filter(x => x !== c);
+      const where = [...new Set([].concat(s && s.art ? [s.art] : [], cmIndex().rev[c.id] || []))].map(art).filter(Boolean);
+      const grades = (c.gr || []).length > 1 || (c.rwg || []).some(Boolean);
+      return `
+        ${cmCrumbs(g, s, c.n)}
+        <a class="backbtn" href="${secHref(c.g, c.s, c.id)}">← Voltar para ${esc(gl(s.name))}</a>
+        <article class="art cmitem">
+          <header class="cmhead">
+            <div class="cmbig"><img src="${cimg(c.id)}" alt="" ${IMG_ERR}></div>
+            <div>
+              <h1>${esc(c.n)}</h1>
+              <p class="artsub">${g.icon} ${esc(gl(g.name))} · ${esc(gl(s.name))}</p>
+              <div class="cmtags">${cmTags(c)}</div>
+            </div>
+          </header>
+          <p class="lead">${rich(c.t)}</p>
+          ${grades ? `<section><h2>Graus</h2><div class="tablewrap"><table class="table"><thead><tr><th>Grau</th><th>Meta</th><th>Recompensa</th></tr></thead><tbody>
+            ${Array.from({ length: Math.max((c.gr || []).length, (c.rwg || []).length) }, (_, i) => `<tr><th>${ROMAN[i] || i + 1}</th>
+              <td>${c.gr && c.gr[i] ? esc(qty(c.gr[i], c.u)) : "—"}</td><td>${c.rwg && c.rwg[i] ? richRaw(c.rwg[i]) : '<span class="muted">—</span>'}</td></tr>`).join("")}
+            </tbody></table></div></section>` : (c.gr && c.gr[0] && c.gr[0] !== "1" ? `<p><b>Meta:</b> ${esc(qty(c.gr[0], c.u))}</p>` : "")}
+          ${c.rw || c.ti || c.d ? `<section><h2>Recompensa</h2><ul>
+            ${c.ti ? `<li>Título <b>${esc(c.ti)}</b></li>` : ""}
+            ${c.rw ? `<li>${richRaw(c.rw)}</li>` : ""}
+            ${c.d ? `<li>${c.d} doubloons${c.dtl ? " (só enquanto o evento durou)" : ""}</li>` : ""}</ul></section>` : ""}
+          ${c.tl || c.rm || c.dc || c.hs ? `<aside class="tips"><h3>⚓ Bom saber</h3><ul>
+            ${c.tl ? "<li>Era de um evento <b>por tempo limitado</b>: só dava para fazer enquanto ele durou.</li>" : ""}
+            ${c.rm ? "<li>Esta condecoração foi <b>removida</b> do jogo.</li>" : ""}
+            ${c.dc ? "<li><b>Descontinuada</b>: não dá mais para progredir nela.</li>" : ""}
+            ${c.hs ? "<li>Só conta no <b>modo Aventura</b> (não conta em Mares Personalizados).</li>" : ""}</ul></aside>` : ""}
+          ${where.length ? `<h2>Onde fazer e relacionados</h2><div class="minis">${where.map(mini).join("")}</div>` : ""}
+          ${sibs.length ? `<h2>Mais em ${esc(gl(s.name))} <span class="tag">${sibs.length}</span></h2>${cmRows(sibs.slice(0, 12))}
+            ${sibs.length > 12 ? `<p><a class="wl" href="${secHref(c.g, c.s)}">Ver todas as ${sibs.length + 1} →</a></p>` : ""}` : ""}
+          <p class="sources">Fonte: <a href="${wikiUrl("Commendations")}#${encodeURIComponent(c.n.replace(/ /g, "_"))}" target="_blank" rel="noopener">Commendations</a> (seaofthieves.wiki.gg)</p>
+        </article>`;
+    }
+  };
 
   /* ---------- telas ---------- */
   const views = {
@@ -156,7 +374,7 @@
           <div class="panel">
             <h2>📅 Agora e em breve</h2>
             ${evs.length ? `<ul class="evlist">${evs.map(e => `
-              <li><a class="wl" href="${e.id && art(e.id) ? "#/w/" + esc(e.id) : "#/temporada"}">${esc(e.name)}</a>
+              <li><a class="wl" href="${e.id && art(e.id) ? "#/w/" + esc(e.id) : "#/temporada"}">${esc(gl(e.name))}</a>
               <span class="tag st-${e.st.k}">${esc(e.st.label)}</span>
               <small class="muted">${fmtDate(e.start)} – ${fmtDate(e.end)}</small></li>`).join("")}</ul>`
               : '<p class="muted">Nenhum evento marcado.</p>'}
@@ -165,13 +383,13 @@
 
         <div class="panel">
           <div class="row-between"><h2>☁️ Viu isso no céu?</h2><a class="wl small" href="#/w/como-ler-o-ceu">guia completo →</a></div>
-          <div class="skystrip">${sky.map(a => `<a class="sky" href="#/w/${esc(a.id)}">${thumb(a.cloud || a.img)}<b>${esc(a.title)}</b></a>`).join("")}</div>
+          <div class="skystrip">${sky.map(a => `<a class="sky" href="#/w/${esc(a.id)}">${thumb(a.cloud || a.img)}<b>${esc(tt(a))}</b></a>`).join("")}</div>
         </div>
 
         <h2 class="sect">📚 Wiki</h2>
         <div class="catgrid">${(D().categories || []).map(c => `
-          <a class="catcard" href="#/c/${esc(c.id)}">${thumb(c.img)}
-            <div><b>${c.icon} ${esc(c.name)}</b> <span class="tag">${inCat(c.id).length}</span><p>${esc(c.desc)}</p></div></a>`).join("")}
+          <a class="catcard" href="${catHref(c)}">${thumb(c.img)}
+            <div><b>${c.icon} ${esc(c.name)}</b> <span class="tag">${catCount(c)}</span><p>${esc(c.desc)}</p></div></a>`).join("")}
         </div>
 
         <div class="panel">
@@ -214,38 +432,39 @@
       const path = [];
       if (c) path.push({ name: c.name, href: "#/c/" + c.id });
       if (sub) path.push({ name: sub.name, href: `#/c/${c.id}/${sub.id}` });
-      path.push({ name: a.title });
+      path.push({ name: tt(a) });
 
       // lorotas: anterior / próxima dentro do arco
       let nav = "";
       if (a.cat === "lorotas" && a.order) {
         const arc = inCat(a.cat, a.sub), i = arc.indexOf(a);
         const p = arc[i - 1], n = arc[i + 1];
-        if (p || n) nav = `<nav class="talenav">${p ? `<a href="#/w/${esc(p.id)}">← ${esc(p.title)}</a>` : "<span></span>"}${n ? `<a href="#/w/${esc(n.id)}">${esc(n.title)} →</a>` : ""}</nav>`;
+        if (p || n) nav = `<nav class="talenav">${p ? `<a href="#/w/${esc(p.id)}">← ${esc(tt(p))}</a>` : "<span></span>"}${n ? `<a href="#/w/${esc(n.id)}">${esc(tt(n))} →</a>` : ""}</nav>`;
       }
       const rel = (a.related || []).map(art).filter(Boolean);
       return `
         ${crumbs(path)}
         <article class="art"${a.color ? ` style="--fc:${esc(a.color)}"` : ""}>
           <header class="arthead">
-            <h1>${esc(a.title)}</h1>
-            ${a.pt && a.pt !== a.title ? `<p class="artsub">${esc(a.pt)}</p>` : ""}
+            <h1>${esc(tt(a))}</h1>
+            ${subT(a) ? `<p class="artsub">${esc(subT(a))}${subT(a) === a.title ? ' <span class="muted small">(nome em inglês)</span>' : ""}</p>` : ""}
             ${confTag(a.conf)}
           </header>
           ${(a.info || []).length || a.cloud || a.start ? `<aside class="infobox">
             ${a.img ?`<figure>${thumb(a.img, a.imgFit)}${a.imgCap ? `<figcaption>${esc(a.imgCap)}</figcaption>` : ""}</figure>` : ""}
-            ${(a.info || []).length ? `<dl>${a.info.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${rich(v)}</dd>`).join("")}</dl>` : ""}
+            ${(a.info || []).length ? `<dl>${a.info.map(([k, v]) => `<dt>${esc(gl(k))}</dt><dd>${rich(v)}</dd>`).join("")}</dl>` : ""}
             ${a.cloud ? `<figure class="cloudfig">${thumb(a.cloud)}<figcaption>Sinal no céu</figcaption></figure>` : ""}
             ${a.start && a.end ? (() => { const st = evStatus(a.start, a.end); return `<p class="evstate"><span class="tag st-${st.k}">${esc(st.label)}</span></p>`; })() : ""}
           </aside>` : ""}
           <p class="lead">${rich(a.summary)}</p>
           ${(a.specs || []).length ? `<section class="specbox"><h2>📐 Ficha técnica</h2>
-            <div class="tablewrap"><table class="table"><tbody>${a.specs.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${rich(v)}</td></tr>`).join("")}</tbody></table></div>
+            <div class="tablewrap"><table class="table"><tbody>${a.specs.map(([k, v]) => `<tr><th>${esc(gl(k))}</th><td>${rich(v)}</td></tr>`).join("")}</tbody></table></div>
             ${a.cat !== "ficha" ? `<p class="small muted">Mais números na <a class="wl" href="#/c/ficha">Ficha técnica</a>.</p>` : ""}</section>` : ""}
           ${(a.body || []).map(section).join("")}
           ${tipsBox(a.tips)}
           ${nav}
           <div class="clear"></div>
+          ${cmRelated(a)}
           ${rel.length ? `<h2>Veja também</h2><div class="minis">${rel.map(mini).join("")}</div>` : ""}
           ${(a.src || []).length ? `<p class="sources">Fonte: ${a.src.map(t => `<a href="${wikiUrl(t)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(", ")} (seaofthieves.wiki.gg)</p>` : ""}
         </article>`;
@@ -275,7 +494,7 @@
           <h2>Calendário de eventos</h2>
           <ul class="timeline">${evs.map(e => `
             <li class="st-${e.st.k}"><span class="when">${fmtDate(e.start)} – ${fmtDate(e.end)}</span>
-            ${e.id && art(e.id) ? `<a class="wl" href="#/w/${esc(e.id)}">${esc(e.name)}</a>` : `<b>${esc(e.name)}</b>`}
+            ${e.id && art(e.id) ? `<a class="wl" href="#/w/${esc(e.id)}">${esc(gl(e.name))}</a>` : `<b>${esc(gl(e.name))}</b>`}
             <span class="tag st-${e.st.k}">${esc(e.st.label)}</span>${e.desc ? `<p class="muted">${rich(e.desc)}</p>` : ""}</li>`).join("")}
           </ul>
         </div>
@@ -318,7 +537,7 @@
 
   function treasureTables() {
     const d = D();
-    const fac = f => art(f) ? `<a class="wl" href="#/w/${esc(f)}">${esc(art(f).title)}</a>` : esc(f);
+    const fac = f => art(f) ? `<a class="wl" href="#/w/${esc(f)}">${esc(tt(art(f)))}</a>` : esc(f);
     return `
       <div class="panel">
         <h2>Raridade (do menor pro maior)</h2>
@@ -432,7 +651,7 @@
     if (!box) return;
     const c = cat(box.dataset.cat), sid = box.dataset.sub;
     const q = norm(($("#cat-q") || {}).value);
-    const match = a => !q || norm([a.title, a.pt, (a.aka || []).join(" "), plainRaw(a.summary)].join(" ")).includes(q);
+    const match = a => !q || norm([a.title, tt(a), a.pt, (a.aka || []).join(" "), plainRaw(a.summary)].join(" ")).includes(q);
     if (c.subs && !sid) {
       box.innerHTML = c.subs.map(s => {
         const list = inCat(c.id, s.id).filter(match);
@@ -449,9 +668,9 @@
     if (q.length < 2) return [];
     const res = [];
     for (const a of D().articles || []) {
-      const t = norm(a.title), p = norm(a.pt), k = norm((a.aka || []).join(" "));
+      const t = norm(tt(a)) + " " + norm(a.title), p = norm(a.pt), k = norm((a.aka || []).join(" "));
       let score = 0;
-      if (t.startsWith(q) || p.startsWith(q)) score = 3;
+      if (t.startsWith(q) || norm(a.title).startsWith(q) || p.startsWith(q)) score = 3;
       else if (t.includes(q) || p.includes(q) || k.includes(q)) score = 2;
       else if (norm(plainRaw(a.summary)).includes(q)) score = 1;
       if (score) res.push({ a, score });
@@ -459,6 +678,11 @@
     for (const [id, t] of Object.entries(TOOLS)) if (norm(t.name).includes(q)) res.push({ tool: id, score: 4 });
     for (const [id, it] of Object.entries(D().passItems || {})) {
       if (norm(it.name).includes(q) || norm(it.pt).includes(q)) res.push({ reward: id, it, score: 1.5 });
+    }
+    for (const c of cmIndex().list) {
+      const n = norm(c.n);
+      if (n.startsWith(q)) res.push({ cm: c, score: 1.8 });
+      else if (n.includes(q)) res.push({ cm: c, score: 1.2 });
     }
     return res.sort((x, y) => y.score - x.score).slice(0, 8);
   }
@@ -473,7 +697,9 @@
         ? `<a href="#/${r.tool}" class="${i ? "" : "first"}"><span class="qi">${TOOLS[r.tool].icon}</span><span><b>${esc(TOOLS[r.tool].name)}</b><small>Ferramenta</small></span></a>`
         : r.reward
         ? `<a href="#/temporada/${esc(r.reward)}" class="${i ? "" : "first"}">${thumb(r.it.img, "contain")}<span><b>${esc(r.it.name)}</b><small>Passe da temporada${r.it.pt ? " · " + esc(r.it.pt) : ""}</small></span></a>`
-        : `<a href="#/w/${esc(r.a.id)}" class="${i ? "" : "first"}">${thumb(r.a.img, r.a.imgFit)}<span><b>${esc(r.a.title)}</b><small>${esc((cat(r.a.cat) || {}).name || "")}${r.a.pt && r.a.pt !== r.a.title ? " · " + esc(r.a.pt) : ""}</small></span></a>`).join("")
+        : r.cm
+        ? `<a href="#/cond/${esc(r.cm.id)}" class="${i ? "" : "first"}"><div class="thumb contain"><img src="${cimg(r.cm.id)}" alt="" loading="lazy" ${IMG_ERR}></div><span><b>${esc(r.cm.n)}</b><small>Condecoração · ${esc(gl((cgroup(r.cm.g) || {}).name || ""))}</small></span></a>`
+        : `<a href="#/w/${esc(r.a.id)}" class="${i ? "" : "first"}">${thumb(r.a.img, r.a.imgFit)}<span><b>${esc(tt(r.a))}</b><small>${esc((cat(r.a.cat) || {}).name || "")}${subT(r.a) ? " · " + esc(subT(r.a)) : ""}</small></span></a>`).join("")
         : '<p class="muted">Nada encontrado.</p>';
       box.hidden = false;
     };
@@ -482,7 +708,7 @@
     input.addEventListener("keydown", e => {
       if (e.key === "Enter" && results[0]) {
         const r0 = results[0];
-        location.hash = r0.tool ? "#/" + r0.tool : r0.reward ? "#/temporada/" + r0.reward : "#/w/" + r0.a.id;
+        location.hash = r0.tool ? "#/" + r0.tool : r0.reward ? "#/temporada/" + r0.reward : r0.cm ? "#/cond/" + r0.cm.id : "#/w/" + r0.a.id;
         input.value = ""; close(); input.blur();
       }
       if (e.key === "Escape") { input.value = ""; close(); input.blur(); }
@@ -496,9 +722,14 @@
 
   /* ---------- menu lateral ---------- */
   function renderSide(route) {
-    const cur = route.cat || (route.art && (art(route.art) || {}).cat);
-    const curSub = route.sub || (route.art && (art(route.art) || {}).sub);
+    const inCm = route.view.startsWith("cond");
+    const cmG = route.g || (route.id && comm(route.id) ? comm(route.id).g : null);
+    const cur = inCm ? "condecoracoes" : route.cat || (route.art && (art(route.art) || {}).cat);
+    const curSub = inCm ? cmG : route.sub || (route.art && (art(route.art) || {}).sub);
     const link = (h, txt, active, cls = "") => `<a href="${h}" class="${cls}${active ? " active" : ""}">${txt}</a>`;
+    const subsOf = c => c.comms
+      ? cmIndex().groups.map(g => link("#/cond/g/" + g.id, esc(gl(g.name)), curSub === g.id)).join("")
+      : (c.subs || []).filter(s => inCat(c.id, s.id).length).map(s => link(`#/c/${c.id}/${s.id}`, esc(s.name), curSub === s.id)).join("");
     $("#side").innerHTML = `
       ${link("#/", "🧭 Início", route.view === "home")}
       <div class="sidehead">Ferramentas</div>
@@ -506,9 +737,8 @@
       ${link("#/temporada", "🏴 Temporada", route.view === "temporada")}
       <div class="sidehead">Wiki</div>
       ${(D().categories || []).map(c => `
-        ${link("#/c/" + c.id, `${c.icon} ${esc(c.name)} <span class="count">${inCat(c.id).length}</span>`, cur === c.id && !curSub && route.view === "category")}
-        ${c.subs && cur === c.id ? `<div class="subnav">${c.subs.filter(s => inCat(c.id, s.id).length).map(s =>
-          link(`#/c/${c.id}/${s.id}`, esc(s.name), curSub === s.id)).join("")}</div>` : ""}`).join("")}
+        ${link(catHref(c), `${c.icon} ${esc(c.name)} <span class="count">${catCount(c)}</span>`, cur === c.id && !curSub && (route.view === "category" || route.view === "cond"))}
+        ${(c.subs || c.comms) && cur === c.id ? `<div class="subnav">${subsOf(c)}</div>` : ""}`).join("")}
       <div class="sidefoot">Dados e imagens: <a href="https://seaofthieves.wiki.gg" target="_blank" rel="noopener">seaofthieves.wiki.gg</a></div>`;
   }
 
@@ -516,8 +746,15 @@
   function parse() {
     const h = location.hash || "#/";
     if (!h.startsWith("#/")) return null; // hash antigo
-    const [a, b, c] = h.slice(2).split("/").map(decodeURIComponent);
+    const [a, b, c, d, e] = h.slice(2).split("/").map(decodeURIComponent);
     if (!a) return { view: "home" };
+    if (a === "c" && b === "condecoracoes") return c ? { view: "condGroup", g: c } : { view: "cond" };
+    if (a === "cond") {
+      if (!b) return { view: "cond" };
+      if (b === "g") return { view: "condGroup", g: c };
+      if (b === "s") return { view: "condSec", g: c, s: d, focus: e };
+      return { view: "condItem", id: b };
+    }
     if (a === "c") return { view: "category", cat: b, sub: c };
     if (a === "w") return { view: "article", art: b };
     if (TOOLS[a]) return { view: a, arg: b };
@@ -531,16 +768,22 @@
     const r = parse() || { view: "home" };
     const html = r.view === "category" ? views.category(r.cat, r.sub)
       : r.view === "article" ? views.article(r.art)
+      : r.view === "cond" ? condViews.index()
+      : r.view === "condGroup" ? condViews.group(r.g)
+      : r.view === "condSec" ? condViews.section(r.g, r.s, r.focus)
+      : r.view === "condItem" ? condViews.item(r.id)
       : (views[r.view] || views.notFound)();
     $("#view").innerHTML = html;
     document.body.dataset.view = r.view;
     renderSide(r);
     wire();
-    const a = r.art && art(r.art);
-    document.title = (a ? a.title : r.cat && cat(r.cat) ? cat(r.cat).name : TOOLS[r.view] ? TOOLS[r.view].name : "Início") + " · Guia do Pirata";
+    const a = r.art && art(r.art), cm = r.id && comm(r.id), cg = r.g && cgroup(r.g);
+    document.title = (a ? tt(a) : cm ? cm.n : cg ? gl((csec(cg, r.s) || cg).name) : r.view === "cond" ? "Condecorações"
+      : r.cat && cat(r.cat) ? cat(r.cat).name : TOOLS[r.view] ? TOOLS[r.view].name : "Início") + " · Guia do Pirata";
     document.body.classList.remove("nav-open");
     if (keepScroll !== true) window.scrollTo(0, 0);
     if (r.arg && keepScroll !== true) setTimeout(() => goTo("rw-" + r.arg, true), 50); // #/temporada/<recompensa>
+    if (r.focus && keepScroll !== true) setTimeout(() => goTo("cm-" + r.focus, true), 50); // voltar da condecoração para a seção
   }
 
   function wire() {
@@ -555,6 +798,26 @@
     if (clr) clr.addEventListener("click", () => window.SOT_TIMERS.clear());
     const cq = $("#cat-q");
     if (cq) { cq.addEventListener("input", drawCatList); drawCatList(); }
+    // condecorações: filtro da página (esconde linhas/pastas) e busca geral no índice
+    const cf = $("[data-cmfilter]", main), cbox = $("[data-cmbox]", main);
+    if (cf && cbox) cf.addEventListener("input", () => {
+      const q = norm(cf.value).trim();
+      cbox.querySelectorAll("[data-q]").forEach(el => { el.hidden = !!q && !el.dataset.q.includes(q); });
+      cbox.querySelectorAll("h2.sect").forEach(h => { const l = h.nextElementSibling; h.hidden = !!l && ![...l.children].some(x => !x.hidden); });
+    });
+    const glq = $("[data-glq]", main);
+    if (glq) glq.addEventListener("input", () => {
+      const q = norm(glq.value).trim();
+      main.querySelectorAll("#gltab tbody tr").forEach(tr => { tr.hidden = !!q && !tr.dataset.q.includes(q); });
+    });
+    const cmq = $("#cm-q", main);
+    if (cmq) cmq.addEventListener("input", () => {
+      const q = norm(cmq.value).trim(), res = $("#cm-res", main);
+      $("#cm-groups", main).hidden = q.length >= 2;
+      if (q.length < 2) { res.innerHTML = ""; return; }
+      const hits = cmIndex().list.filter(c => cmQ(c).includes(esc(q)));
+      res.innerHTML = `<p class="muted small">${hits.length} encontrada${hits.length === 1 ? "" : "s"}${hits.length > 80 ? " (mostrando 80)" : ""}</p>` + cmRows(hits.slice(0, 80));
+    });
     // passe: botões que descem até a descrição (e voltam para o nível)
     main.querySelectorAll("[data-goto]").forEach(b => b.addEventListener("click", () => goTo(b.dataset.goto)));
     main.querySelectorAll("[data-pf]").forEach(b => b.addEventListener("click", () => {

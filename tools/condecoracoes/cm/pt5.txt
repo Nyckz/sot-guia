@@ -1,0 +1,240 @@
+960	Chegue ao grau 5 de emissário da [[order-of-souls|Order of Souls]], 20 vezes.
+961	Chegue ao grau 2 de emissário da [[reapers-bones|Reaper's Bones]], 100 vezes.
+962	Chegue ao grau 3 de emissário da [[reapers-bones|Reaper's Bones]], 80 vezes.
+963	Chegue ao grau 4 de emissário da [[reapers-bones|Reaper's Bones]], 40 vezes.
+964	Chegue ao grau 5 de emissário da [[reapers-bones|Reaper's Bones]], 20 vezes.
+965	Chegue a uma sequência de 4 rituais (ou complete rituais depois de chegar nela) no comando do [[burning-blade|Burning Blade]].
+966	Chegue à sequência de Lealdade para virar Campeão, ou vença batalhas como Campeão, depois da Bênção da Athena's Fortune.
+967	Chegue à sequência de Lealdade para virar Campeão, ou vença batalhas como Campeão.
+968	Chegue à sequência de Lealdade para virar Campeão, ou vença batalhas como Campeão, depois do Ritual da Chama.
+969	Chegue ao Sea of Thieves.
+970	Chegue às [[tt-shores-of-gold|Shores of Gold]].
+971	Leia o diário de Belle sobre a Dark Widow.
+972	Leia o diário de Belle sobre a Chama Eterna.
+973	Leia o diário de Belle sobre o Véu.
+974	Leia os diários de Belle nos três Sanctuaries of the Banished.
+975	Leia o diário de bordo do Captain Flameheart no [[burning-blade|Burning Blade]].
+976	Leia o bilhete do Duke na taverna.
+977	Leia sobre a campanha de reeleição de Guybrush.
+978	Leia os 30 diários espalhados pelo [[sunken-kingdom|Sunken Kingdom]].
+979	Leia todos os diários de Elaine. (5)
+980	Leia todas as anotações de Herman. (10)
+981	Leia todos os diários de bordo de LeChuck. (5)
+982	Leia os seis diários dos Smugglers' Hideouts fora da Devil's Roar.
+983	Leia os dois diários dos Smugglers' Hideouts da Devil's Roar. (2)
+984	Leia as Crônicas 1 e 2 do The Gilded Fox.
+985	Leia as Crônicas 1 e 2 do The Sapphire Steel.
+986	Leia as Crônicas 1 e 2 do The Shadow Current.
+987	Leia as Crônicas 1 e 2 do The Wolf in Winter.
+988	Leia os 5 diários do Shrine of Ancient Tears.
+989	Leia os 5 diários do Shrine of Flooded Embrace.
+990	Leia os 5 diários do Shrine of Hungering.
+991	Leia os 5 diários do Shrine of Ocean's Fortune.
+992	Leia os 5 diários do Shrine of Tribute.
+993	Leia os 5 diários do Shrine of the Coral Tomb.
+994	Leia o diário do Servant of the Flame em Royal Crest Fortress.
+995	Recupere a Chave Esqueleto.
+996	Recupere o objeto especial que mandaram você buscar.
+997	Liberte o prisioneiro do Ferryman.
+998	Liberte quem sonha com a liberdade.
+999	Conserte o relógio e acerte para meia-noite.
+1000	Represente a [[athenas-fortune|Athena's Fortune]] com a sua aparência navegando como emissário.
+1001	Represente [[hunters-call|The Hunter's Call]] com a sua aparência navegando como emissário.
+1002	Represente [[hunters-call|The Hunter's Call]] com a aparência do navio navegando como emissário.
+1003	Represente a Reaper's Bones com a sua aparência navegando como emissário.
+1004	Represente a Reaper's Bones com a aparência do navio navegando como emissário.
+1005	Represente a [[athenas-fortune|Athena's Fortune]] com a aparência do navio navegando como emissário.
+1006	Represente os [[gold-hoarders|Gold Hoarders]] com a sua aparência navegando como emissário.
+1007	Represente os [[gold-hoarders|Gold Hoarders]] com a aparência do navio navegando como emissário.
+1008	Represente a [[merchant-alliance|Merchant Alliance]] com a sua aparência navegando como emissário.
+1009	Represente a [[merchant-alliance|Merchant Alliance]] com a aparência do navio navegando como emissário.
+1010	Represente a [[order-of-souls|Order of Souls]] com a sua aparência navegando como emissário.
+1011	Represente a [[order-of-souls|Order of Souls]] com a aparência do navio navegando como emissário.
+1012	Resgate o Capitão Amaldiçoado.
+1013	Devolva 50 Chests of Ancient Tributes aos [[gold-hoarders|Gold Hoarders]].
+1014	Devolva Banished Ancient Rune Tablets à Smugglers' League. (10)
+1015	Devolva os artefatos do Captain Briggsy.
+1016	Devolva Sanctuary of the Banished Keys à Smugglers' League. (5)
+1017	Devolva Skulls of Siren Song ao Captain Briggsy.
+1018	Devolva um tesouro ao seu dono "por direito".
+1019	Revide o fogo!
+1020	Devolva as lembranças a Madame Olive.
+1021	Devolva o [[burning-blade|Burning Blade]] com 8 ou mais rituais completos usando a Maldição do Esqueleto.
+1022	Devolva o que foi emprestado.
+1023	Revele um caminho pelo pântano.
+1024	Tire um 20 natural com o emote de rolar o D20.
+1025	Dizem que uma cena estranha foi pintada numa grande rocha em Chicken Isle.
+1026	Dizem que tem muita correspondência não entregue largada nuns escombros do [[sanctuary-outpost|Sanctuary Outpost]].
+1027	Dizem que um livro estranho foi deixado no Reaper's Hideout... pode ser um acampamento perigoso de visitar.
+1028	Navegue 1.000 milhas náuticas em viagens dos Gold Hoarders, ou com a [[emissary-flag|bandeira de emissário]] deles hasteada.
+1029	Navegue 1.000 milhas náuticas em viagens da Order of Souls, ou com a [[emissary-flag|bandeira de emissário]] dela hasteada.
+1030	Navegue 1.000 milhas náuticas em viagens da Athena's Fortune, ou com a [[emissary-flag|bandeira de emissário]] dela hasteada.
+1031	Navegue 1.000 milhas náuticas em viagens da Hunter's Call, ou com a [[emissary-flag|bandeira de emissário]] dela hasteada.
+1032	Navegue 1.000 milhas náuticas em viagens da Merchant Alliance, ou com a bandeira de emissário dela hasteada.
+1033	Navegue 1.000 milhas náuticas em viagens da Reaper's Bones, ou com a [[emissary-flag|bandeira de emissário]] dela hasteada.
+1034	Navegue milhas náuticas representando os Guardians of Fortune.
+1035	Navegue milhas náuticas representando os Servants of the Flame.
+1036	Salve o Sea of Thieves.
+1037	Veja com os próprios olhos o pior pesadelo de um marinheiro.
+1038	Venda 1 [[orb-of-secrets|Orb of Secrets]] roubado à [[reapers-bones|Reaper's Bones]] como tripulação do [[burning-blade|Burning Blade]].
+1039	Venda 10 Crates of Ancient Bone Dust.
+1040	Venda 10 Emerald Mermaid Gems.
+1041	Venda 10 Ruby Mermaid Gems.
+1042	Venda 10 Sapphire Mermaid Gems.
+1043	Venda 10 Stronghold Chests.
+1044	Venda 10 Stronghold Gunpowder Barrels.
+1045	Venda 10 Stronghold Skulls.
+1046	Venda 10 [[ritual-skull|Ritual Skulls]] para a [[order-of-souls|Order of Souls]].
+1047	Venda 100 tesouros da Athena's Fortune com a bandeira de emissário grau 5 da Athena's Fortune hasteada.
+1048	Venda 100 Chests of Sorrow aos [[gold-hoarders|Gold Hoarders]].
+1049	Venda 100 Chests of a Thousand Grogs aos [[gold-hoarders|Gold Hoarders]].
+1050	Venda 100 Crates of Ancient Bone Dust como Pirate Legend.
+1051	Venda 100 Stronghold Chests como Pirate Legend.
+1052	Venda 100 Stronghold Gunpowder Barrels como Pirate Legend.
+1053	Venda 100 Stronghold Skulls como Pirate Legend.
+1054	Venda 180 Seafarer's Chests aos [[gold-hoarders|Gold Hoarders]].
+1055	Venda 20 Chests of Ancient Tributes à [[reapers-bones|Reaper's Bones]].
+1056	Venda 20 Gunpowder Barrels aos [[gold-hoarders|Gold Hoarders]].
+1057	Venda 20 Gunpowder Barrels à [[merchant-alliance|Merchant Alliance]].
+1058	Venda 20 Gunpowder Barrels à [[order-of-souls|Order of Souls]].
+1059	Venda 20 Mermaid Gems aos [[gold-hoarders|Gold Hoarders]].
+1060	Venda 20 Mermaid Gems à [[merchant-alliance|Merchant Alliance]].
+1061	Venda 20 Mermaid Gems à [[order-of-souls|Order of Souls]].
+1062	Venda 20 Skeleton Captain's Chests.
+1063	Venda 20 Skeleton Captain's Skulls.
+1064	Venda 20 Ship Manifests recuperados à [[reapers-bones|Reaper's Bones]].
+1065	Venda 25 Ashen Winds Skulls.
+1066	Venda 250 tesouros da Athena's Fortune à [[reapers-bones|Reaper's Bones]].
+1067	Venda 250 Merchant Commodities com preço inflacionado.
+1068	Venda 270 Marauder's Chests aos [[gold-hoarders|Gold Hoarders]].
+1069	Venda 3 Chests of Rage.
+1070	Venda 3 Reaper's Chests.
+1071	Venda 3 Chests of Rage roubados.
+1072	Venda 30 Orbs of Secrets.
+1073	Venda 30 [[chest-of-legends|Chests of Legends]] ao Mysterious Stranger.
+1074	Venda 300 tesouros da Athena's Fortune com a bandeira de emissário da Athena's Fortune hasteada.
+1075	Venda 300 Shipwrecked Chests aos [[gold-hoarders|Gold Hoarders]].
+1076	Venda 320 tesouros dos Gold Hoarders com a bandeira de emissário grau 5 dos Gold Hoarders hasteada.
+1077	Venda 320 tesouros da Order of Souls com a bandeira de emissário grau 5 da Order of Souls hasteada.
+1078	Venda 320 itens de qualquer Companhia de Comércio com a bandeira de emissário grau 5 da Reaper's Bones hasteada.
+1079	Venda 360 [[captains-chest|Captain's Chests]] aos [[gold-hoarders|Gold Hoarders]].
+1080	Venda 450 artefatos de tesouro aos [[gold-hoarders|Gold Hoarders]].
+1081	Venda 480 tesouros dos Gold Hoarders à [[reapers-bones|Reaper's Bones]].
+1082	Venda 480 tesouros da Order of Souls à [[reapers-bones|Reaper's Bones]].
+1083	Venda 5 Chests of Rage.
+1084	Venda 5 Reaper's Chests.
+1085	Venda 5 Stronghold Gunpowder Barrels aos [[gold-hoarders|Gold Hoarders]].
+1086	Venda 5 Stronghold Gunpowder Barrels à [[merchant-alliance|Merchant Alliance]].
+1087	Venda 5 Stronghold Gunpowder Barrels à [[order-of-souls|Order of Souls]].
+1088	Venda ao Mysterious Stranger 5 [[chest-of-legends|Chests of Legends]] que foram roubados.
+1089	Venda 5 [[ritual-skull|Ritual Skulls]] para a [[order-of-souls|Order of Souls]].
+1090	Venda 5 Chests of Rage roubados.
+1091	Venda 50 Captain Skulls of the Damned. Vendas à [[reapers-bones|Reaper's Bones]] também contam.
+1092	Venda 50 Chalices of Ancient Fortune como Pirate Legend.
+1093	Venda 50 Crates of Legendary Voyages como Pirate Legend.
+1094	Venda 50 Gilded Relics of Ancient Fortune como Pirate Legend.
+1095	Venda 50 Kegs of Ancient Black Powder como Pirate Legend.
+1096	Venda 50 Reaper's Bounties com a bandeira de emissário da Reaper's Bones hasteada.
+1097	Venda 50 Reaper's Chests com a bandeira de emissário da Reaper's Bones hasteada.
+1098	Venda 50 Skulls of Ancient Fortune como Pirate Legend.
+1099	Venda 50 Merchant Commodities roubadas com preço inflacionado.
+1100	Venda 50 Villainous Skulls of Ancient Fortune como Pirate Legend.
+1101	Venda 500 Bounty Skulls como Pirate Legend.
+1102	Venda 500 baús como Pirate Legend.
+1103	Venda 500 Legendary Loot.
+1104	Venda 600 tesouros dos Gold Hoarders com a bandeira de emissário dos Gold Hoarders hasteada.
+1105	Venda 600 tesouros da Order of Souls com a bandeira de emissário da Order of Souls hasteada.
+1106	Venda 600 itens de qualquer Companhia de Comércio com a bandeira de emissário da Reaper's Bones hasteada.
+1107	Venda 90 Castaway's Chests aos [[gold-hoarders|Gold Hoarders]].
+1108	Venda Banished Merchant Logs. (30)
+1109	Venda Boar Tusks à [[hunters-call|The Hunter's Call]].
+1110	Venda Caskets of Gilded Bones, Caskets of Battle Bones, Reaper Master's Urns ou Reaper Warrior's Urns.
+1111	Venda Caskets of Mottled Bones, Caskets of Battle Bones, Reaper Follower's Urns ou Reaper Warrior's Urns.
+1112	Venda Caskets of Shadowed Bones, Caskets of Battle Bones, Reaper Disciple's Urns ou Reaper Warrior's Urns.
+1113	Venda Caskets of Verdant Bones, Caskets of Battle Bones, Reaper Servant's Urns ou Reaper Warrior's Urns.
+1114	Venda Chalice Lighthouse Logs.
+1115	Venda Chests of Banished Tribute. (30)
+1116	Venda Chests of Bones. (30 vezes)
+1117	Venda Crates of Curious Fish Scales à [[hunters-call|The Hunter's Call]].
+1118	Venda Crates of Kraken Tentacles à [[hunters-call|The Hunter's Call]].
+1119	Venda Crates of Precious Pearls à [[hunters-call|The Hunter's Call]].
+1120	Venda Crates of Shark's Teeth à [[hunters-call|The Hunter's Call]].
+1121	Venda Elegant Fishing Float Packs à [[hunters-call|The Hunter's Call]].
+1122	Venda Eyes of Souls que você ou outro pirata conquistou para a [[order-of-souls|Order of Souls]].
+1123	Venda Finest Fish Hook Packs à [[hunters-call|The Hunter's Call]].
+1124	Venda Grisly Ancient Feared Redmaw Scales (40 vezes).
+1125	Venda Grisly Ancient Feared Redmaw Teeth (40 vezes).
+1126	Venda Grisly Barnacled Dread Scales (40 vezes).
+1127	Venda Grisly Barnacled Dread Teeth (40 vezes).
+1128	Venda Grisly Megalodon Scales à [[hunters-call|The Hunter's Call]].
+1129	Venda Grisly Megalodon Teeth à [[hunters-call|The Hunter's Call]].
+1130	Venda Hoarder's Reliquaries que você ou outro pirata conquistou para os [[gold-hoarders|Gold Hoarders]].
+1131	Venda tesouros da Hunter's Call com a bandeira de emissário da Hunter's Call hasteada.
+1132	Venda tesouros da Hunter's Call com a bandeira de emissário grau 5 da Hunter's Call hasteada.
+1133	Venda Hunting Spear Tip Packs à [[hunters-call|The Hunter's Call]].
+1134	Venda Hunting Tributes of the Banished. (30)
+1135	Venda Irresistible Bait Packs à [[hunters-call|The Hunter's Call]].
+1136	Venda Kraken Eyes que você ou outro pirata conquistou para [[hunters-call|The Hunter's Call]].
+1137	Venda a recompensa lendária Artifact of Legendary Hunger.
+1138	Venda a recompensa lendária Athena's Relic.
+1139	Venda a recompensa lendária Jar of Athena's Incense.
+1140	Venda a recompensa lendária Legendary Fortune Keeper.
+1141	Venda a recompensa lendária Offering of Legendary Goods.
+1142	Venda a recompensa lendária Skull of Athena's Blessing.
+1143	Venda Oath Lighthouse Logs.
+1144	Venda Pristine Ancient Barnacled Dread Scales (10 vezes).
+1145	Venda Pristine Ancient Feared Redmaw Scales (10 vezes).
+1146	Venda Pristine Ancient Feared Redmaw Teeth (10 vezes).
+1147	Venda Pristine Barnacled Dread Teeth (10 vezes).
+1148	Venda Pristine Boar Tusks à [[hunters-call|The Hunter's Call]].
+1149	Venda Pristine Megalodon Scales à [[hunters-call|The Hunter's Call]].
+1150	Venda Pristine Megalodon Teeth à [[hunters-call|The Hunter's Call]].
+1151	Venda Sanctuary of the Banished Keys. (3)
+1152	Venda Scrolls que você ou outro pirata conquistou para a [[merchant-alliance|Merchant Alliance]].
+1153	Venda Skulls of Arms. (3)
+1154	Venda Skulls of Dark Banishment. (30)
+1155	Venda Skulls of the Banished à [[reapers-bones|Reaper's Bones]] para o King Flameheart. (50 vezes)
+1156	Venda Talismans que você ou outro pirata conquistou para a [[athenas-fortune|Athena's Fortune]].
+1157	Venda Treasured Fish à [[hunters-call|The Hunter's Call]].
+1158	Venda Tridents of the Banished. (5)
+1159	Venda uma Bewitching Doll à [[order-of-souls|Order of Souls]].
+1160	Venda um Black Coffer à [[order-of-souls|Order of Souls]].
+1161	Venda um Chest of Rage.
+1162	Venda uma Hexing Skull à [[order-of-souls|Order of Souls]].
+1163	Venda uma Mutinous Effigy à [[order-of-souls|Order of Souls]].
+1164	Venda um Reaper's Chest.
+1165	Venda uma Ashen Winds Skull totalmente acesa.
+1166	Venda um Chest of Rage roubado.
+1167	Venda os 5 Tomes of Curses.
+1168	Venda os 5 Tomes of Fire.
+1169	Venda os 5 Tomes of Power.
+1170	Venda todos os Tomes of Resurrection.
+1171	Venda um Ashen Chest.
+1172	Venda uma Ashen Key.
+1173	Venda um Evil Eye à [[order-of-souls|Order of Souls]].
+1174	Venda 10 Dark Relics quaisquer à [[order-of-souls|Order of Souls]].
+1175	Venda qualquer tesouro da Reaper's Bones da Devil's Roar.
+1176	Venda carne cozida de Kraken ou Megalodon usando todas as peças da roupa Chef of the Seas.
+1177	Venda cinco [[ritual-skull|Ritual Skulls]] ao Mysterious Stranger.
+1178	Venda um de cada tipo de Dark Relic à [[order-of-souls|Order of Souls]].
+1179	Venda Reaper's Chests ou Chests of Bones roubados usando a Maldição do Esqueleto. (3 vezes)
+1180	Venda Skulls of the Banished roubadas como emissário da Reaper's Bones usando a Maldição do Esqueleto. (15 vezes)
+1181	Venda a Blade of Souls queimando com 3 ou mais rituais.
+1182	Venda o Horn of Fair Winds.
+1183	Venda o Tome of Curses I.
+1184	Venda o Tome of Curses II.
+1185	Venda o Tome of Curses III.
+1186	Venda o Tome of Curses IV.
+1187	Venda o Tome of Curses V.
+1188	Venda o Tome of Fire I.
+1189	Venda o Tome of Fire II.
+1190	Venda o Tome of Fire III.
+1191	Venda o Tome of Fire IV.
+1192	Venda o Tome of Fire V.
+1193	Venda o Tome of Power I.
+1194	Venda o Tome of Power II.
+1195	Venda o Tome of Power III.
+1196	Venda o Tome of Power IV.
+1197	Venda o Tome of Power V.
+1198	Venda o Tome of Resurrection I.
+1199	Venda o Tome of Resurrection II.

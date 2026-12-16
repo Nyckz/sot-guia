@@ -1,3 +1,8 @@
 .claude/
 __pycache__/
 *.pyc
+tools/condecoracoes/arts.json
+tools/condecoracoes/srcpages.json
+tools/condecoracoes/cm/raw.json
+tools/condecoracoes/cm/rows.json
+tools/condecoracoes/cm/imgs.json

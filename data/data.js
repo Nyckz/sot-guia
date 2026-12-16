@@ -72,6 +72,10 @@ window.SOT_DATA = {
       ]
     },
     {
+      id: "condecoracoes", name: "Condecorações", icon: "🎖️", img: "condecoracoes", alt: "Commendations", comms: true,
+      desc: "Todas as condecorações do jogo, por companhia, evento e lorota: metas de cada grau, o que liberam e onde fazer."
+    },
+    {
       id: "guias", name: "Guias", icon: "🧭", img: "pvp-naval",
       desc: "Guias rápidos: ler o céu, lorotas, PvE, PvP e facções."
     }

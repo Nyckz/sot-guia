@@ -1,0 +1,240 @@
+0	Um livro num acampamento onde piratas saqueadores fizeram seu lar...
+1	Um livro no coração de uma ilhota bem ao sul...
+2	Um livro na boca de uma caverna, perdido numa lua minguante...
+3	Um livro largado por um pirata que bebeu demais...
+4	Um livro achado por um pirata que buscava abrigo e Sanctuary...
+5	Um livro olhando para o mar aberto, perto de um amigo fiel...
+6	Um livro no abrigo de praia de alguém que buscava porto seguro...
+7	Um livro no meio do verde, onde águas paradisíacas borbulham...
+8	Um livro esquecido num antigo acampamento de caçador...
+9	Um livro perto de onde uma velha lanterna ainda queima fielmente...
+10	Um livro num píer, perto de onde segredos mascarados espreitam...
+11	Um livro numa rocha, olhando para o domínio da Morte...
+12	Um livro torto no alto de uma ladeira íngreme...
+13	Um livro protegido lá dentro, perto de alegria e música...
+14	Um livro dormindo perto da carroça de um contrabandista exausto...
+15	Um livro na praia das quatro ilhas ligadas por pontes...
+16	Um livro esperando ser achado perto de uma grande crista...
+17	Um livro esperando onde descansam os piratas de língua afiada...
+18	Um livro espera na beira de uma arma pesada e afiada...
+19	Um livro espera onde um navio enorme ficou entre dois picos...
+20	Um famoso amante de répteis passa o tempo numa ilha de nome apropriado, no alto de um santuário central.
+21	Um pacote e um chapéu no cais de Galleon's Grave sugerem que The Wilds talvez seja civilizada, afinal.
+22	Um pirata uma vez fez um belo estrondo em Port Merrick, em algum lugar atrás das lojas...
+23	Um pirata de mira duvidosa deixou um alvo sem marca no alto de Smuggler's Bay.
+24	Um pirata poeta deixou um livro surrado numa caverna de Shark Bait Cove, ao lado de um santuário.
+25	Um pirata famoso se abrigou perto de umas ruínas, numa ilha das Shores of Plenty.
+26	Um livro encharcado espreita numa ilha grande e redonda a oeste...
+27	Um frequentador da taverna do [[plunder-outpost|Plunder Outpost]] virou parte da mobília.
+28	Um jovem cartógrafo treinava num acampamento em Smuggler's Bay.
+29	Acumule 100 horas de tempo assistido. O "Seeker of Tales" soma o tempo por espectador (ex.: 5 espectadores por 1 hora de live = 5 horas).
+30	Ative o [[fort-of-the-damned|Fort of the Damned]] acendendo as seis Chamas do Destino e sacrificando uma [[ritual-skull|Ritual Skull]].
+31	Depois de receber a Bênção, complete uma viagem de Pirate Legend representando os Guardians of Fortune.
+32	Depois de receber a Bênção, ganhe valor de emissário da [[athenas-fortune|Athena's Fortune]] afundando navios dos Servants of the Flame. (50.000)
+33	Depois de receber a Bênção, entregue bandeiras de emissário da Reaper's Bones ao Mysterious Stranger representando os Guardians of Fortune.
+34	Depois de receber a Bênção, navegue milhas náuticas representando os Guardians of Fortune. (1.000)
+35	Depois de receber a Bênção, afunde navios como emissário grau 5 da Athena's Fortune representando os Guardians of Fortune nas Batalhas de Facção.
+36	Depois de receber a Bênção, afunde navios estando num navio com capitão (Captaincy) representando os Guardians of Fortune nas Batalhas de Facção.
+37	Depois de receber a Bênção, afunde navios representando os Guardians of Fortune nas Batalhas de Facção.
+38	Depois do Ritual da Chama, ganhe valor de emissário da [[reapers-bones|Reaper's Bones]] afundando navios dos Guardians of Athena's Fortune. (50.000)
+39	Depois do Ritual da Chama, entregue bandeiras de emissário da Athena's Fortune no Reaper's Hideout.
+40	Depois do Ritual da Chama, navegue milhas náuticas representando os Servants of the Flame. (1.000)
+41	Depois do Ritual da Chama, afunde navios como emissário grau 5 da Reaper's Bones representando os Servants of the Flame nas Batalhas de Facção.
+42	Depois do Ritual da Chama, afunde navios estando num navio com capitão (Captaincy) representando os Servants of the Flame nas Batalhas de Facção.
+43	Depois do Ritual da Chama, afunde navios representando os Servants of the Flame nas Batalhas de Facção.
+44	Alinhe a constelação em Barnacle Cay.
+45	Alinhe a constelação em Blind Man's Lagoon.
+46	Alinhe a constelação em Lagoon of Whispers.
+47	Alinhe a constelação em Lookout Point.
+48	Alinhe a constelação em Picaroon Palms.
+49	Alinhe a constelação em Shiver Retreat.
+50	Alinhe as constelações sob cada [[skeleton-camps|Skeleton Camp]] (6 acampamentos).
+51	Como emissários, representem por completo [[hunters-call|The Hunter's Call]] com a roupa da tripulação e a aparência do navio.
+52	Como emissários, representem por completo a Reaper's Bones com a roupa da tripulação e a aparência do navio.
+53	Como emissários, representem por completo a [[athenas-fortune|Athena's Fortune]] com a roupa da tripulação e a aparência do navio.
+54	Como emissários, representem por completo os [[gold-hoarders|Gold Hoarders]] com a roupa da tripulação e a aparência do navio.
+55	Como emissários, representem por completo a [[merchant-alliance|Merchant Alliance]] com a roupa da tripulação e a aparência do navio.
+56	Como emissários, representem por completo a [[order-of-souls|Order of Souls]] com a roupa da tripulação e a aparência do navio.
+57	Como Pirate Legend, complete a 'Athena's Dark Relic Voyage to The Devil's Roar'.
+58	Como Pirate Legend (ou numa tripulação com um), venda 5 Stronghold Gunpowder Barrels ao Mysterious Stranger.
+59	Como emissário da Athena's Fortune, afunde o [[burning-blade|Burning Blade]] quando ele estiver tripulado por outros jogadores.
+60	Como emissário, venda 25 bandeiras de emissário da Athena's Fortune roubadas à Reaper's Bones.
+61	Como emissário, venda 25 bandeiras de emissário dos Gold Hoarders roubadas à Reaper's Bones.
+62	Como emissário, venda 25 bandeiras de emissário de Guilda roubadas à Reaper's Bones.
+63	Como emissário, venda 25 bandeiras de emissário da Hunter's Call roubadas à Reaper's Bones.
+64	Como emissário, venda 25 bandeiras de emissário da Merchant Alliance roubadas à Reaper's Bones.
+65	Como emissário, venda 25 bandeiras de emissário da Order of Souls roubadas à Reaper's Bones.
+66	Como emissário, venda 25 bandeiras de emissário da Reaper's Bones roubadas à Reaper's Bones.
+67	Como emissário, venda 5 bandeiras de emissário grau 5 da Athena's Fortune roubadas à Reaper's Bones.
+68	Como emissário, venda 5 bandeiras de emissário grau 5 dos Gold Hoarders roubadas à Reaper's Bones.
+69	Como emissário, venda 5 bandeiras de emissário grau 5 de Guilda roubadas à Reaper's Bones.
+70	Como emissário, venda 5 bandeiras de emissário grau 5 da Hunter's Call roubadas à Reaper's Bones.
+71	Como emissário, venda 5 bandeiras de emissário grau 5 da Merchant Alliance roubadas à Reaper's Bones.
+72	Como emissário, venda 5 bandeiras de emissário grau 5 da Order of Souls roubadas à Reaper's Bones.
+73	Como emissário, venda 5 bandeiras de emissário grau 5 da Reaper's Bones roubadas à Reaper's Bones.
+74	Como tripulação do Burning Blade, usando a Maldição do Esqueleto, derrote um jogador emissário da Athena's Fortune.
+75	Em Port Merrick, uma estátua do fundador da cidade celebra sua luta corajosa.
+76	No The Finest Trading Post há uma bela obra de artesanato.
+77	Ataque um [[megalodon|Megalodon]] ou o [[kraken|Kraken]] usando um bote com canhão (Cannon Rowboat). (25 vezes)
+78	Tente apagar o Ancient Feared Redmaw com um balde de água.
+79	Vingue uma tripulação de piratas derrotada.
+80	Desperte a Estátua Ancestral.
+81	Esteja numa aliança com as lanternas de todos os navios acesas na mesma cor.
+82	Vomite em alguém da sua tripulação usando a Maldição Fantasma.
+83	Vire emissário de Guilda pela primeira vez, de uma Guilda da qual você faz parte.
+84	Vire emissário da [[hunters-call|The Hunter's Call]].
+85	Vire emissário da [[athenas-fortune|Athena's Fortune]].
+86	Vire emissário dos [[gold-hoarders|Gold Hoarders]].
+87	Vire emissário da [[merchant-alliance|Merchant Alliance]].
+88	Vire emissário da [[order-of-souls|Order of Souls]].
+89	Vire emissário da [[reapers-bones|Reaper's Bones]].
+90	Suba a bordo de um [[skeleton-ship|navio esqueleto]] usando a Maldição do Esqueleto.
+91	Aborde um navio inimigo andando na corda bamba de um arpão.
+92	Leve 20 Ship Manifests recuperados à [[merchant-alliance|Merchant Alliance]].
+93	Enterre um tesouro valioso enquanto outra tripulação está no mesmo lugar.
+94	Enterre tesouros de valor para a [[athenas-fortune|Athena's Fortune]]. (20 tesouros)
+95	Enterre tesouros valiosos para guardar. (25 tesouros enterrados)
+96	Enterre tesouros valiosos roubados de outra tripulação.
+97	Leve loot para o seu navio usando a corda bamba de um arpão.
+98	Continue a lenda.
+99	Pesque Trophy Fish usando todas as peças da roupa Chef of the Seas.
+100	Pesque um peixe durante a Maiden Voyage.
+101	Pesque peixes navegando numa Guilda de Distinção 2 ou maior. (20)
+102	Faça um Ancient Feared Redmaw superaquecer e explodir usando fogo.
+103	Pegue a Pedra do Shroudbreaker.
+104	Pegue a Pedra do Shroudbreaker do Trapmaker.
+105	Limpe 120 [[skeleton-fort|Skeleton Forts]].
+106	Limpe o [[fort-of-the-damned|Fort of the Damned]] de todos os inimigos, 10 vezes.
+107	Limpe o [[fort-of-the-damned|Fort of the Damned]] de todos os inimigos, 25 vezes.
+108	Limpe o [[fort-of-the-damned|Fort of the Damned]] de todos os inimigos, 50 vezes.
+109	Limpe o [[fort-of-the-damned|Fort of the Damned]] de todos os inimigos.
+110	Pegue o tesouro de um chiqueiro de javali.
+111	Complete 'A Pirate's Life'.
+112	Complete 'Captains of the Damned'.
+113	Complete 'Dark Brethren'.
+114	Complete as condecorações de Guilda 'Distinguished'.
+115	Complete 'Lords of the Sea'.
+116	Complete 'The Mercenary Voyage of The Ancient Isles'.
+117	Complete 'The Mercenary Voyage of The Devil's Roar'.
+118	Complete 'The Mercenary Voyage of The Shores Of Plenty'.
+119	Complete 'The Mercenary Voyage of The Wilds'.
+120	Complete 'The Reaper's Run of Shipwreck Bay' 5 vezes com a bandeira Reaper's Mark hasteada.
+121	Complete 'The Reaper's Run of Shipwreck Bay'.
+122	Complete 'The Reaper's Run of Wanderers Refuge' 5 vezes com a bandeira Reaper's Mark hasteada.
+123	Complete 'The Reaper's Run of Wanderers Refuge'.
+124	Complete 'The Sunken Pearl'.
+125	Complete as condecorações '[[k:ashen-mariner-of-guilds|Ashen Mariner of Guilds]]', '[[k:quest-voyager-of-guilds|Quest Voyager of Guilds]]' e '[[k:athenas-legend-of-guilds|Athena's Legend of Guilds]]'.
+126	Complete '[[tt-art-of-the-trickster|The Art of the Trickster]]'.
+127	Complete '[[tt-cursed-rogue|The Cursed Rogue]]'.
+128	Complete '[[tt-fate-of-the-morningstar|The Fate of the Morningstar]]'.
+129	Complete '[[tt-legendary-storyteller|The Legendary Storyteller]]'.
+130	Complete '[[tt-revenge-of-the-morningstar|Revenge of the Morningstar]]'.
+131	Complete '[[tt-shores-of-gold|Shores of Gold]]'.
+132	Complete '[[tt-shroudbreaker|The Shroudbreaker]]'.
+133	Complete '[[tt-stars-of-a-thief|Stars of a Thief]]'.
+134	Complete '[[tt-wild-rose|Wild Rose]]'.
+135	Complete 1 viagem como tripulação com a Reaper's Mark hasteada, estando numa aliança.
+136	Complete 10 rituais como tripulação do [[burning-blade|Burning Blade]] usando a Maldição do Esqueleto.
+137	Complete 100 viagens da [[legend-of-the-veil|Legend of the Veil]].
+138	Complete 200 disputas na Arena.
+139	Complete 25 [[legend-of-the-veil|Shipwreck Graveyards]].
+140	Complete 250 viagens dos Gold Hoarders.
+141	Complete 250 viagens da Merchant Alliance.
+142	Complete 250 viagens da Order of Souls.
+143	Complete 3 viagens 'Reaper's Grave'.
+144	Complete 30 viagens da Athena's Fortune.
+145	Complete 30 viagens com a Reaper's Mark hasteada.
+146	Complete 5 viagens da Devil's Roar para os [[gold-hoarders|Gold Hoarders]] (para contar, venda pelo menos um item de loot).
+147	Complete 5 viagens da Devil's Roar para a [[order-of-souls|Order of Souls]] (para contar, venda pelo menos um item de loot).
+148	Complete 5 viagens com a Reaper's Mark hasteada.
+149	Complete 50 viagens de Ghost Ship.
+150	Complete Ashen Garrisons com qualquer [[emissary-flag|bandeira de emissário]] no grau 5. (5)
+151	Complete missões Ashen navegando numa Guilda de Distinção 10 e usando qualquer roupa de função da Guilda.
+152	Complete missões da Athena's Fortune navegando numa Guilda de Distinção 10 e usando qualquer roupa de função da Guilda.
+153	Complete viagens da Hunter's Call.
+154	Complete a viagem Legend of the Sunken Kingdom de Larinna e descubra o mistério final do Sunken Kingdom.
+155	Complete o pedido da Lottie.
+156	Complete mapas do Quest Board navegando numa Guilda de Distinção 10 e usando qualquer roupa de função da Guilda.
+157	Complete missões navegando numa Guilda de Distinção 7 ou maior. (20)
+158	Complete viagens da Reaper's Bones.
+159	Complete missões de enigma usando todas as peças da roupa Constant Navigator.
+160	Complete corridas da Smugglers' Route. (3 vezes)
+161	Complete corridas de contrabando (Smugglers' Runs).
+162	Complete viagens da [[athenas-fortune|Athena's Fortune]] com a [[emissary-flag|bandeira de emissário]] dela no grau 5.
+163	Complete viagens da [[athenas-fortune|Athena's Fortune]] com a [[emissary-flag|bandeira de emissário]] dela hasteada.
+164	Complete viagens da [[hunters-call|The Hunter's Call]] com a [[emissary-flag|bandeira de emissário]] dela no grau 5.
+165	Complete viagens da [[hunters-call|The Hunter's Call]] com a [[emissary-flag|bandeira de emissário]] dela hasteada.
+166	Complete viagens da [[reapers-bones|Reaper's Bones]] com a [[emissary-flag|bandeira de emissário]] dela no grau 5.
+167	Complete viagens dos [[gold-hoarders|Gold Hoarders]] com a [[emissary-flag|bandeira de emissário]] deles no grau 5.
+168	Complete viagens dos [[gold-hoarders|Gold Hoarders]] com a [[emissary-flag|bandeira de emissário]] deles hasteada.
+169	Complete viagens da [[merchant-alliance|Merchant Alliance]] com a [[emissary-flag|bandeira de emissário]] dela no grau 5.
+170	Complete viagens da [[merchant-alliance|Merchant Alliance]] com a [[emissary-flag|bandeira de emissário]] dela hasteada.
+171	Complete viagens da [[order-of-souls|Order of Souls]] com a [[emissary-flag|bandeira de emissário]] dela no grau 5.
+172	Complete viagens da [[order-of-souls|Order of Souls]] com a [[emissary-flag|bandeira de emissário]] dela hasteada.
+173	Complete [[reaper-fortress|Reaper Fortresses]].
+174	Complete [[tt-journey-to-melee-island|The Journey to Mêlée Island]].
+175	Complete [[tt-lair-of-lechuck|The Lair of LeChuck]].
+176	Complete [[tt-quest-for-guybrush|The Quest for Guybrush]].
+177	Complete uma 'Dark Relic Voyage to The Ancient Isles'.
+178	Complete uma 'Dark Relic Voyage to The Shores of Plenty'.
+179	Complete uma 'Dark Relic Voyage to The Wilds'.
+180	Complete uma viagem 'Reaper's Grave'.
+181	Complete uma Black Powder Smuggler's Run nas três regiões originais.
+182	Complete uma Dark Relic Voyage em cada uma das três regiões principais.
+183	Complete uma Gift Seeker Voyage em cada uma das três regiões principais.
+184	Complete uma Legendary Raging Fire Bounty.
+185	Complete uma Legendary Skull Seeker Voyage.
+186	Complete uma Raging Fire Bounty em cada uma das três regiões principais.
+187	Complete uma Raging Fire Bounty das Ancient Isles.
+188	Complete uma Raging Fire Bounty das Shores of Plenty.
+189	Complete uma Raging Fire Bounty das Wilds.
+190	Complete uma Skull Seeker Voyage nas Ancient Isles.
+191	Complete uma Skull Seeker Voyage nas Shores of Plenty.
+192	Complete uma Skull Seeker Voyage nas Wilds.
+193	Complete uma Skull Seeker Voyage em cada uma das regiões principais.
+194	Complete uma batalha de [[ghost-fleet|Ghost Ship]] usando a Maldição do Esqueleto.
+195	Complete uma viagem da [[legend-of-the-veil|Legend of the Veil]] como emissário grau 5 da Athena.
+196	Complete um [[legend-of-the-veil|Shipwreck Graveyard]] sem pegar a página de pista.
+197	Complete uma apresentação de circo em menos de 25 segundos.
+198	Complete uma apresentação de circo.
+199	Complete todas as condecorações "Devil's Voyager" (Golden e Mystic Devil's Voyager).
+200	Complete todas as condecorações de Guilda de 'Cannoneer'. (3)
+201	Complete todas as condecorações de Guilda de 'Chef'. (3)
+202	Complete todas as condecorações de Guilda de 'Helm'. (3)
+203	Complete todas as condecorações de Guilda de 'Navigator'. (3)
+204	Complete todas as condecorações Banished Ancient.
+205	Complete todas as condecorações de tesouros Banished Ancient.
+206	Complete todas as condecorações do Black Powder Dart.
+207	Complete todas as condecorações da Temporada 18: Ato 3.
+208	Complete todas as condecorações dos dardos Lure, Poison e Black Powder, além das de agachar, disfarces, pontos de pendurar e armadilhas.
+209	Complete todas as condecorações dos dardos Lure, Poison e Black Powder.
+210	Complete todas as condecorações desta coleção. (5)
+211	Complete todas as condecorações da Eternal Guard.
+212	Complete todas as condecorações do Grapple Gun.
+213	Complete todas as condecorações de Lighthouse Log. (2)
+214	Complete todas as condecorações do Lure Dart.
+215	Complete todas as cotas de venda de Mermaid Gems e Black Powder para os [[gold-hoarders|Gold Hoarders]]. (45)
+216	Complete todas as cotas de venda de Mermaid Gems e Black Powder para a [[merchant-alliance|Merchant Alliance]]. (45)
+217	Complete todas as cotas de venda de Mermaid Gems e Black Powder para a [[order-of-souls|Order of Souls]]. (45)
+218	Complete todas as condecorações do Mimic Dart.
+219	Complete todas as condecorações do Poison Dart.
+220	Complete todas as condecorações do Reaper's Tribute.
+221	Complete todas as condecorações do Sanctuary of the Banished.
+222	Complete todas as condecorações da Skull of Siren Song até o grau V.
+223	Complete todas as condecorações da Wild Seas.
+224	Complete todas as condecorações da [[tt-maiden-voyage|Maiden Voyage]].
+225	Complete todas as condecorações das lorotas '[[tt-a-pirates-life|Sea of Thieves: A Pirate's Life]]'.
+226	Complete todas as condecorações de agachar.
+227	Complete todas as condecorações de pontos de pendurar.
+228	Complete todas as condecorações da lança de caça.
+229	Complete todas as condecorações da War Chest.
+230	Complete todas as outras condecorações do Ancient Barnacled Dread.
+231	Complete todas as outras condecorações do Ancient Feared Redmaw.
+232	Complete todas as outras condecorações de venda de tesouros do Ancient Megalodon.
+233	Complete todas as outras condecorações de armadilhas.
+234	Complete todos os pedidos do Cliente.
+235	Complete uma Ashen Chest Voyage of Legends.
+236	Complete uma Ashen Key Voyage das Ancient Isles.
+237	Complete uma Ashen Key Voyage das Shores of Plenty.
+238	Complete uma Ashen Key Voyage das Wilds.
+239	Complete Ashen Garrisons que surgem pelo mapa. (3)

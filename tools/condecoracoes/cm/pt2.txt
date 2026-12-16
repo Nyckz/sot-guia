@@ -1,0 +1,240 @@
+240	Complete missões acompanhado de esqueletos desenterrados da Order of Bone and Blade nas Wilds. (10 vezes)
+241	Complete missões acompanhado de esqueletos desenterrados nas Ancient Isles. (10 vezes)
+242	Complete missões acompanhado de esqueletos desenterrados na Devil's Roar. (10 vezes)
+243	Complete missões acompanhado de esqueletos desenterrados nas Shores of Plenty. (10 vezes)
+244	Complete a viagem 'Athena's Black Powder Smuggler's Run of The Devil's Roar'.
+245	Complete a viagem 'Black Powder Smuggler's Run of The Ancient Isles'.
+246	Complete a viagem 'Black Powder Smuggler's Run of The Shores of Plenty'.
+247	Complete a viagem 'Black Powder Smuggler's Run of The Wilds'.
+248	Complete a [[lorotas-como-funciona|lorota]] 'Heart of Fire' usando a Maldição do Esqueleto.
+249	Complete a 'Reaper's Black Powder Run to the East' com a Reaper's Mark hasteada, 3 vezes.
+250	Complete a viagem 'Reaper's Black Powder Run to the East'.
+251	Complete a viagem 'Reaper's Black Powder Run to the West' com a Reaper's Mark hasteada, 3 vezes.
+252	Complete a viagem 'Reaper's Black Powder Run to the West'.
+253	Complete a [[lorotas-como-funciona|lorota]] '[[tt-seabound-soul|Seabound Soul]]' usando a Maldição Fantasma.
+254	Complete a viagem Athena's Run of Thieves' Haven 5 vezes.
+255	Complete a viagem Athena's Run of Thieves' Haven.
+256	Complete as condecorações 'Hidden in Plain Sight', 'Found You', 'Chest Buster' e 'Broken Barrel'.
+257	Complete a viagem Gift Seeker das Ancient Isles.
+258	Complete a viagem Gift Seeker das Shores of Plenty.
+259	Complete a viagem Gift Seeker das Wilds.
+260	Complete a viagem Legendary Gift Seeker of the Sea of Thieves.
+261	Complete a Search for Ancient Secrets sem que nenhum dos seus esqueletos morra mais de seis vezes.
+262	Complete a lorota.
+263	Complete a Prova do Roubo.
+264	Complete a Prova da Caça ao Tesouro.
+265	Complete a Prova da Espada.
+266	Complete as condecorações ‘[[k:line-of-the-ancients|Line of the Ancients]]’, ‘[[k:wild-ride|Wild Ride]]’ e ‘[[k:plenty-o-rope|Plenty o' Rope]]’.
+267	Complete sua primeira viagem da [[legend-of-the-veil|Legend of the Veil]].
+268	Complete seu primeiro [[legend-of-the-veil|Shipwreck Graveyard]].
+269	Complete ‘[[tt-seabound-soul|The Seabound Soul]]’.
+270	Enfrente um inimigo perigoso debaixo d'água.
+271	Conquiste [[skeleton-fort|Skeleton Forts]], [[sea-forts|Sea Forts]] ou Treasuries navegando numa Guilda de Distinção 9 ou maior. (5)
+272	Conquiste [[skeleton-fort|Skeleton Forts]] usando a Maldição Fantasma.
+273	Conquiste um [[sea-forts|Sea Fort]] usando a Maldição do Esqueleto.
+274	Cozinhe usando todas as panelas de um [[sea-forts|Sea Fort]] ao mesmo tempo.
+275	Cozinhe pratos usando todas as peças da roupa Chef of the Seas.
+276	Cozinhe carne em Old Sailor's Isle.
+277	Crie um mapa de Treasure Stash que leve a cinco tesouros na mesma ilha. (25 mapas)
+278	Amaldiçoe o navio de outra tripulação com a Anchorball com a bandeira Reaper's Mark hasteada.
+279	Amaldiçoe o navio de outra tripulação com a Ballastball com a bandeira Reaper's Mark hasteada.
+280	Amaldiçoe o navio de outra tripulação com a Barrelball com a bandeira Reaper's Mark hasteada.
+281	Amaldiçoe o navio de outra tripulação com a Helmball com a bandeira Reaper's Mark hasteada.
+282	Amaldiçoe o navio de outra tripulação com a Peaceball com a bandeira Reaper's Mark hasteada.
+283	Amaldiçoe o navio de outra tripulação com a Riggingball com a bandeira Reaper's Mark hasteada.
+284	Dagger Tooth é famosa por criminosos perigosos, como sugere um cartaz na caixa d'água.
+285	Cause dano a um Eternal Guard com um Black Powder Barrel.
+286	Cause dano a um Eternal Guard com um Trident of the Banished.
+287	Cause dano ao Ancient Barnacled Dread usando um Trident of Dark Tides.
+288	Derrote 1 [[kraken|Kraken]].
+289	Derrote 10 Forts of Fortune.
+290	Derrote 10 [[kraken|Krakens]].
+291	Derrote 1000 Skeleton Captains.
+292	Derrote 15 Ashen Guardians.
+293	Derrote 15 Key Masters.
+294	Derrote 150 posições de [[legend-of-the-veil|Ghost Garrison]].
+295	Derrote 180 tripulações de esqueletos.
+296	Derrote 25 Ashen Lords.
+297	Derrote 25 navios esqueleto estando numa aliança.
+298	Derrote 25 [[ghost-fleet|Ghost Ships]] estando numa aliança.
+299	Derrote 25 Shadows of Fate azuis.
+300	Derrote 25 Shadows of Fate verdes.
+301	Derrote 25 Shadows of Fate rosa.
+302	Derrote 25 Shadows of Fate roxas.
+303	Derrote 25 Shadows of Fate vermelhas.
+304	Derrote 25 Shadows of Fate brancas.
+305	Derrote 250 Phantoms de Sea Fort.
+306	Derrote 250 [[ocean-crawlers|Ocean Crawlers]].
+307	Derrote 250 [[sirens|Sirens]].
+308	Derrote 3 esqueletos com facas de arremesso à distância sem repor o estoque.
+309	Derrote 30 Ashen Guardians.
+310	Derrote 30 Key Masters.
+311	Derrote 5 Ashen Guardians.
+312	Derrote 5 Key Masters.
+313	Derrote 5 [[kraken|Krakens]].
+314	Derrote 5 Shadows of Fate azuis.
+315	Derrote 5 Shadows of Fate verdes.
+316	Derrote 5 Shadows of Fate rosa.
+317	Derrote 5 Shadows of Fate roxas.
+318	Derrote 5 Shadows of Fate vermelhas.
+319	Derrote 5 Shadows of Fate brancas.
+320	Derrote 50 navios esqueleto.
+321	Derrote 50 [[legend-of-the-veil|Ghost Garrisons]].
+322	Derrote 50 Shadows of Fate azuis.
+323	Derrote 50 Shadows of Fate verdes.
+324	Derrote 50 Shadows of Fate rosa.
+325	Derrote 50 Shadows of Fate roxas.
+326	Derrote 50 Shadows of Fate vermelhas.
+327	Derrote 50 Shadows of Fate brancas.
+328	Derrote 500 [[ghost-fleet|Ghost Ships]].
+329	Derrote 500 [[skeleton-ship|navios esqueleto]] como Pirate Legend.
+330	Derrote o Ancient Barnacled Dread (10 vezes).
+331	Derrote Ancient Feared Redmaws (10 vezes).
+332	Derrote Ashen Lords usando a Maldição Fantasma.
+333	Derrote esqueletos da Bone and Blade durante uma [[reaper-fortress|Reaper Fortress]] ativa. (15)
+334	Derrote o Captain Briggsy.
+335	Derrote Captain Grimm 5 vezes.
+336	Derrote Eternal Guards. (10)
+337	Derrote piratas fantasmas com root beer.
+338	Derrote Ghost Ships da frota Brethren de Davy Jones. (20 vezes)
+339	Derrote Graymarrow.
+340	Derrote Gunpowder Skeletons detonando Gunpowder Barrels com facas de arremesso.
+341	Derrote o navio fantasma de LeChuck.
+342	Derrote Old Horatio 5 vezes.
+343	Derrote Phantoms usando a Obsidian Ashen Winds Skull durante uma [[reaper-fortress|Reaper Fortress]] ativa. (20)
+344	Derrote Phantoms usando a Maldição do Esqueleto.
+345	Derrote Red Ruth 5 vezes.
+346	Derrote The Ancient Terror num encontro ao acaso 50 vezes, como Pirate Legend.
+347	Derrote The Ancient Terror num encontro ao acaso.
+348	Derrote The Crested Queen num encontro ao acaso 50 vezes, como Pirate Legend.
+349	Derrote The Crested Queen num encontro ao acaso.
+350	Derrote The Duchess 10 vezes.
+351	Derrote The Duchess 25 vezes.
+352	Derrote The Duchess.
+353	Derrote The Hungering One num encontro ao acaso 50 vezes, como Pirate Legend.
+354	Derrote The Hungering One num encontro ao acaso.
+355	Derrote The Hungering One.
+356	Derrote The Mutinous Helmsman 10 vezes.
+357	Derrote The Mutinous Helmsman 25 vezes.
+358	Derrote The Mutinous Helmsman.
+359	Derrote The Shadowmaw num encontro ao acaso 50 vezes, como Pirate Legend.
+360	Derrote The Shadowmaw num encontro ao acaso.
+361	Derrote The Shrouded Ghost num encontro ao acaso 5 vezes, como Pirate Legend.
+362	Derrote The Shrouded Ghost num encontro ao acaso.
+363	Derrote The Two-Faced Scoundrel 10 vezes.
+364	Derrote The Two-Faced Scoundrel 25 vezes.
+365	Derrote The Two-Faced Scoundrel.
+366	Derrote Warden Chi 5 vezes.
+367	Derrote [[megalodon|Megalodons]] ou [[kraken|Krakens]] navegando numa Guilda de Distinção 3 ou maior. (3)
+368	Derrote [[megalodon|Megalodons]] ou [[kraken|Krakens]] usando todas as peças da roupa Heroic Helm.
+369	Derrote [[skeleton-ship|navios esqueleto]] ou [[ghost-fleet|Ghost Ships]] usando todas as peças da roupa Heroic Helm.
+370	Derrote [[ghost-fleet|Ghost Ships]] da [[tt-dark-brethren|Dark Brethren]] durante uma [[reaper-fortress|Reaper Fortress]] ativa. (15)
+371	Derrote um esqueleto Banished Ancient com a explosão de um Chest of Rage.
+372	Derrote um Gold Skeleton com a Double Barrel Pistol. (25 vezes)
+373	Derrote um Phantom usando a Maldição Fantasma.
+374	Derrote um Phantom com um esqueleto do Bone Caller.
+375	Derrote um Phantom com a Double Barrel Pistol.
+376	Derrote um Phantom com facas de arremesso.
+377	Derrote um capitão de Sea Fort usando a Maldição do Esqueleto.
+378	Derrote um capitão Phantom de Sea Fort.
+379	Derrote um Shadow Skeleton com um ataque pesado de faca de arremesso.
+380	Derrote um Skeleton Captain com um esqueleto do Bone Caller.
+381	Derrote um Skeleton Lord com uma faca de arremesso à distância.
+382	Derrote um tubarão com a Double Barrel Pistol.
+383	Derrote um esqueleto usando a Maldição do Esqueleto.
+384	Derrote um esqueleto com a Double Barrel Pistol.
+385	Derrote um esqueleto com facas de arremesso.
+386	Derrote um Ashen Lord com a Double Barrel Pistol.
+387	Derrote um Ashen Skeleton com um esqueleto do Bone Caller.
+388	Derrote Ocean Crawlers que invadem o navio.
+389	Derrote cada cor de Shadow of Fate.
+390	Derrote inimigos usando um bote com canhão (Cannon Rowboat). (25 vezes)
+391	Derrote inimigos usando um Cannon of Rage. (150)
+392	Derrote inimigos com um bote com canhão usando todas as peças da roupa Blasted Cannoneer.
+393	Derrote navios invasores representando os Servants of the Flame nas Batalhas de Facção. (10)
+394	Derrote navios invasores representando os Guardians of Fortune nas Batalhas de Facção. (10)
+395	Derrote esqueletos numa Ashen Garrison. (30)
+396	Derrote esqueletos numa Ashen Garrison disfarçado de um deles (Mimic). (15)
+397	Derrote esqueletos usando a Maldição Fantasma.
+398	Derrote esqueletos com a Skull of Siren Sorrow durante uma [[reaper-fortress|Reaper Fortress]] ativa. (20)
+399	Derrote a tripulação do The Black Viper.
+400	Derrote a tripulação do The Cursed Helm.
+401	Derrote a tripulação do The Dancing Demon.
+402	Derrote a tripulação do The Enslaving Chain.
+403	Derrote a tripulação do The Fools Stride.
+404	Derrote a tripulação do The Foul Grog.
+405	Derrote a tripulação do The Sandman's Revenge.
+406	Derrote a tripulação do The Siren's Gale.
+407	Derrote a tripulação do The Treacherous Bounty.
+408	Derrote o [[burning-blade|Burning Blade]] 10 vezes.
+409	Derrote o [[burning-blade|Burning Blade]] estando numa aliança.
+410	Derrote dois esqueletos com um só tiro de scattershot.
+411	Derrote dois esqueletos com a Double Barrel Pistol sem recarregar.
+412	Derrote sua primeira [[legend-of-the-veil|Ghost Garrison]].
+413	Entregue 1 [[chest-of-legends|Chest of Legends]] no Reaper's Hideout.
+414	Entregue 10 Bone Ancientscales.
+415	Entregue 10 Bonedust Plentifins.
+416	Entregue 10 Bright Pondies.
+417	Entregue 10 Forsaken Devilfishes.
+418	Entregue 10 Muddy Wildsplashes.
+419	Entregue 10 Raven Islehoppers.
+420	Entregue 10 Sand Battlegills.
+421	Entregue 10 Shadow Stormfishes.
+422	Entregue 10 Snow Wreckers.
+423	Entregue 10 Umber Splashtails.
+424	Entregue 10 Rag and Bone Crates roubadas nos Seaposts certos.
+425	Entregue 100 Gunpowder Barrels ou Crates of Unprocessed Gunpowder.
+426	Entregue 100 Trophy Fish.
+427	Entregue 100 cargas no prazo e em perfeito estado.
+428	Entregue 180 Disgraced Bounty Skulls à [[order-of-souls|Order of Souls]].
+429	Entregue 20 Crates of Exotic Silk no Reaper's Hideout.
+430	Entregue 20 Villainous Skulls no Reaper's Hideout.
+431	Entregue 20 [[captains-chest|Captain's Chests]] no Reaper's Hideout.
+432	Entregue 200 galinhas no prazo.
+433	Entregue 200 Crates of Devil's Plants no prazo e em perfeito estado.
+434	Entregue 200 Crates of Devil's Rum no prazo e em perfeito estado.
+435	Entregue 200 Crates of Luxurious Cloth no prazo e em perfeito estado.
+436	Entregue 200 Crates of Luxurious Devil's Cloth no prazo e em perfeito estado.
+437	Entregue 200 Crates of Plants no prazo e em perfeito estado.
+438	Entregue 200 Crates of Rum no prazo e em perfeito estado.
+439	Entregue 200 animais dourados no prazo.
+440	Entregue 200 porcos no prazo.
+441	Entregue 200 cobras no prazo.
+442	Entregue 200 cargas no prazo e em perfeito estado.
+443	Entregue 25 Generous Gifts.
+444	Entregue 25 Humble Gifts.
+445	Entregue 25 Trophy Fish.
+446	Entregue 25 cargas no prazo e em perfeito estado.
+447	Entregue 25 cargas da Devil's Roar no prazo e em perfeito estado.
+448	Entregue 270 Hateful Bounty Skulls à [[order-of-souls|Order of Souls]].
+449	Entregue 3 Reaper's Bounties no Reaper's Hideout.
+450	Entregue 3 cargas no prazo e em perfeito estado (estando numa aliança).
+451	Entregue 320 encomendas da Merchant Alliance com a bandeira de emissário grau 5 da Merchant Alliance hasteada.
+452	Entregue 360 [[villainous-skull|Villainous Bounty Skulls]] à [[order-of-souls|Order of Souls]].
+453	Entregue 480 tesouros da Hunter's Call à [[reapers-bones|Reaper's Bones]].
+454	Entregue 480 encomendas da Merchant Alliance à [[reapers-bones|Reaper's Bones]].
+455	Entregue 5 Rag and Bone Crates no Stephen's Spoils Seapost.
+456	Entregue 5 Rag and Bone Crates no The Three Paces East Seapost.
+457	Entregue 5 Rag and Bone Crates no The Wild Treasures Store.
+458	Entregue 5 Rag and Bone Crates no [[north-star-seapost|The North Star Seapost]].
+459	Entregue 5 Reaper's Bounties no Reaper's Hideout.
+460	Entregue 50 Almond Ancientscales.
+461	Entregue 50 Amber Plentifins.
+462	Entregue 50 Amethyst Islehoppers.
+463	Entregue 50 Ancient Stormfishes.
+464	Entregue 50 Ashen Devilfishes.
+465	Entregue 50 Bittersweet Battlegills.
+466	Entregue 50 Blackcloud Wreckers.
+467	Entregue 50 Bronze Pondies.
+468	Entregue 50 Cannonball Crates ou Crates of Unwrought Munitions.
+469	Entregue 50 Charcoal Pondies.
+470	Entregue 50 Cloudy Plentifins.
+471	Entregue 50 Coral Wildsplashes.
+472	Entregue 50 Firelight Devilfishes.
+473	Entregue 50 peixes como Pirate Legend.
+474	Entregue 50 Fruit Crates ou Crates of Unprepared Ingredients.
+475	Entregue 50 Generous Gifts.
+476	Entregue 50 Honey Islehoppers.
+477	Entregue 50 Humble Gifts.
+478	Entregue 50 Indigo Splashtails.
+479	Entregue 50 Jade Battlegills.

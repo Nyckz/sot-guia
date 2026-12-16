@@ -226,6 +226,23 @@ window.SOT_DATA.articles = (window.SOT_DATA.articles || []).concat([
 
   /* ======================= GUIAS ======================= */
   {
+    id: "nomes-pt", cat: "guias",
+    title: "Nomes em português", pt: "Os nomes oficiais do jogo em PT-BR", aka: ["glossario", "glossário", "traducao", "tradução", "nome em ingles", "portugues"],
+    img: "condecoracoes", imgFit: "contain",
+    summary: "Como cada coisa se chama no jogo em português, com o nome em inglês do lado. O site usa estes nomes em todas as páginas.",
+    info: [["Fonte", "seaofthieves.com/pt-br"], ["Oficial", "visto escrito pela Rare"], ["Provável", "segue o padrão, falta confirmar"]],
+    body: [
+      { p: [
+        "O site mostra os nomes oficiais do jogo em português. A wiki da comunidade e muitos guias usam os nomes em inglês, então cada artigo mostra o nome em inglês logo abaixo do título e a busca aceita os dois.",
+        "Os nomes marcados como **oficial** foram vistos no site oficial em português (Academia Pirata, páginas das companhias e das temporadas). Os marcados como **provável** seguem o mesmo padrão, mas ainda não foram vistos escritos pela Rare. Lugares (ilhas, regiões, The Devil's Roar), o Burning Blade e os nomes das condecorações ficam em inglês, como no próprio site oficial."
+      ]},
+      { h: "Glossário", widget: "glossario" }
+    ],
+    tips: ["Achou no jogo um nome diferente do que está aqui? Ele vale mais que o site: dá para corrigir em data/glossario.js."],
+    related: ["lorotas-como-funciona", "upar-faccoes"],
+    src: []
+  },
+  {
     id: "como-ler-o-ceu", cat: "guias", title: "Como ler o céu", pt: "Guia rápido de sinais",
     img: "skeleton-fleet", icon: "🌩️", aka: ["nuvem", "sinal", "céu", "tornado", "caveira"],
     summary: "Viu uma nuvem estranha? Compare aqui e descubra qual evento está ativo.",

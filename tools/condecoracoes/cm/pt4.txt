@@ -1,0 +1,240 @@
+720	Encontre e sente no Skeleton Throne de Hidden Spring Keep.
+721	Encontre e sente no Skeleton Throne de Marauder's Arch junto com outra tripulação.
+722	Encontre e sente no Skeleton Throne de Mermaid's Hideaway.
+723	Encontre e sente no Skeleton Throne do [[plunder-outpost|Plunder Outpost]] junto com outra tripulação.
+724	Encontre e sente no Skeleton Throne de [[shipwreck-bay|Shipwreck Bay]] junto com outra tripulação.
+725	Encontre e sente no Skeleton Throne de [[thieves-haven|Thieves' Haven]].
+726	Encontre e sente no Skeleton Throne debaixo do recife.
+727	Encontre e sente no Skeleton Throne da rocha no mar perto de Smuggler's Bay junto com outra tripulação.
+728	Encontre e fale com Stitcher Jim, que está de olho no [[fort-of-the-damned|Fort of the Damned]].
+729	Encontre e fale com Stitcher Jim.
+730	Encontre o Chest of Everlasting Sorrow.
+731	Encontre o Artefato do Shroudbreaker.
+732	Dispare um canhão dos destroços do Magpie's Fortune.
+733	Solte fogos de artifício de animais representando [[hunters-call|The Hunter's Call]] como emissário.
+734	Pesque ossos de peixe usando a Maldição do Esqueleto.
+735	Cinco nomes estão riscados numa rocha de Cannon Cove; ache andando do cais para o interior.
+736	Liberte a Captain Martha Jane.
+737	Liberte o Captain Randal Stone.
+738	Liberte Otis.
+739	Liberte a alma do capitão perdido.
+740	Consiga entrar na Mansão do Governador.
+741	Seja demitido do seu novo emprego.
+742	Dê 15 Generous Gifts a outras tripulações e faça com que sejam entregues.
+743	Dê 15 Humble Gifts a outras tripulações e faça com que sejam entregues.
+744	Dê 30 Generous Gifts a outras tripulações e faça com que sejam entregues.
+745	Dê 30 Humble Gifts a outras tripulações e faça com que sejam entregues.
+746	Dê um Generous Gift a outra tripulação e faça com que seja entregue.
+747	Dê um Humble Gift a outra tripulação e faça com que seja entregue.
+748	Dê um canhão para um esqueleto da Order of Bone and Blade carregar.
+749	Dê pólvora para um esqueleto da Order of Bone and Blade carregar.
+750	Entregue 25 Coral Chests.
+751	Entregue 25 Coral Relics.
+752	Entregue 30 tesouros Breath of the Sea.
+753	Entregue 50 Coral Skulls.
+754	Entregue 50 Merchant Coffers.
+755	Entregue Chests of Fortune.
+756	Entregue Reaper's Chests ou Reaper's Bounties à [[reapers-bones|Reaper's Bones]].
+757	Entregue uma bandeira de emissário da Reaper's Bones ao Mysterious Stranger representando os Guardians of Fortune.
+758	Entregue uma bandeira de emissário da Athena's Fortune no Reaper's Hideout.
+759	Entregue tesouros aos Sovereigns navegando numa Guilda de Distinção 1 ou maior. (150)
+760	Pendure-se em cinco naufrágios: Galleon's Grave, [[shipwreck-bay|Shipwreck Bay]], [[morrows-peak-outpost|Morrow's Peak Outpost]], Discovery Ridge e [[thieves-haven|Thieves' Haven]].
+761	Tenha 20 espectadores ao mesmo tempo.
+762	Tome uma bebida na taverna de Dagger Tooth e com certeza vai ouvir falar desse pirata mortal.
+763	Ouça tudo o que Spiffy tem a dizer.
+764	Ajude a matar a sede de quem não consegue se ajudar.
+765	Alto como um cesto da gávea, em Crow's Nest Fortress...
+766	Acerte [[kraken|Krakens]], [[megalodon|Megalodons]] ou Ancient Megalodons com lanças de caça. (15 vezes)
+767	Acerte um [[ghost-fleet|Ghost Ship]] com scattershot.
+768	Acerte um [[megalodon|Megalodon]] com scattershot.
+769	Acerte um [[skeleton-ship|navio esqueleto]] com uma Bone Caller disparada de canhão.
+770	Acerte um [[skeleton-ship|navio esqueleto]] com scattershot.
+771	Acerte um navio pirata com scattershot.
+772	Acerte o navio de outra tripulação com uma Wraith Cannonball 25 vezes. Conta só os seus acertos (não é dividida com a tripulação); acertos em [[skeleton-ship|navios esqueleto]] também valem.
+773	Acerte o navio de outra tripulação com um canhão de [[sea-forts|Sea Fort]].
+774	Acerte javalis com lanças de caça. (15 vezes)
+775	Acerte mastros com chainshot usando um Cannon of Rage com a Maldição do Esqueleto. (50 vezes)
+776	Acerte mastros com chainshot usando todas as peças da roupa Blasted Cannoneer.
+777	Acerte tubarões com lanças de caça. (15 vezes)
+778	Acerte o seu próprio navio usando a arte primitiva.
+779	Cace navios representando os Guardians of Fortune nas Batalhas de Facção.
+780	Cace navios representando os Servants of the Flame nas Batalhas de Facção.
+781	Acenda as lanternas do navio com Chamas do Destino das seis cores.
+782	Acenda sua lanterna com uma Chama do Destino azul do [[ferry-of-the-damned|Ferry of the Damned]].
+783	Acenda sua lanterna com uma Chama do Destino verde do [[ferry-of-the-damned|Ferry of the Damned]].
+784	Acenda sua lanterna com uma Chama do Destino rosa do [[ferry-of-the-damned|Ferry of the Damned]].
+785	Acenda sua lanterna com uma Chama do Destino roxa do [[ferry-of-the-damned|Ferry of the Damned]].
+786	Acenda sua lanterna com uma Chama do Destino vermelha do [[ferry-of-the-damned|Ferry of the Damned]].
+787	Acenda sua lanterna com uma Chama do Destino branca do [[ferry-of-the-damned|Ferry of the Damned]].
+788	Em Lost Gold Fort, nas Ancient Isles, uma lista homenageia os piratas mais gananciosos...
+789	Na taverna do [[ancient-spire-outpost|Ancient Spire Outpost]] há um quadro de quatro piratas muito chiques.
+790	Interaja com piratas inimigos disfarçados ou ataque-os para tirá-los do esconderijo (25 vezes).
+791	Investigue o laboratório de alquimia de Wanda.
+792	Investigue a oficina de Wanda.
+793	Investigue o tesouro da cidade.
+794	Junte-se aos Guardians of Fortune.
+795	Junte-se aos Servants of the Flame.
+796	Elimine 100 jogadores com o Glorious Sea Dog Eye of Reach na Arena.
+797	Elimine 100 jogadores com a Glorious Sea Dog Pistol na Arena.
+798	Elimine 100 jogadores com o Legendary Sea Dog Blunderbuss na Arena.
+799	Elimine 100 jogadores com o Notorious Sea Dog Cutlass na Arena.
+800	Elimine 200 jogadores na Arena.
+801	Elimine 200 jogadores com canhões na Arena.
+802	Elimine 200 jogadores com um Blunderbuss na Arena.
+803	Elimine 200 jogadores com um Cutlass na Arena.
+804	Elimine 200 jogadores com uma pistola na Arena.
+805	Elimine 200 jogadores com o Eye of Reach na Arena.
+806	Mate 3 Bone Skeletons de uma vez atirando num Gunpowder Skeleton. (10 vezes)
+807	Mate 3 Bone Skeletons de uma vez atirando num Gunpowder Skeleton. (3 vezes)
+808	Mate 3 Bone Skeletons de uma vez atirando num Gunpowder Skeleton. (50 vezes)
+809	Mate 3 Gold Skeletons de uma vez atirando num Gunpowder Skeleton. (10 vezes)
+810	Mate 3 Gold Skeletons de uma vez atirando num Gunpowder Skeleton. (3 vezes)
+811	Mate 3 Plant Skeletons de uma vez atirando num Gunpowder Skeleton. (10 vezes)
+812	Mate 3 Plant Skeletons de uma vez atirando num Gunpowder Skeleton. (3 vezes)
+813	Mate 3 Shadow Skeletons de uma vez atirando num Gunpowder Skeleton. (10 vezes)
+814	Mate 3 Shadow Skeletons de uma vez atirando num Gunpowder Skeleton. (3 vezes)
+815	Mate esqueletos da Order of Bone and Blade como emissário da Athena's Fortune. (30 vezes)
+816	Mate [[ocean-crawlers|Ocean Crawlers]] com Poison Darts.
+817	Mate uma cobra com Poison Darts (25 vezes).
+818	Mate um [[ocean-crawlers|Ocean Crawler]] Eel-ectric com um Trident of Dark Tides durante um ataque do Barnacled Dread.
+819	Mate um inimigo enquanto está disfarçado dele (Mimic).
+820	Mate esqueletos, [[ocean-crawlers|Ocean Crawlers]] ou Phantoms navegando numa Guilda de Distinção 6 ou maior. (50)
+821	Acerte em cheio o navio de outra tripulação com o [[burning-blade|Ashen Roar]] 3 vezes.
+822	Acerte tiros de canhão em navios usando todas as peças da roupa Blasted Cannoneer.
+823	Acerte balas de canhão em navios navegando numa Guilda de Distinção 5 ou maior. (50)
+824	Acerte balas amaldiçoadas num navio inimigo usando um Cannon of Rage. (5 vezes)
+825	Acerte firebombs num navio inimigo usando um Cannon of Rage. (20 vezes)
+826	Desvende o Enigma: ache todas as pistas e todas as chaves. (4)
+827	Saiba mais sobre a Dark Brethren.
+828	Descubra a verdade de um encontro triste.
+829	Descubra o que acontece com piratas que traem outros piratas.
+830	Condecoração lendária: complete "[[k:feeding-the-fire|Feeding the Fire]]" e "[[k:playing-the-part|Playing the Part]]".
+831	Condecoração lendária: complete "[[k:sizzling-sinker|Sizzling Sinker]]" e "[[k:secretive-stash|Secretive Stash]]".
+832	Condecoração lendária: complete todas as condecorações 'Followers of the Flame'.
+833	Condecoração lendária: complete todas as condecorações 'Search for Ancient Secrets'.
+834	Condecoração lendária: complete todas as condecorações de Buried Treasures.
+835	Condecoração lendária: complete todas as condecorações do Cannon of Rage.
+836	Condecoração lendária: complete todas as condecorações de '[[tt-art-of-the-trickster|The Art of the Trickster]]'.
+837	Condecoração lendária: complete todas as condecorações de '[[tt-cursed-rogue|The Cursed Rogue]]'.
+838	Condecoração lendária: complete todas as condecorações de '[[tt-fate-of-the-morningstar|The Fate of the Morningstar]]'.
+839	Condecoração lendária: complete todas as condecorações da lorota '[[tt-lair-of-lechuck|The Lair of LeChuck]]'.
+840	Condecoração lendária: complete todas as condecorações de '[[tt-legendary-storyteller|The Legendary Storyteller]]'.
+841	Condecoração lendária: complete todas as condecorações da lorota '[[tt-quest-for-guybrush|The Quest for Guybrush]]'.
+842	Condecoração lendária: complete todas as condecorações de '[[tt-revenge-of-the-morningstar|Revenge of the Morningstar]]'.
+843	Condecoração lendária: complete todas as condecorações de '[[tt-shores-of-gold|Shores of Gold]]'.
+844	Condecoração lendária: complete todas as condecorações de '[[tt-shroudbreaker|The Shroudbreaker]]'.
+845	Condecoração lendária: complete todas as condecorações de '[[tt-stars-of-a-thief|Stars of a Thief]]'.
+846	Condecoração lendária: complete todas as condecorações de '[[tt-wild-rose|Wild Rose]]'.
+847	Condecoração lendária: complete todas as condecorações das lorotas de The Legend of Monkey Island.
+848	Condecoração lendária: complete todas as condecorações da temporada usando a Maldição do Esqueleto.
+849	Condecoração lendária: complete todas as condecorações de quadros dos contrabandistas.
+850	Condecoração lendária: complete todas as condecorações da Smugglers' League.
+851	Condecoração lendária: complete todas as condecorações de Smugglers' Tide.
+852	Condecoração lendária: complete todas as condecorações do Sunken Kingdom.
+853	Condecoração lendária: complete todas as condecorações da Order of Bone and Blade desenterrada.
+854	Condecoração lendária: complete todas as condecorações de [[lorotas-como-funciona|lorotas]].
+855	Condecoração lendária: complete todas as condecorações das [[reaper-fortress|Reaper Fortresses]].
+856	Condecoração lendária: complete todas as condecorações de '[[tt-a-pirates-life|A Pirate's Life]]'.
+857	Condecoração lendária: complete todas as condecorações de '[[tt-captains-of-the-damned|Captains of the Damned]]'.
+858	Condecoração lendária: complete todas as condecorações de '[[tt-dark-brethren|Dark Brethren]]'.
+859	Condecoração lendária: complete todas as condecorações de '[[tt-heart-of-fire|Heart of Fire]]'.
+860	Condecoração lendária: complete todas as condecorações da lorota '[[tt-journey-to-melee-island|The Journey to Mêlée Island]]'.
+861	Condecoração lendária: complete todas as condecorações de '[[tt-lords-of-the-sea|Lords of the Sea]]'.
+862	Condecoração lendária: complete todas as condecorações de '[[tt-sunken-pearl|The Sunken Pearl]]'.
+863	Condecoração lendária: complete todas as condecorações de ‘[[tt-seabound-soul|The Seabound Soul]]’.
+864	Condecoração lendária: complete todas as condecorações de contrabando de rum.
+865	Condecoração lendária: complete as condecorações '[[k:rowing-devotion|Rowing Devotion]]' e '[[k:order-of-paddle-and-blade|Order of Paddle and Blade]]'.
+866	Condecoração lendária: complete a lorota (3 vezes).
+867	Condecoração lendária: complete a lorota (3 vezes).
+868	Condecoração lendária: complete a lorota (5 vezes).
+869	Condecoração lendária: você completou todas as condecorações de quebrar selos de Reaper's Chests.
+870	Acenda um farol com uma Chama do Destino nas Ancient Isles.
+871	Acenda um farol com uma Chama do Destino na Devil's Roar.
+872	Acenda um farol com uma Chama do Destino nas Shores of Plenty.
+873	Acenda um farol com uma Chama do Destino nas Wilds.
+874	Encontre a origem de um poder maligno.
+875	Abaixe o portão marítimo de uma Ashen Garrison.
+876	Faça uma banana cair da árvore.
+877	Tenha o maior lucro possível comprando e vendendo 150 Merchant Commodities.
+878	Atravesse as catacumbas.
+879	Perto da rocha central de Lone Cove ainda há um cartaz de um pirata desaparecido.
+880	Em Cannon Cove, um pirata pensou fora do barril na hora de ganhar dinheiro.
+881	Em Galleon's Grave, no alto do naufrágio, vivia um cachorro de fofura lendária.
+882	Em Mermaid's Hideaway, um pirata famoso criou um ponto de encontro com vista para o mar.
+883	Em Port Merrick é fácil completar a tripulação: os piratas anunciam na taverna.
+884	Em Sailor's Bounty, retratos de um pirata talentoso esperam ser entregues.
+885	Em Salty Sands, um momento em que o [[megalodon|tubarão]] venceu o pirata virou arte.
+886	Em Smuggler's Bay vivia um pirata famoso pelo tesouro roubado. Ele deixou uma marca na praia sudoeste.
+887	Em Smuggler's Bay, numa caverna escura, uma dupla talentosa deixou uma de suas criações lendárias.
+888	No [[plunder-outpost|Plunder Outpost]], um pirata que gostava de lugares altos foi descansar num ponto difícil de alcançar.
+889	No [[sanctuary-outpost|Sanctuary Outpost]], esta bandeira era hasteada sempre que um pirata saía da linha.
+890	Em [[shipwreck-bay|Shipwreck Bay]], dizem que os ossos de um pirata estão ao lado de um naufrágio lendário.
+891	Abra 10 Ashen Chests.
+892	Abra 100 Gold Hoarder Treasure Vaults com uma Vault Key.
+893	Abra 30 Ashen Chests.
+894	Abra 5 Ashen Chests.
+895	Abra 50 cabines de capitão com uma Captain's Key.
+896	Abra os cofres de pedra ancestrais debaixo dos [[skeleton-camps|Skeleton Camps]].
+897	Abra uma Treasury de [[sea-forts|Sea Fort]].
+898	Abra um Ashen Chest roubado.
+899	Abra compartimentos trancados numa Ashen Garrison. (10)
+900	Abra compartimentos trancados dentro dos Sanctuaries of the Banished. (9)
+901	Abra o porão do Magpie's Fortune.
+902	Abra 50 Treasuries de [[sea-forts|Sea Fort]].
+903	Em Port Merrick, Umbra ouviu falar de um pirata que adorava escrever o que pensava.
+904	Vença a fúria da ganância antes que o tempo acabe.
+905	Vença a ira dos piratas abandonados.
+906	Dê uma espiada numa correspondência particular.
+907	Faça o emote de Apontar para o jogador que você está imitando.
+908	Perfure navios inimigos com lanças de caça. (15 vezes)
+909	Coloque um Map Bundle roubado na sua Captain's Table.
+910	Coloque os três Monkey Idols na Monkey Hand.
+911	Fique em primeiro em 100 disputas na Arena.
+912	Fique em primeiro numa disputa da Arena 240 vezes como Pirate Legend.
+913	Fique entre os três primeiros em 100 disputas na Arena.
+914	Jogue 200 disputas usando pelo menos 5 peças de roupa Glorious Sea Dog (roupas e itens de vaidade contam).
+915	Jogue 200 disputas na Arena com a carranca, âncora, leme e canhões Glorious Sea Dog equipados.
+916	Toque uma cantiga com outros 3 piratas no palco da Glorious Sea Dog Tavern usando um instrumento Glorious Sea Dog (todos precisam ter um equipado).
+917	Prometa um navio com capitão (Captaincy) a uma Guilda.
+918	Jure lealdade ao [[burning-blade|Burning Blade]] com sua tripulação 5 vezes.
+919	Envenene outros piratas ou inimigos com Poison Darts.
+920	Compre 100 viagens da Athena's Fortune.
+921	Compre 250 viagens de Bounty.
+922	Compre 250 viagens dos Gold Hoarders.
+923	Compre 250 Merchant Commodities com desconto. Conta só o que você comprou (não é dividida com a tripulação).
+924	Compre 250 viagens da Merchant.
+925	Compre todas as partes do navio The Killer Whale. (7 peças no total)
+926	Compre o uniforme de Chef.
+927	Compre o livro de história de Mêlée Island.
+928	Derrube um pirata inimigo da corda bamba de um arpão com o Horn of Fair Winds.
+929	Derrube um pirata inimigo do seu navio com o Horn of Fair Winds.
+930	Erga sua Glorious Sea Dog Tankard com outros 3 piratas na banheira quente da Glorious Sea Dog (todos precisam ter a caneca equipada).
+931	Chegue ao nível de Lealdade x com os Guardians of Fortune.
+932	Chegue ao nível de Lealdade x com os Servants of the Flame.
+933	Chegue ao grau 5 com um emissário de Guilda navegando numa Guilda.
+934	Chegue ao grau V na condecoração ‘[[k:carry-on-lootin|Carry On Lootin']]’.
+935	Chegue ao grau V nas condecorações ‘[[k:back-bone-stabber|Back Bone Stabber]]’, ‘[[k:phantom-fillet|Phantom Fillet]]’ e ‘[[k:keg-knife-kaboom|Keg Knife Kaboom]]’.
+936	Chegue ao grau V nas condecorações ‘[[k:blown-away-bones|Blown-Away Bones]]’, ‘[[k:blam-of-the-damned|Blam of the Damned]]’ e ‘[[k:double-deep-trouble|Double Deep Trouble]]’.
+937	Chegue ao grau 2 de emissário de uma Guilda da qual você faz parte.
+938	Chegue ao grau 3 de emissário de uma Guilda da qual você faz parte.
+939	Chegue ao grau 4 de emissário de uma Guilda da qual você faz parte.
+940	Chegue ao grau 5 de emissário de uma Guilda da qual você faz parte.
+941	Chegue ao grau 2 de emissário da Hunter's Call.
+942	Chegue ao grau 3 de emissário da Hunter's Call.
+943	Chegue ao grau 4 de emissário da Hunter's Call.
+944	Chegue ao grau 5 de emissário da Hunter's Call.
+945	Chegue ao grau 2 de emissário da [[athenas-fortune|Athena's Fortune]], 100 vezes.
+946	Chegue ao grau 3 de emissário da [[athenas-fortune|Athena's Fortune]], 80 vezes.
+947	Chegue ao grau 4 de emissário da [[athenas-fortune|Athena's Fortune]], 40 vezes.
+948	Chegue ao grau 5 de emissário da [[athenas-fortune|Athena's Fortune]], 20 vezes.
+949	Chegue ao grau 2 de emissário dos [[gold-hoarders|Gold Hoarders]], 100 vezes.
+950	Chegue ao grau 3 de emissário dos [[gold-hoarders|Gold Hoarders]], 80 vezes.
+951	Chegue ao grau 4 de emissário dos [[gold-hoarders|Gold Hoarders]], 40 vezes.
+952	Chegue ao grau 5 de emissário dos [[gold-hoarders|Gold Hoarders]], 20 vezes.
+953	Chegue ao grau 2 de emissário da [[merchant-alliance|Merchant Alliance]], 100 vezes.
+954	Chegue ao grau 3 de emissário da [[merchant-alliance|Merchant Alliance]], 80 vezes.
+955	Chegue ao grau 4 de emissário da [[merchant-alliance|Merchant Alliance]], 40 vezes.
+956	Chegue ao grau 5 de emissário da [[merchant-alliance|Merchant Alliance]], 20 vezes.
+957	Chegue ao grau 2 de emissário da [[order-of-souls|Order of Souls]], 100 vezes.
+958	Chegue ao grau 3 de emissário da [[order-of-souls|Order of Souls]], 80 vezes.
+959	Chegue ao grau 4 de emissário da [[order-of-souls|Order of Souls]], 40 vezes.
