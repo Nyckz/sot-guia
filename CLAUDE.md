@@ -52,6 +52,7 @@ remote/             arquivos publicados na internet (GitHub raw)
 
 ## Roadmap (próximos passos)
 1. **Publicado** em https://nyckz.github.io/sot-guia/ (repo `Nyckz/sot-guia`, Pages na branch `main`, raiz). Publicar = commit + push; o Pages atualiza em ~1 min. Falta testar no overlay da Steam.
+   **Antes de publicar, suba o `?v=AAAAMMDDnn` de todos os `<script>`/`<link>` do `index.html`** (o Pages manda o navegador guardar os arquivos por 10 min; sem isso o celular fica com o JS velho e as rotas novas dão "Página não encontrada"). Um comando: `sed -i -E 's/\?v=[0-9]+/?v=NOVO/g' index.html`.
 2. **Passe da temporada**: feito (50 níveis em `season.pass.levels`, descrições em `passItems`). Na próxima temporada, trocar níveis, itens e imagens `r-*`.
 3. **Automação**: GitHub Action agendada (ex.: diária) com script Node que consulta a API MediaWiki da wiki (`https://seaofthieves.wiki.gg/api.php`) e regenera `remote/*.json` + versão do manifest. Validar o JSON antes do commit.
 4. **Ilhas**: hoje são 15 artigos. Importar a lista completa (todas as ilhas, forts, seaposts) com região e coordenada do mapa (ex.: "F7"); adicionar mapa SVG simples clicável por grade.
