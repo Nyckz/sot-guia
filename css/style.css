@@ -398,8 +398,28 @@ body[data-view="cozinha"] .dock { display: none; }
 
 /* ---------- condecorações ---------- */
 .cmlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 8px; margin-bottom: 14px; }
-.cmrow { display: flex; gap: 10px; align-items: flex-start; padding: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; scroll-margin-top: calc(var(--top) + 14px); min-width: 0; }
+.cmrow { display: flex; gap: 6px; align-items: flex-start; padding: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; scroll-margin-top: calc(var(--top) + 14px); min-width: 0; }
 .cmrow:hover { border-color: var(--link); }
+.cmlink { display: flex; gap: 10px; align-items: flex-start; flex: 1; min-width: 0; }
+.cmchk {
+  flex: none; width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font: 700 15px/1 var(--sans);
+  background: transparent; border: 1.5px solid var(--line); color: transparent;
+}
+.cmchk:hover { border-color: var(--ok); color: rgba(108, 194, 138, .5); }
+.cmchk[aria-pressed="true"] { background: var(--ok); border-color: var(--ok); color: #06150c; }
+.cmrow.done { border-color: #2c5a40; background: linear-gradient(90deg, rgba(108, 194, 138, .08), var(--card) 60%); }
+.cmrow.done .cmtxt b { color: var(--ok); }
+.cmprog { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: .85rem; color: var(--muted); }
+.cmprog .bar { flex: 1; max-width: 420px; margin: 0; }
+.cmprog .fill { background: var(--ok); }
+.cmprog.full span { color: var(--ok); font-weight: 600; }
+.cmprog.small { margin: 6px 0 0; font-size: .74rem; gap: 6px; }
+.cmprog.small .bar { height: 5px; }
+.cmshow { display: inline-flex; margin-left: 8px; }
+.cmbigchk { margin-top: 10px; }
+.cmbigchk .on, .cmbigchk[aria-pressed="true"] .off { display: none; }
+.cmbigchk[aria-pressed="true"] .on { display: inline; }
+.cmbigchk[aria-pressed="true"] { background: var(--ok); border-color: var(--ok); color: #06150c; font-weight: 600; }
 .cmrow.off { opacity: .6; }
 .cmimg { position: relative; width: 52px; height: 52px; flex: none; border-radius: 8px; background: radial-gradient(circle at 50% 45%, #22353e, #0f1a1f 75%); overflow: hidden; }
 .cmimg img { width: 100%; height: 100%; object-fit: contain; display: block; }
@@ -427,3 +447,102 @@ body[data-view="cozinha"] .dock { display: none; }
   .cmhead { gap: 12px; }
   .cmbig { width: 80px; height: 80px; }
 }
+
+/* ---------- favoritos ---------- */
+.favbtn {
+  font: 400 1.1rem/1 var(--sans); vertical-align: middle; margin-left: 4px; padding: 3px 7px; cursor: pointer;
+  background: transparent; border: 1px solid var(--line); border-radius: 99px; color: var(--muted);
+}
+.favbtn:hover { color: var(--gold); border-color: var(--gold); }
+.favbtn[aria-pressed="true"] { color: var(--gold); border-color: var(--gold); background: rgba(217, 176, 100, .12); }
+.sidefav a { font-size: .87rem; }
+.favpanel .chips { margin-top: 10px; }
+
+/* ---------- modo compacto (overlay da Steam) ---------- */
+.compact-btn { font-size: .95rem; padding: 4px 10px; }
+.compact-btn[aria-pressed="true"] { color: var(--gold); border-color: var(--gold); }
+body.compact { font-size: 14px; }
+body.compact .layout { grid-template-columns: 1fr; max-width: 1100px; }
+body.compact .menu-btn { display: block; }
+body.compact .side {
+  position: fixed; top: var(--top); left: 0; bottom: 0; height: auto; width: 270px; z-index: 45;
+  background: var(--bg2); transform: translateX(-100%); transition: transform .2s ease;
+}
+body.compact.nav-open .side { transform: none; }
+body.compact.nav-open .scrim { display: block; position: fixed; inset: var(--top) 0 0 0; background: rgba(0, 0, 0, .5); z-index: 44; }
+body.compact .view { padding: 12px 14px 24px; }
+body.compact .hero, body.compact .foot, body.compact .crumbs { display: none; }
+body.compact h1 { font-size: 1.4rem; }
+body.compact .panel { padding: 12px; margin-bottom: 12px; }
+body.compact .lead { font-size: .97rem; }
+body.compact .cards { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+body.compact .infobox { width: 250px; }
+
+/* ---------- viagens, ranking e tesouros ---------- */
+.lenbar { color: var(--gold); letter-spacing: 1px; white-space: nowrap; font-size: .8rem; }
+.table td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.voybox h2, .specbox h2 { margin-top: .6em; }
+.rank tr.top1 td { background: rgba(217, 176, 100, .1); }
+.rank tr.top1 td:first-child { color: var(--gold); }
+.replv { background: var(--card); border: 1px solid var(--line); border-radius: 10px; margin: 0 0 10px; }
+.replv summary { cursor: pointer; padding: 10px 14px; font-weight: 600; color: var(--gold); }
+.replv[open] summary { border-bottom: 1px solid var(--line); }
+.replv .tablewrap { margin: 0; }
+.replv .table th { white-space: nowrap; }
+.tgrid small { font-size: .75rem; }
+
+/* ---------- calculadora ---------- */
+.calcset { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.calcset label { display: flex; align-items: center; gap: 8px; font-size: .9rem; color: var(--muted); }
+.calcset select { font: inherit; color: var(--text); background: var(--bg2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+.chip:disabled { opacity: .4; cursor: default; }
+.calctot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-color: var(--gold); }
+.calcbig small { display: block; color: var(--muted); font-size: .8rem; }
+.calcbig b { display: block; font: 600 2rem/1.1 var(--serif); color: var(--gold); }
+.calcby { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .85rem; color: var(--muted); }
+.calcby b { color: var(--text); font-weight: 600; }
+.calcres { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px; margin-top: 10px; }
+.calcadd { display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; font: inherit; color: var(--text);
+  background: var(--bg2); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; cursor: pointer; }
+.calcadd:hover { border-color: var(--ok); }
+.calcadd b { display: block; font-weight: 600; font-size: .9rem; }
+.calcadd small { color: var(--muted); font-size: .75rem; }
+.calcadd i { font-style: normal; font-size: 1.3rem; color: var(--ok); }
+.calcq { white-space: nowrap; }
+.calcq b { display: inline-block; min-width: 2em; text-align: center; }
+.qbtn { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg2); color: var(--text); font: 600 1rem/1 var(--sans); cursor: pointer; }
+.qbtn:hover { border-color: var(--sea); }
+
+/* ---------- mapa ---------- */
+.maplegend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .82rem; color: var(--muted); margin: 0 0 8px; }
+.maplegend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.maplegend i.big { width: 13px; height: 13px; background: transparent; border: 2px solid var(--text); }
+.mapwrap { position: relative; background: #0b1820; border: 1px solid var(--line); border-radius: var(--radius); padding: 8px; margin-bottom: 14px; }
+.seamap { width: 100%; max-width: 760px; display: block; margin: 0 auto; }
+.seamap line, .seamap rect { stroke: rgba(108, 182, 255, .08); stroke-width: 1; }
+.seamap .gl { fill: var(--muted); font: 10px var(--sans); text-anchor: middle; }
+.seamap circle { stroke: #0b1820; stroke-width: 1.5; cursor: pointer; transition: opacity .15s; }
+.seamap .dot:hover circle, .seamap .dot.on circle { stroke: #fff; stroke-width: 2.5; }
+.seamap .dot.dim circle { opacity: .12; }
+.r-shores, .seamap .r-shores circle { background: #6cc28a; fill: #6cc28a; }
+.r-ancient, .seamap .r-ancient circle { background: #d9b064; fill: #d9b064; }
+.r-wilds, .seamap .r-wilds circle { background: #8b9cf0; fill: #8b9cf0; }
+.r-roar, .seamap .r-roar circle { background: #e06a5a; fill: #e06a5a; }
+.mapinfo { text-align: center; font-size: .9rem; padding: 8px 4px 2px; min-height: 2.2em; }
+.mapinfo .gold { color: var(--gold); }
+
+/* ---------- solução das lorotas (spoiler) ---------- */
+.spoiler { margin: 14px 0; border: 1px dashed var(--warn); border-radius: var(--radius); background: rgba(227, 169, 72, .05); }
+.spoiler summary { cursor: pointer; padding: 12px 16px; font-weight: 600; color: var(--warn); }
+.spoiler[open] summary { border-bottom: 1px dashed rgba(227, 169, 72, .4); }
+.spoiler > ol, .spoiler > ul, .spoiler > h4, .spoiler > p { margin-left: 16px; margin-right: 16px; }
+.spoiler > ol li { margin: .5em 0; }
+
+/* ---------- aviso de versão nova ---------- */
+.newver {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 60;
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; max-width: calc(100% - 32px);
+  background: var(--card2); border: 1px solid var(--gold); border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, .5); font-size: .92rem;
+}
+.newver .btn { background: var(--gold); border-color: var(--gold); color: #1a1205; font-weight: 600; white-space: nowrap; }
+.seamap .dot.big circle { stroke: #e6ece9; stroke-width: 2; }

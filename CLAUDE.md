@@ -17,12 +17,18 @@ js/config.js        URL remota de atualização (REMOTE_BASE_URL)
 data/data.js        categorias, temporada, cozinha, tabelas (fallback offline) -> window.SOT_DATA
 data/wiki-*.js      artigos da wiki -> SOT_DATA.articles (formato no topo de wiki-mundo.js; wiki-ficha.js = ficha técnica)
 data/condecoracoes.js  condecorações (commGroups, comms, commLinks) — GERADO por tools/condecoracoes (ver LEIAME.md)
+data/wiki-viagens.js   jornadas (Voyages) de cada companhia + guias "melhor-viagem" e "niveis-reputacao" (campo voy, ver topo do arquivo)
+data/tesouros.js    valor em ouro de ~300 tesouros (treasureDB) — GERADO por tools/tesouros/gerar.py
+data/promocoes.js   promoções de cada companhia por nível (promotions) — gerado da página Promotions da wiki
+data/ilhas.js       106 locais do mapa com coordenada (islandsDB) — gerado das páginas Islands/Locations
 data/glossario.js   nomes oficiais em PT-BR; app.js aplica na hora de mostrar (gl)
 js/updater.js       baixa remote/manifest.json e mescla em SOT_DATA (com cache)
 js/timers.js        timers de cozinha (vários ao mesmo tempo, beep via WebAudio; lista + painel fixo)
-js/app.js           rotas (#/, #/c/cat/sub, #/w/artigo, #/cozinha, #/temporada, #/cond...), wiki, busca, glossário
+js/app.js           rotas (#/, #/c/cat/sub, #/w/artigo, #/cozinha, #/temporada, #/calculadora, #/mapa[/local], #/cond...), wiki, busca, glossário
+sw.js               service worker (offline + sempre busca a versão nova); manifest.webmanifest = app instalável
+version.json        número da publicação; o app compara com window.SOT_BUILD (js/config.js) e oferece "Atualizar agora"
 assets/img/         imagens WebP da seaofthieves.wiki.gg + CREDITOS.json (emblemas das condecorações em assets/img/cm/)
-tools/              baixar-imagens.py (baixa e converte imagens da wiki)
+tools/              baixar-imagens.py (imagens da wiki), tesouros/ (valores), publicar.sh (versão nova + commit + push)
 remote/             arquivos publicados na internet (GitHub raw)
 ```
 
@@ -35,6 +41,9 @@ remote/             arquivos publicados na internet (GitHub raw)
 - `[[k:<id>]]` aponta para uma condecoração (`#/cond/<id>`).
 - **Nomes**: escreva nos dados o nome em inglês da wiki. O glossário (`data/glossario.js`) troca pelo nome oficial em PT-BR na tela; o artigo mostra o inglês como subtítulo. Termo novo vai no glossário, com "o" (visto no site oficial pt-br) ou "p" (provável). Nome composto em inglês que não deve mudar vai em `keep`. Recompensas e nomes de condecorações/itens não passam pelo glossário.
 - **Condecorações**: rotas `#/cond`, `#/cond/g/<grupo>`, `#/cond/s/<grupo>/<seção>[/<foco>]`, `#/cond/<id>`. O botão "Voltar" da condecoração leva à seção-mãe com ela em destaque. As relacionadas aparecem sozinhas no fim do artigo (via `commLinks`).
+- **Jornadas**: categoria `jornadas`; cada artigo tem `co` (companhia) e `voy` (versões com nível, duração 1–5 e `loot` com nomes de `treasureDB`). O ouro estimado e o ranking do guia `melhor-viagem` são calculados sozinhos.
+- **Lorotas**: `sol` (passo a passo) e `jr` (diários) aparecem escondidos em "Mostrar a solução".
+- **No navegador** (localStorage): `sotguia.cmDone` (condecorações feitas), `sotguia.favs` (favoritos), `sotguia.compact` (modo compacto), `sotguia.calc` (calculadora), `sotguia.passLevel`.
 - Depois de mexer nos dados, valide os links (todo `[[id]]` e `related` precisa existir) e as imagens (`assets/img/<img>.webp`).
 
 ## Sistema de atualização online
@@ -52,14 +61,14 @@ remote/             arquivos publicados na internet (GitHub raw)
 
 ## Roadmap (próximos passos)
 1. **Publicado** em https://nyckz.github.io/sot-guia/ (repo `Nyckz/sot-guia`, Pages na branch `main`, raiz). Publicar = commit + push; o Pages atualiza em ~1 min. Falta testar no overlay da Steam.
-   **Antes de publicar, suba o `?v=AAAAMMDDnn` de todos os `<script>`/`<link>` do `index.html`** (o Pages manda o navegador guardar os arquivos por 10 min; sem isso o celular fica com o JS velho e as rotas novas dão "Página não encontrada"). Um comando: `sed -i -E 's/\?v=[0-9]+/?v=NOVO/g' index.html`.
+   **Publique sempre com `tools/publicar.sh "mensagem"`**: ele troca a versão no `?v=` do `index.html`, no `sw.js`, no `js/config.js` (SOT_BUILD) e no `version.json`, faz commit e push. Sem isso o navegador fica com arquivos velhos (o Pages guarda por 10 min) e não aparece o aviso de versão nova.
 2. **Passe da temporada**: feito (50 níveis em `season.pass.levels`, descrições em `passItems`). Na próxima temporada, trocar níveis, itens e imagens `r-*`.
 3. **Automação**: GitHub Action agendada (ex.: diária) com script Node que consulta a API MediaWiki da wiki (`https://seaofthieves.wiki.gg/api.php`) e regenera `remote/*.json` + versão do manifest. Validar o JSON antes do commit.
-4. **Ilhas**: hoje são 15 artigos. Importar a lista completa (todas as ilhas, forts, seaposts) com região e coordenada do mapa (ex.: "F7"); adicionar mapa SVG simples clicável por grade.
-5. **Tesouros**: preencher valores base em ouro e calculadora com multiplicador de grau de emissário.
-6. **Facções**: níveis e recompensas por nível (as condecorações já estão em `#/cond`).
+4. **Ilhas**: o mapa (`#/mapa`) já tem os 106 locais com coordenada; só 15 têm artigo. Falta artigo das ilhas grandes restantes e um mapa desenhado (hoje é a grade).
+5. **Tesouros**: feito (valores de ~300 tesouros + calculadora). Regenerar com `tools/tesouros/` quando a wiki mudar.
+6. **Facções**: promoções por nível feitas (guia `niveis-reputacao`). O XP por nível não é público.
 7. **PvE/PvP**: conferir itens marcados "verificar"; adicionar armas e arremessáveis com dicas.
-8. Extras: marcador de favoritos, modo compacto pro overlay, PWA (service worker) para offline real.
+8. Extras feitos: favoritos, modo compacto, PWA. Falta: sincronizar progresso entre overlay e celular.
 
 ## Testar localmente
 ```bash

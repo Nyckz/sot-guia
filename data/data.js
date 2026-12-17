@@ -46,6 +46,20 @@ window.SOT_DATA = {
       desc: "As Trading Companies: o que cada uma compra e como upar mais rápido."
     },
     {
+      id: "jornadas", name: "Jornadas", icon: "⛵", img: "vaults", alt: "Voyages",
+      desc: "As jornadas de cada companhia e emissário: como funcionam, onde, recompensas, dicas e qual upa mais rápido.",
+      subs: [
+        { id: "gh", name: "Acumuladores de Ouro", icon: "💰", desc: "Mapas, enigmas e cofres." },
+        { id: "oos", name: "Ordem das Almas", icon: "💀", desc: "Bounties de esqueletos e batalhas contra fantasmas." },
+        { id: "ma", name: "Aliança Mercante", icon: "📦", desc: "Animais, carga e carregamentos perdidos." },
+        { id: "hc", name: "Chamado do Caçador", icon: "🎣", desc: "Pesca e caçadas." },
+        { id: "rb", name: "Ossos do Ceifador", icon: "🔥", desc: "Rituais e buscas do Ceifador." },
+        { id: "af", name: "Fortuna de Atena", icon: "🏛️", desc: "Jornadas de Pirate Legend." },
+        { id: "raid", name: "Ataques", icon: "⚔️", desc: "Ataques sob demanda: o loot muda com a companhia escolhida." },
+        { id: "outras", name: "Outras", icon: "📜", desc: "Contrabando e missões de emissário." }
+      ]
+    },
+    {
       id: "ilhas", name: "Ilhas", icon: "🗺️", img: "sanctuary-outpost",
       desc: "Outposts, ilhas grandes e locais especiais, com região e coordenada do mapa.",
       subs: [

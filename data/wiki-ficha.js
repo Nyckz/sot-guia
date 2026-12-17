@@ -274,5 +274,135 @@ window.SOT_DATA.articles = (window.SOT_DATA.articles || []).concat([
     ],
     related: ["upar-faccoes", "reapers-bones", "emissary-flag", "servidor"],
     src: ["Emissary", "Alliances"]
+  },
+
+  /* ---------- balas amaldiçoadas ---------- */
+  {
+    id: "balas-amaldicoadas", cat: "ficha", sub: "combate",
+    title: "Cursed Cannonballs", pt: "Balas de canhão amaldiçoadas", aka: ["bala amaldiçoada", "grogball", "jigball", "wearyball", "venomball", "anchorball", "helmball", "ballastball", "riggingball", "peaceball", "barrelball", "limpball", "wraith", "phantom", "maldita"],
+    img: "cursed-cannonballs", imgFit: "contain",
+    summary: "As 14 balas amaldiçoadas: o que cada uma faz, onde achar e quando usar.",
+    info: [["Tipos", "5 verdes · 6 roxas · 3 fantasmas"], ["Limite", "5 por pirata (além das 10 normais)"], ["Dano direto", "0 (menos as fantasmas)"]],
+    specs: [["Carregar no inventário", "até 5 amaldiçoadas, além das 10 balas comuns"], ["Barril do navio", "até 99 de cada tipo por espaço"], ["Baú do bote", "até 20 de cada tipo por espaço"],
+      ["Caixa de balas comum", "não aceita amaldiçoadas"], ["Cannonball Crate of the Damned", "até 50"]],
+    body: [
+      { h: "Verdes: contra piratas e esqueletos", p: ["Pegam uma área grande: um tiro no convés afeta a tripulação inteira, e às vezes o navio do lado também."], table: { head: ["Bala", "Efeito", "Símbolo dentro"], rows: [
+        ["**Grogball**", "Deixa bêbado: visão embaçada, cambaleia e vomita.", "caneca"],
+        ["**Limpball**", "Faz mancar: anda bem devagar por alguns segundos.", "osso quebrado"],
+        ["**Wearyball**", "Faz **dormir**: ninguém consegue fazer nada. Ótima para impedir o reparo.", "onda e céu noturno"],
+        ["**Jigball**", "Faz **dançar**: mesmo efeito da Wearyball.", "duas notas musicais"],
+        ["**Venomball**", "Envenena como a cobra: tela roxa e perde 5% de vida por segundo.", "cobra"]
+      ] } },
+      { h: "Roxas: contra o navio", p: ["Não furam o casco e não servem contra criaturas. A parte afetada fica coberta de fumaça roxa."], table: { head: ["Bala", "Efeito"], rows: [
+        ["**Anchorball**", "Inverte a âncora: se estava erguida, cai na hora (e vice-versa)."],
+        ["**Peaceball**", "Trava os canhões apontando para cima por alguns segundos."],
+        ["**Helmball**", "Trava o leme: só gira ~1/6 de volta para cada lado."],
+        ["**Ballastball**", "Afunda o casco um pouco: buracos do 2º nível passam a entrar água."],
+        ["**Riggingball**", "Recolhe todas as velas e trava por um tempo."],
+        ["**Barrelball**", "Tranca os barris de suprimento do navio."]
+      ] } },
+      { h: "Fantasmas", table: { head: ["Bala", "Efeito"], rows: [
+        ["**Phantom Cannonball**", "Bala comum com visual de fantasma verde."],
+        ["**Flame Phantom Cannonball**", "Funciona como uma firebomb: incendeia onde acerta."],
+        ["**Wraith Cannonball**", "A mais forte: explode como um pequeno barril de pólvora, faz vários buracos e balança o navio."]
+      ] } },
+      { h: "Onde achar", list: [
+        "**Verdes**: barris, caixas de suprimento que boiam e o baú do bote.",
+        "**Roxas**: as mesmas fontes, mas raras.",
+        "**Fantasmas**: nas Cannonball Crates of the Damned, que caem da [[ghost-fleet|Frota Fantasma]], da [[v-ghost-armada|batalha contra a armada fantasma]] e do [[burning-blade]]. Cada caixa traz só 1 Wraith.",
+        "Todo [[skeleton-ship|navio esqueleto]] atira um tipo fixo de bala amaldiçoada."
+      ] }
+    ],
+    tips: [
+      "Combo clássico de PvP: Wearyball ou Jigball no convés e logo depois bala comum nos buracos.",
+      "Anchorball + Helmball derrubam qualquer fuga.",
+      "O canhão carregado solta fumaça da cor da bala: atire logo depois de carregar para não entregar o plano.",
+      "As verdes acertam aliados também: cuidado quando sua tripulação já subiu no navio inimigo.",
+      "Não funcionam contra [[kraken]] e [[megalodon]]."
+    ],
+    related: ["armas", "municao-inventario", "pvp-naval", "skeleton-ship"],
+    src: ["Cursed Cannonballs"]
+  },
+
+  /* ---------- Skeleton Lords e Ashen Lords ---------- */
+  {
+    id: "skeleton-lords", cat: "ficha", sub: "criaturas",
+    title: "Skeleton Lords", pt: "Lordes Esqueleto e Lordes Ashen", aka: ["lorde", "lord", "ashen lord", "chefe", "boss", "graymarrow", "briggsy", "duchess", "horatio", "red ruth", "warden chi", "captain grimm"],
+    img: "skeleton-lords",
+    summary: "Os chefes esqueleto: onde aparecem, como lutam e o que deixam. Inclui os 4 Lordes Ashen.",
+    info: [["Onde", "Fortes, Ashen Winds, Forte da Fortuna, lorotas, bounties"], ["Lorde Ashen", "~8.000 de vida em 3 fases"]],
+    specs: [["Lorde Ashen: vida total", "~8.000 (fase 1: 2.000 · fase 2: 3.000 · fase 3: 3.000)"], ["Lorde Ashen: troca de fase", "ajoelha fraco; ~400–600 de dano para passar"],
+      ["Lorde Esqueleto", "vida depende do tamanho da tripulação"], ["Armas", "alternam espada e pistola"]],
+    body: [
+      { h: "Onde você enfrenta um Lorde", table: { head: ["Lugar", "Lordes", "O que deixa"], rows: [
+        ["[[skeleton-fort|Forte de Esqueleto]]", "The Mutinous Helmsman (leme nas costas), The Two-Faced Scoundrel (duas cabeças), The Duchess (vestido e joias)", "Stronghold Skull, ordens do esqueleto (Rag and Bone Crate) e a chave do cofre do forte"],
+        ["[[ashen-winds]] e [[fort-of-fortune]]", "Old Horatio, Warden Chi, Captain Grimm, Red Ruth (os 4 Lordes Ashen)", "Ashen Winds Skull, Chest of Rage, Ritual Skull e ~15 tesouros da Devil's Roar saindo de gêiseres"],
+        ["[[fort-of-the-damned]]", "Fantasma de Graymarrow", "Chave do cofre do Forte dos Malditos"],
+        ["[[v-bounty|Bounty for a Skeleton Lord]]", "Lorde da viagem", "Corrupted Bounty Skull e 3 Dark Relics"],
+        ["Lorotas", "Briggsy ([[tt-cursed-rogue]]), Graymarrow ([[tt-revenge-of-the-morningstar]]), o Gold Hoarder ([[tt-shores-of-gold]])", "Itens da história"]
+      ] } },
+      { h: "Ataques dos Lordes Ashen", list: [
+        "**Golpe e investida**: acertam quem está perto e empurram.",
+        "**Bafo de fogo**: lança-chamas pela boca. O lorde também pega fogo e queima quem está em volta.",
+        "**Pedra**: arremessa rochas; as grandes vão longe, incendeiam e furam navios.",
+        "**Chama esqueletos**: dois grupos de esqueletos Ashen fracos.",
+        "**Nuvem de cinzas**: tapa a visão em volta.",
+        "**Onda de choque** (a partir da fase 2): pancada no chão que joga longe e incendeia.",
+        "**Fim do mundo** (fase 3): chuva de rochas vulcânicas do céu, igual a um vulcão."
+      ] }
+    ],
+    tips: [
+      "Contra Lorde Ashen, lute de longe: Eye of Reach e os canhões do navio são o mais seguro.",
+      "Sempre tem água e um baú de munição perto do lugar da luta: use para apagar fogo e recarregar.",
+      "Se ninguém estiver por perto, o Lorde Ashen joga pedras no seu navio. Deixe alguém prendendo a atenção dele.",
+      "Barril de pólvora machuca, mas ele costuma explodir o barril antes. Balas verdes amaldiçoadas funcionam nele.",
+      "Lordes de forte: pistola e espada; mantenha distância média e cure entre os combos."
+    ],
+    related: ["ashen-winds", "skeleton-fort", "fort-of-fortune", "v-bounty", "balas-amaldicoadas"],
+    src: ["Skeleton Lord", "Ashen Lords"]
+  },
+
+  /* ---------- capitania ---------- */
+  {
+    id: "capitania", cat: "ficha", sub: "progresso",
+    title: "Captaincy", pt: "Capitania: navio próprio", aka: ["capitão", "capitao", "captain", "navio próprio", "comprar navio", "milestone", "legendary ship"],
+    img: "ft-ships",
+    summary: "Quanto custa ter seu próprio navio, o que ele guarda entre partidas e quanto custa restaurar.",
+    info: [["Sloop", "250.000 🪙"], ["Bergantim", "375.000 🪙"], ["Galeão", "500.000 🪙"]],
+    specs: [["Comprar Sloop / Bergantim / Galeão", "250.000 / 375.000 / 500.000 de ouro (no menu principal)"], ["2º navio do mesmo tipo", "precisa do Título de Navio Lendário (Classe 50 em algum alinhamento)"],
+      ["Nome do navio", "1 a 20 letras, sem números"], ["Restaurar um buraco", "100 de ouro, subindo 50 por vez até 450 por local"], ["Salvar cosméticos no navio", "grátis"]],
+    body: [
+      { h: "O que muda sendo capitão", list: [
+        "O navio fica **seu**: nome no brasão, cosméticos salvos, e as marcas de batalha ficam (só visual).",
+        "Você ganha **progresso do navio**: marcos (milestones) e alinhamentos que dão títulos e recompensas.",
+        "Decoração de cabine: mesa, cortinas, cama, tapetes, estandartes e o **Captain's Logbook**, que registra a história do navio.",
+        "No Shipwright dá para comprar **estoques prontos** que enchem os barris do navio."
+      ] }
+    ],
+    tips: ["Comece pelo Sloop se joga sozinho ou em dupla: é o mais barato e o que mais você vai usar."],
+    related: ["navios-ficha", "sloop", "brigantine", "galleon"],
+    src: ["Captaincy"]
+  },
+
+  /* ---------- mascotes ---------- */
+  {
+    id: "mascotes", cat: "ficha", sub: "progresso",
+    title: "Pets", pt: "Mascotes", aka: ["pet", "mascote", "macaco", "papagaio", "gato", "cachorro"],
+    img: "pets",
+    summary: "Macacos, papagaios, gatos e cachorros: como equipar, onde colocar e o que eles fazem.",
+    info: [["Onde comprar", "Pirate Emporium (Ancient Coins)"], ["Tipos", "macaco, papagaio, gato, cachorro"]],
+    body: [
+      { h: "Como funciona", list: [
+        "Equipe e dê nome no **baú de mascotes** (no navio ou na loja da Emporium em cada outpost).",
+        "Pegue no colo para fazer carinho ou passar para outro pirata. Solte com o botão de guardar.",
+        "Dá para colocar em vários lugares: corrimões, atrás do leme, gurupés, cesto da gávea, sinos, mesa de mapa, mesa de viagem, fogão e balcões de taverna. Gatos e cachorros cabem em menos lugares.",
+        "Pode dar comida na mão, mas não tem efeito nenhum (e isca deixa o bicho enjoado).",
+        "Lançado pelo canhão, ele volta para você sujo de fuligem: lave com água."
+      ] },
+      { h: "Reações", list: ["Dança com as músicas dos instrumentos, reage aos seus emotes e ao sino.", "Fica com medo de esqueletos, tiros, batidas e raios. Foge do fogo."] }
+    ],
+    tips: ["Mascote é só visual: não dá vantagem em combate nem em loot."],
+    related: ["capitania"],
+    src: ["Pets"]
   }
 ]);

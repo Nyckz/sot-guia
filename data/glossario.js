@@ -103,6 +103,13 @@ window.SOT_DATA.glossary = {
 
     /* Palavras em português que viram o termo oficial */
     ["viagens", "jornadas", "o"], ["viagem", "jornada", "o"], ["Viagens", "Jornadas", "o"], ["Viagem", "Jornada", "o"],
+    // tipos de jornada e páginas novas (nomes seguem o padrão oficial, mas não foram vistos escritos pela Rare)
+    ["Buried Treasure Voyages", "Jornadas de Tesouro Enterrado", "p"], ["Riddle Voyages", "Jornadas de Enigma", "p"],
+    ["Treasure Vault Voyages", "Jornadas de Cofre", "p"], ["Bounty Voyages", "Jornadas de Recompensa", "p"],
+    ["Ghost Ship Battle Voyages", "Jornadas de Batalha Fantasma", "p"], ["Merchant Contract Voyages", "Jornadas de Contrato Mercante", "p"],
+    ["Cargo Run Voyages", "Jornadas de Entrega de Carga", "p"], ["Lost Shipment Voyages", "Jornadas de Carregamento Perdido", "p"],
+    ["Fishing Voyages", "Jornadas de Pesca", "p"], ["Raid Voyages", "Jornadas de Ataque", "p"], ["Legendary Searches", "Buscas Lendárias", "p"],
+    ["Emissary Quests", "Missões de Emissário", "p"], ["Cursed Cannonballs", "Balas de Canhão Amaldiçoadas", "p"], ["Pets", "Mascotes", "p"],
     ["Maldição Fantasma", "Maldição Fantasmagórica", "o"], ["Lealdade", "Fidelidade", "o"]
   ],
   keep: [

@@ -6,7 +6,11 @@
   <meta name="color-scheme" content="dark">
   <title>Guia do Pirata</title>
   <meta name="description" content="Wiki de bolso do Sea of Thieves em português: eventos, lorotas, ilhas, facções, tesouros e timers de cozinha, para usar no overlay da Steam ou no celular.">
-  <link rel="stylesheet" href="css/style.css?v=2026121601">
+  <meta name="theme-color" content="#0d1418">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css?v=202612171540">
 </head>
 <body>
   <header class="top">
@@ -23,6 +27,7 @@
       <input id="q" class="search" type="search" placeholder="Buscar na wiki…  ( / )" autocomplete="off" aria-label="Buscar">
       <div id="qres" class="qres" hidden></div>
     </div>
+    <button id="compact" class="sync compact-btn" type="button" aria-pressed="false" title="Modo compacto (bom para o overlay)">▣</button>
     <button id="sync" class="sync" type="button" title="Verificar atualizações"><i></i><span>dados locais</span></button>
   </header>
 
@@ -31,6 +36,7 @@
     <main id="view" class="view"></main>
   </div>
   <div id="scrim" class="scrim"></div>
+  <div id="newver" class="newver" hidden><span>⚓ Saiu uma versão nova do guia.</span><button id="newver-go" class="btn" type="button">Atualizar agora</button></div>
 
   <aside id="dock" class="dock" aria-label="Timers de cozinha">
     <div class="dock-head"><a href="#/cozinha">🍳 Timers</a><button id="dock-clear" class="icon-btn" type="button" title="Limpar todos">limpar</button></div>
@@ -44,16 +50,20 @@
     <p>Projeto de fã, sem vínculo com a Rare ou a Microsoft. Textos baseados na <a href="https://seaofthieves.wiki.gg" target="_blank" rel="noopener">wiki da comunidade</a> (CC BY-NC-SA) e no site oficial. Imagens © Rare Ltd.</p>
   </footer>
 
-  <script src="js/config.js?v=2026121601"></script>
-  <script src="data/data.js?v=2026121601"></script>
-  <script src="data/wiki-eventos.js?v=2026121601"></script>
-  <script src="data/wiki-lorotas.js?v=2026121601"></script>
-  <script src="data/wiki-mundo.js?v=2026121601"></script>
-  <script src="data/wiki-ficha.js?v=2026121601"></script>
-  <script src="data/condecoracoes.js?v=2026121601"></script>
-  <script src="data/glossario.js?v=2026121601"></script>
-  <script src="js/updater.js?v=2026121601"></script>
-  <script src="js/timers.js?v=2026121601"></script>
-  <script src="js/app.js?v=2026121601"></script>
+  <script src="js/config.js?v=202612171540"></script>
+  <script src="data/data.js?v=202612171540"></script>
+  <script src="data/wiki-eventos.js?v=202612171540"></script>
+  <script src="data/wiki-lorotas.js?v=202612171540"></script>
+  <script src="data/wiki-mundo.js?v=202612171540"></script>
+  <script src="data/wiki-ficha.js?v=202612171540"></script>
+  <script src="data/wiki-viagens.js?v=202612171540"></script>
+  <script src="data/tesouros.js?v=202612171540"></script>
+  <script src="data/promocoes.js?v=202612171540"></script>
+  <script src="data/ilhas.js?v=202612171540"></script>
+  <script src="data/condecoracoes.js?v=202612171540"></script>
+  <script src="data/glossario.js?v=202612171540"></script>
+  <script src="js/updater.js?v=202612171540"></script>
+  <script src="js/timers.js?v=202612171540"></script>
+  <script src="js/app.js?v=202612171540"></script>
 </body>
 </html>

@@ -670,5 +670,57 @@
  "ft-ship-anatomy": {
   "file": "Ship Anatomy.png",
   "page": "https://seaofthieves.wiki.gg/wiki/File:Ship_Anatomy.png"
+ },
+ "v-mapa": {
+  "file": "Treasure_Map.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Treasure_Map.png"
+ },
+ "v-enigma": {
+  "file": "Riddle_Map.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Riddle_Map.png"
+ },
+ "v-bounty": {
+  "file": "Skeleton_Captain.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Skeleton_Captain.png"
+ },
+ "v-contrato": {
+  "file": "Animal_Crates.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Animal_Crates.png"
+ },
+ "v-carga": {
+  "file": "Cargo_Crates.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Cargo_Crates.png"
+ },
+ "v-javali": {
+  "file": "Wild_boar_with_stash.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Wild_boar_with_stash.png"
+ },
+ "v-ritual": {
+  "file": "Chest_of_Bones.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Chest_of_Bones.png"
+ },
+ "v-busca": {
+  "file": "Skull_of_the_Banished.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Skull_of_the_Banished.png"
+ },
+ "v-contrabando": {
+  "file": "Smugglers'_League.jpg",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Smugglers%27_League.jpg"
+ },
+ "cursed-cannonballs": {
+  "file": "Cursed_Cannonballs.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Cursed_Cannonballs.png"
+ },
+ "skeleton-lords": {
+  "file": "Skeleton_Lords.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Skeleton_Lords.png"
+ },
+ "pets": {
+  "file": "Pets.png",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Pets.png"
+ },
+ "v-pesca": {
+  "file": "Fishing.jpg",
+  "page": "https://seaofthieves.wiki.gg/wiki/File:Fishing.jpg"
  }
 }

@@ -16,7 +16,8 @@
   const IMG_ERR = `onerror="this.parentNode.classList.add('noimg');this.remove()"`;
 
   // ferramentas: páginas fixas que também podem ser linkadas com [[cozinha]] / [[temporada]]
-  const TOOLS = { cozinha: { name: "Cozinha", icon: "🍳" }, temporada: { name: "Temporada", icon: "🏴" } };
+  const TOOLS = { cozinha: { name: "Cozinha", icon: "🍳" }, temporada: { name: "Temporada", icon: "🏴" },
+    calculadora: { name: "Calculadora de entrega", icon: "🧮" }, mapa: { name: "Mapa das ilhas", icon: "🗺️" } };
   const LEGACY = { inicio: "#/", cozinha: "#/cozinha", temporada: "#/temporada", ilhas: "#/c/ilhas", faccoes: "#/c/faccoes",
     tesouros: "#/c/tesouros", pve: "#/c/eventos", pvp: "#/w/pvp-naval" };
 
@@ -48,6 +49,23 @@
   const inSec = (gid, sid) => cmIndex().list.filter(c => c.g === gid && (!sid || c.s === sid));
   const cimg = id => `assets/img/cm/${encodeURIComponent(id)}.webp`;
   const secHref = (gid, sid, focus) => `#/cond/s/${gid}/${sid}${focus ? "/" + focus : ""}`;
+
+  /* ---------- preferências guardadas no navegador (localStorage sempre em try/catch) ---------- */
+  function load(key, def) { try { const v = localStorage.getItem(key); return v == null ? def : JSON.parse(v); } catch (e) { return def; } }
+  function save(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) { /* sem storage: só não lembra */ } }
+
+  // condecorações marcadas como feitas
+  const DONE_KEY = "sotguia.cmDone";
+  let DONE = null;
+  const doneSet = () => DONE || (DONE = new Set(load(DONE_KEY, [])));
+  const isDone = id => doneSet().has(id);
+  function setDone(id, on) { const s = doneSet(); if (on) s.add(id); else s.delete(id); save(DONE_KEY, [...s]); }
+  // barra "x de y feitas"; data-g/data-s deixam o wire() recalcular sem redesenhar a página
+  function cmProg(list, g, s, small) {
+    const n = list.filter(c => isDone(c.id)).length, pct = list.length ? n / list.length * 100 : 0;
+    return `<div class="cmprog${small ? " small" : ""}${n === list.length && n ? " full" : ""}" data-g="${esc(g || "")}" data-s="${esc(s || "")}">
+      <div class="bar"><div class="fill" style="width:${pct.toFixed(1)}%"></div></div><span>${n} de ${list.length}${small ? "" : " feitas"}</span></div>`;
+  }
 
   /* ---------- texto rico: [[id|rótulo]] e **negrito** ---------- */
   // [[c-<categoria>]] aponta para o catálogo da categoria; [[k:<id>]] para uma condecoração
@@ -123,6 +141,53 @@
     return { s, pct, left, ended: left === 0 };
   }
 
+  /* ---------- tesouros e viagens: valores em ouro (data/tesouros.js) ---------- */
+  let TDB = null;
+  function tdb() {
+    const l = D().treasureDB || [];
+    if (!TDB || TDB.l !== l) TDB = { l, by: new Map(l.map(t => [t.n.toLowerCase(), t])) };
+    return TDB;
+  }
+  const tre = n => tdb().by.get(String(n).toLowerCase());
+  const tmid = t => t.v.length > 1 ? (t.v[0] + t.v[1]) / 2 : t.v[0];
+  const GRADES = [1, 1.33, 1.67, 2, 2.5]; // multiplicador do emissário, Grau I a V
+  const COS = ["gold-hoarders", "order-of-souls", "merchant-alliance", "hunters-call", "reapers-bones", "athenas-fortune"];
+  const coName = id => id === "smugglers" ? "Liga dos Contrabandistas" : id === "any" ? "Qualquer companhia" : art(id) ? tt(art(id)) : id;
+  const coLink = id => art(id) ? `<a class="wl" href="#/w/${esc(id)}">${esc(coName(id))}</a>` : esc(coName(id));
+  const fmt = n => Math.round(n).toLocaleString("pt-BR");
+  function lootSum(loot) {
+    let lo = 0, hi = 0;
+    (loot || []).forEach(([n, q]) => { const t = tre(n); if (t) { lo += t.v[0] * q; hi += (t.v[1] || t.v[0]) * q; } });
+    return (lo + hi) / 2;
+  }
+  const lenBars = n => `<span class="lenbar" title="Duração ${n} de 5">${"●".repeat(n || 0)}${"○".repeat(5 - (n || 0))}</span>`;
+  const lootTxt = loot => (loot || []).map(([n, q]) => `${q}× ${esc(gl(n))}`).join(", ");
+  // todas as versões de viagem do site, já com a companhia e o ouro estimado
+  const allVoy = () => (D().articles || []).flatMap(a => (a.voy || []).map(v => Object.assign({ a, co: v.co || a.co, gold: lootSum(v.loot) }, v, { co: v.co || a.co })));
+  function voyTable(a) {
+    return `<section class="voybox"><h2>🗺️ Versões e recompensas</h2>
+      <div class="tablewrap"><table class="table"><thead><tr><th>Jornada e loot</th><th>Nível</th><th>Duração</th><th>Onde</th><th>Ouro estimado</th></tr></thead><tbody>
+      ${a.voy.map(v => `<tr><td><b>${esc(v.n)}</b>${v.co && v.co !== a.co ? ` <span class="tag">${esc(coName(v.co))}</span>` : ""}
+        <br><small class="muted">${lootTxt(v.loot)}${v.note ? " · " + esc(v.note) : ""}</small></td>
+        <td>${v.lv ? v.lv : "—"}</td><td>${lenBars(v.len)}</td><td>${esc(gl(v.dest || ""))}</td><td class="num">~${gold(Math.round(lootSum(v.loot)))}</td></tr>`).join("")}
+      </tbody></table></div>
+      <p class="small muted">Ouro estimado = soma do valor médio de cada tesouro, sem bônus. No Grau V de emissário da mesma companhia, multiplique por 2,5. Nível = nível mínimo na companhia. Duração = as barrinhas do jogo (1 a 5).</p></section>`;
+  }
+  // tabela de tesouros com o ouro em cada grau de emissário (usada em Tesouros e no guia de reputação)
+  function treasureGrid(first) {
+    const KIND = { bau: "Baú", caveira: "Caveira", artefato: "Artefato", caixa: "Caixa / mercadoria", animal: "Animal", explosivo: "Explosivo", peixe: "Peixe troféu",
+      caca: "Caça e pesca", gema: "Gema", contrabando: "Contrabando", ceifador: "Item do Ceifador", lendario: "Lendário", chave: "Chave", outro: "Outro" };
+    const cos = COS.concat(["smugglers", "any"]).filter(c => tdb().l.some(t => t.c === c));
+    const list = tdb().l.slice().sort((x, y) => tmid(y) - tmid(x));
+    return `<div class="filterbar"><input class="search" data-tgq placeholder="Procurar tesouro (português ou inglês)..." autocomplete="off">
+      <div class="chips" role="group" aria-label="Companhia">${cos.map(c => `<button class="chip${c === first ? " active" : ""}" data-tgc="${esc(c)}">${esc(coName(c))}</button>`).join("")}</div></div>
+      <div class="tablewrap"><table class="table tgrid" data-tg="${esc(first)}"><thead><tr><th>Tesouro</th><th>Grau I (base)</th><th>II</th><th>III</th><th>IV</th><th>V</th><th title="Pontos no ranking mensal do emissário (Ledger), no Grau I">Valor de emissário</th></tr></thead><tbody>
+      ${list.map(t => `<tr data-c="${esc(t.c)}" data-q="${esc(norm(t.n + " " + gl(t.n)))}"${t.c === first ? "" : " hidden"}><td><b>${esc(gl(t.n))}</b>${gl(t.n) !== t.n ? `<br><small class="muted">${esc(t.n)}</small>` : ""}<br><small class="muted">${esc(KIND[t.k] || "")}</small></td>
+        ${GRADES.map(m => `<td class="num">${t.v.length > 1 ? `${fmt(t.v[0] * m)}–${fmt(t.v[1] * m)}` : fmt(t.v[0] * m)}</td>`).join("")}<td class="num">${t.e ? fmt(t.e) : "—"}</td></tr>`).join("")}
+      </tbody></table></div>
+      <p class="small muted">Valores em ouro da <a class="wl" href="${wikiUrl("Treasure")}" target="_blank" rel="noopener">wiki</a> (predefinição de cada tesouro). O bônus do grau só vale vendendo para a companhia da sua bandeira. ${tdb().l.length} tesouros.</p>`;
+  }
+
   /* ---------- peças de UI ---------- */
   function thumb(id, fit) {
     return `<div class="thumb${fit === "contain" ? " contain" : ""}">${id ? `<img src="${img(id)}" alt="" loading="lazy" ${IMG_ERR}>` : ""}</div>`;
@@ -178,6 +243,35 @@
           <td>${st === "o" ? '<span class="tag free">oficial</span>' : '<span class="tag warn" title="Segue o padrão oficial, mas ainda não foi visto escrito pela Rare">provável</span>'}</td></tr>`).join("")}
         </tbody></table></div>`;
     },
+    voyRank() {
+      const all = allVoy();
+      return COS.concat(["smugglers"]).map(co => {
+        const l = all.filter(v => v.co === co).sort((x, y) => y.gold - x.gold);
+        if (!l.length) return "";
+        return `<h4>${esc(coName(co))}</h4><div class="tablewrap"><table class="table rank"><thead><tr><th>#</th><th>Jornada</th><th>Nível</th><th>Duração</th><th>Ouro estimado</th><th title="Ouro estimado dividido pelas barrinhas de duração">Rende por ●</th></tr></thead><tbody>
+          ${l.map((v, i) => `<tr${i === 0 ? ' class="top1"' : ""}><td>${i === 0 ? "⭐" : i + 1}</td><td><a class="wl" href="#/w/${esc(v.a.id)}">${esc(v.n)}</a></td><td>${v.lv || "—"}</td>
+            <td>${lenBars(v.len)}</td><td class="num">~${gold(Math.round(v.gold))}</td><td class="num">${fmt(v.gold / (v.len || 1))}</td></tr>`).join("")}
+          </tbody></table></div>`;
+      }).join("") + `<p class="small muted">Calculado com os valores médios dos tesouros, sem emissário. Jornadas com loot variável (cofres, contratos, carga) aparecem pelo valor mínimo garantido.</p>`;
+    },
+    repLevels() {
+      const P = D().promotions || {}, all = allVoy();
+      return COS.map(co => {
+        const promo = P[co] || [], voys = all.filter(v => v.co === co && v.lv);
+        const lvs = [...new Set(promo.map(p => p[0]).concat(voys.map(v => v.lv)).concat(co === "athenas-fortune" ? [] : [15, 50]))].sort((x, y) => x - y);
+        return `<details class="replv"${co === "gold-hoarders" ? " open" : ""}><summary>${esc(coName(co))} <span class="muted small">${promo.length} promoções</span></summary>
+          <div class="tablewrap"><table class="table"><thead><tr><th>Nível</th><th>Promoção (custo)</th><th>O que libera</th></tr></thead><tbody>
+          ${lvs.map(lv => {
+            const p = promo.find(x => x[0] === lv), vs = voys.filter(v => v.lv === lv);
+            const extra = [];
+            if (lv === 15 && co !== "athenas-fortune") extra.push(co === "reapers-bones" ? "Emissário da Reaper's Bones não exige nível" : "<b>Bandeira de emissário</b>");
+            if (lv === 50 && ["gold-hoarders", "order-of-souls", "merchant-alliance"].includes(co)) extra.push("Conta para <b>Pirate Legend</b> (3 companhias no 50)");
+            return `<tr><th>${lv}</th><td>${p ? `<b>${esc(p[1])}</b><br><small class="muted">${gold(p[2])}</small>` : "—"}</td>
+              <td>${[].concat(extra, p ? p[3].map(esc) : [], vs.map(v => `🗺️ <a class="wl" href="#/w/${esc(v.a.id)}">${esc(v.n)}</a>`)).join("<br>") || "—"}</td></tr>`;
+          }).join("")}</tbody></table></div></details>`;
+      }).join("");
+    },
+    treasureGrid: () => treasureGrid("gold-hoarders"),
     pvpNaval: () => pvpList(D().pvpNaval),
     pvpLand: () => pvpList(D().pvpLand)
   };
@@ -215,11 +309,14 @@
     return t.join(" ");
   }
   const cmQ = c => esc(norm(c.n + " " + plainRaw(c.t) + " " + (c.ti || "")));
+  const chk = id => `<button class="cmchk" type="button" data-cmdone="${esc(id)}" aria-pressed="${isDone(id)}" title="Marcar como feita">✓</button>`;
   function cmRow(c, focus) {
-    return `<a class="cmrow${c.rm || c.dc ? " off" : ""}${focus === c.id ? " flash" : ""}" id="cm-${esc(c.id)}" href="#/cond/${esc(c.id)}" data-q="${cmQ(c)}">
-      <span class="cmimg"><img src="${cimg(c.id)}" alt="" loading="lazy" ${IMG_ERR}></span>
-      <span class="cmtxt"><b>${esc(c.n)}</b><small>${plain(c.t)}</small><span class="cmtags">${cmTags(c)}</span></span></a>`;
+    return `<div class="cmrow${c.rm || c.dc ? " off" : ""}${focus === c.id ? " flash" : ""}${isDone(c.id) ? " done" : ""}" id="cm-${esc(c.id)}" data-q="${cmQ(c)}">
+      <a class="cmlink" href="#/cond/${esc(c.id)}"><span class="cmimg"><img src="${cimg(c.id)}" alt="" loading="lazy" ${IMG_ERR}></span>
+      <span class="cmtxt"><b>${esc(c.n)}</b><small>${plain(c.t)}</small><span class="cmtags">${cmTags(c)}</span></span></a>${chk(c.id)}</div>`;
   }
+  const cmShow = () => `<div class="chips cmshow" role="group" aria-label="Mostrar">
+    <button class="chip active" data-cmshow="all">Todas</button><button class="chip" data-cmshow="todo">Faltam</button><button class="chip" data-cmshow="done">Feitas</button></div>`;
   const cmRows = (list, focus) => `<div class="cmlist">${list.map(c => cmRow(c, focus)).join("")}</div>`;
   const cmFilter = what => `<input class="search" data-cmfilter placeholder="Filtrar ${esc(what)}..." autocomplete="off">`;
   const cmCrumbs = (g, s, last) => {
@@ -263,13 +360,15 @@
             <li>No jogo: menu ▸ Reputação ▸ escolha a companhia. A etiqueta <span class="tag">só Aventura</span> marca as que não contam em Mares Personalizados nem em eventos à parte.</li>
           </ul>
         </div>
+        <div class="panel"><div class="row-between"><h2>✅ Meu progresso</h2><span class="muted small">toque no ✓ de cada condecoração para marcar</span></div>
+          ${cmProg(list)}<p class="muted small">Fica salvo neste navegador (o overlay da Steam e o celular guardam cada um o seu).</p></div>
         <div class="filterbar">
           <input class="search" id="cm-q" placeholder="Buscar entre todas as condecorações (nome ou descrição)..." autocomplete="off">
         </div>
         <div id="cm-res"></div>
         <div class="catgrid" id="cm-groups">${groups.map(g => `
           <a class="catcard" href="#/cond/g/${esc(g.id)}">${thumb(g.img)}
-            <div><b>${g.icon} ${esc(gl(g.name))}</b> <span class="tag">${inSec(g.id).length}</span><p>${esc(gl(g.desc))}</p></div></a>`).join("")}
+            <div><b>${g.icon} ${esc(gl(g.name))}</b> <span class="tag">${inSec(g.id).length}</span><p>${esc(gl(g.desc))}</p>${cmProg(inSec(g.id), g.id, "", true)}</div></a>`).join("")}
         </div>
         <p class="sources">Fonte: <a href="${wikiUrl("Commendations")}" target="_blank" rel="noopener">Commendations</a> (seaofthieves.wiki.gg). Descrições traduzidas por nós; os nomes ficam como no jogo.</p>`;
     },
@@ -281,15 +380,16 @@
         ? `<div class="catgrid cmfolders">${g.secs.map(s => { const l = inSec(g.id, s.id); return `
             <a class="catcard" href="${secHref(g.id, s.id)}" data-q="${esc(norm(s.name + " " + l.map(c => c.n).join(" ")))}">
               <div class="thumb contain"><img src="${cimg(l[0].id)}" alt="" loading="lazy" ${IMG_ERR}></div>
-              <div><b>${esc(gl(s.name))}</b> <span class="tag">${l.length}</span><p>${s.yr ? esc(s.yr) : ""}${s.art && art(s.art) ? `${s.yr ? " · " : ""}${esc(tt(art(s.art)))}` : ""}</p></div></a>`; }).join("")}</div>`
+              <div><b>${esc(gl(s.name))}</b> <span class="tag">${l.length}</span><p>${s.yr ? esc(s.yr) : ""}${s.art && art(s.art) ? `${s.yr ? " · " : ""}${esc(tt(art(s.art)))}` : ""}</p>${cmProg(l, g.id, s.id, true)}</div></a>`; }).join("")}</div>`
         : g.secs.map(s => `<h2 class="sect"><a href="${secHref(g.id, s.id)}">${esc(gl(s.name))}</a> <span class="tag">${inSec(g.id, s.id).length}</span></h2>
             ${cmRows(inSec(g.id, s.id))}`).join("");
       return `
         ${cmCrumbs(g)}
         <h1>${g.icon} ${esc(gl(g.name))}</h1>
         <p class="lead">${esc(gl(g.desc))}</p>
+        ${cmProg(inSec(g.id), g.id)}
         ${g.art && art(g.art) ? `<div class="panel">${mini(art(g.art))}</div>` : ""}
-        <div class="filterbar">${cmFilter(g.folders ? "seções" : "condecorações")}</div>
+        <div class="filterbar">${cmFilter(g.folders ? "seções" : "condecorações")}${g.folders ? "" : cmShow()}</div>
         <div data-cmbox>${body}</div>`;
     },
 
@@ -301,8 +401,9 @@
         ${cmCrumbs(g, s)}
         <h1>${g.icon} ${esc(gl(s.name))} ${s.yr ? `<small class="muted">${esc(s.yr)}</small>` : ""}</h1>
         <p class="lead">${inSec(g.id, s.id).length} condecorações de ${esc(gl(g.name))}.</p>
+        ${cmProg(inSec(g.id, s.id), g.id, s.id)}
         ${s.art && art(s.art) ? `<div class="panel"><div class="small muted">Onde fazer</div>${mini(art(s.art))}</div>` : ""}
-        <div class="filterbar">${cmFilter("condecorações")}</div>
+        <div class="filterbar">${cmFilter("condecorações")}${cmShow()}</div>
         <div data-cmbox>${cmRows(inSec(g.id, s.id), focus)}</div>
         ${p || n ? `<nav class="talenav">${p ? `<a href="${secHref(g.id, p.id)}">← ${esc(gl(p.name))}</a>` : "<span></span>"}${n ? `<a href="${secHref(g.id, n.id)}">${esc(gl(n.name))} →</a>` : ""}</nav>` : ""}`;
     },
@@ -324,6 +425,7 @@
               <h1>${esc(c.n)}</h1>
               <p class="artsub">${g.icon} ${esc(gl(g.name))} · ${esc(gl(s.name))}</p>
               <div class="cmtags">${cmTags(c)}</div>
+              <button class="btn cmbigchk" type="button" data-cmdone="${esc(c.id)}" aria-pressed="${isDone(c.id)}"><span class="on">✓ Feita</span><span class="off">☐ Marcar como feita</span></button>
             </div>
           </header>
           <p class="lead">${rich(c.t)}</p>
@@ -361,6 +463,8 @@
           <p class="muted">Wiki de bolso do Sea of Thieves: eventos, lorotas, ilhas e ferramentas para usar durante a partida.</p>
         </section>
 
+        ${favs().length ? `<div class="panel favpanel"><div class="row-between"><h2>⭐ Favoritos</h2><span class="muted small">toque na ★ ao lado do título de uma página para fixar aqui</span></div>
+          <div class="chips">${favList("chip")}</div></div>` : ""}
         <div class="homegrid">
           <a class="panel season-panel" href="#/temporada">
             ${thumb(s.img)}
@@ -409,6 +513,7 @@
       if (cid === "faccoes" && art("upar-faccoes")) extra = `<div class="panel">${mini(art("upar-faccoes"))}</div>`;
       if (cid === "lorotas" && art("lorotas-como-funciona")) extra = `<div class="panel">${mini(art("lorotas-como-funciona"))}</div>`;
       if (cid === "eventos" && art("como-ler-o-ceu")) extra = `<div class="panel">${mini(art("como-ler-o-ceu"))}</div>`;
+      if (cid === "jornadas") extra = `<div class="panel minis">${["melhor-viagem", "niveis-reputacao"].map(art).filter(Boolean).map(mini).join("")}</div>`;
       return `
         ${crumbs(sub ? [{ name: c.name, href: "#/c/" + c.id }, { name: sub.name }] : [{ name: c.name }])}
         <h1>${c.icon} ${esc(sub ? sub.name : c.name)} ${c.alt && !sub ? `<small class="muted">${esc(c.alt)}</small>` : ""}</h1>
@@ -460,7 +565,15 @@
           ${(a.specs || []).length ? `<section class="specbox"><h2>📐 Ficha técnica</h2>
             <div class="tablewrap"><table class="table"><tbody>${a.specs.map(([k, v]) => `<tr><th>${esc(gl(k))}</th><td>${rich(v)}</td></tr>`).join("")}</tbody></table></div>
             ${a.cat !== "ficha" ? `<p class="small muted">Mais números na <a class="wl" href="#/c/ficha">Ficha técnica</a>.</p>` : ""}</section>` : ""}
+          ${(a.voy || []).length ? voyTable(a) : ""}
+          ${a.cat === "faccoes" && inCat("jornadas").some(v => v.co === a.id) ? `<section><h2>🧭 Jornadas desta companhia</h2>
+            <div class="minis">${inCat("jornadas").filter(v => v.co === a.id || (v.voy || []).some(x => x.co === a.id)).map(mini).join("")}</div>
+            <p class="small"><a class="wl" href="#/w/melhor-viagem">Qual jornada upa mais rápido →</a> · <a class="wl" href="#/w/niveis-reputacao">Níveis de reputação →</a></p></section>` : ""}
           ${(a.body || []).map(section).join("")}
+          ${(a.sol || []).length ? `<details class="spoiler"><summary>🔓 Mostrar a solução <span class="muted small">(spoiler)</span></summary>
+            <ol>${a.sol.map(t => `<li>${rich(t)}</li>`).join("")}</ol>
+            ${(a.jr || []).length ? `<h4>📓 Onde estão os diários (condecoração)</h4><ul>${a.jr.map(t => `<li>${rich(t)}</li>`).join("")}</ul>` : ""}
+            <p class="small muted">Resumo baseado nos guias da wiki. Algumas etapas (ilhas e enigmas) mudam de uma partida para outra.</p></details>` : ""}
           ${tipsBox(a.tips)}
           ${nav}
           <div class="clear"></div>
@@ -529,6 +642,65 @@
         <p class="sources">Fonte: <a href="${esc(c.source)}" target="_blank" rel="noopener">seaofthieves.wiki.gg/wiki/Cooking</a></p>`;
     },
 
+    calculadora() {
+      return `
+        ${crumbs([{ name: "Calculadora de entrega" }])}
+        <h1>🧮 Calculadora de entrega</h1>
+        <p class="lead">Marque o que está no navio e veja quanto vai render no outpost, com o bônus do emissário. Fica salvo neste navegador.</p>
+        <div class="calc" id="calc">
+          <div class="panel calcset">
+            <label>Bandeira de emissário <select id="calc-co"><option value="">Nenhuma</option>${COS.map(c => `<option value="${esc(c)}">${esc(coName(c))}</option>`).join("")}</select></label>
+            <div class="chips" role="group" aria-label="Grau">${GRADES.map((m, i) => `<button class="chip" data-grade="${i + 1}">Grau ${ROMAN[i]}</button>`).join("")}</div>
+            <div class="chips" role="group" aria-label="Evento">
+              <button class="chip" data-ev="1">Sem evento</button><button class="chip" data-ev="1.5">Gold Rush +50%</button><button class="chip" data-ev="2">Gold &amp; Glory +100%</button></div>
+          </div>
+          <div class="panel calctot" id="calc-tot"></div>
+          <div class="panel">
+            <h2>Adicionar tesouro</h2>
+            <input class="search" id="calc-q" placeholder="Digite o nome (ex.: baú do capitão, villainous, diamonds)..." autocomplete="off">
+            <div class="calcres" id="calc-res"></div>
+          </div>
+          <div class="panel"><div class="row-between"><h2>⛵ No navio</h2><button class="btn ghost" data-calcclear>Esvaziar</button></div><div id="calc-list"></div></div>
+        </div>
+        ${tipsBox(["O bônus do grau só vale para o tesouro da companhia da sua bandeira. Com a bandeira do Ceifador o bônus vale para tudo que você vende na Reaper's Hideout (verificar).",
+          "Os valores mudam um pouco a cada venda (o jogo sorteia entre o mínimo e o máximo). O total mostra a faixa e a média.",
+          "Valores da wiki; veja a tabela completa em [[c-tesouros|Tesouros]]."])}`;
+    },
+
+    mapa() {
+      const L = D().islandsDB || [];
+      const REG = { shores: "Shores of Plenty", ancient: "Ancient Isles", wilds: "The Wilds", roar: "Devil's Roar" };
+      const types = [...new Set(L.map(x => x.t))];
+      const col = g => g.charCodeAt(0) - 65, row = g => Number(g.split("-")[1]) - 1;
+      const per = {};
+      const dots = L.map((x, i) => {
+        const k = x.g, n = per[k] = (per[k] || 0) + 1;
+        const cx = col(x.g) * 30 + 15 + (n - 1) * 7 - (n > 1 ? 3 : 0), cy = row(x.g) * 30 + 15 + (n - 1) * 5;
+        return `<a href="${x.id ? "#/w/" + esc(x.id) : "#/mapa/" + encodeURIComponent(x.n)}" data-i="${i}" class="dot r-${esc(x.r)}${/Outpost|Seapost/.test(x.t) ? " big" : ""}" data-t="${esc(x.t)}">
+          <circle cx="${cx}" cy="${cy}" r="${/Outpost|Seapost/.test(x.t) ? 7 : /grande|Fort|Fortaleza|Guarni/.test(x.t) ? 6 : 4.5}"><title>${esc(gl(x.n))} · ${esc(x.g)} · ${esc(x.t)}</title></circle></a>`;
+      }).join("");
+      const letters = Array.from({ length: 26 }, (_, i) => String.fromCharCode(65 + i));
+      return `
+        ${crumbs([{ name: "Mapa das ilhas" }])}
+        <h1>🗺️ Mapa das ilhas</h1>
+        <p class="lead">Os ${L.length} locais do mar com a coordenada da grade do jogo. Toque num ponto para ver o nome; os que têm página abrem o artigo. O desenho é um esquema da grade, não o mapa pintado do jogo.</p>
+        <div class="filterbar"><input class="search" id="map-q" placeholder="Procurar ilha ou coordenada (ex.: Crescent, F-7)..." autocomplete="off">
+          <div class="chips" role="group" aria-label="Tipo"><button class="chip active" data-mt="">Todos</button>${types.map(t => `<button class="chip" data-mt="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>
+        <div class="maplegend">${Object.entries(REG).map(([k, v]) => `<span><i class="r-${k}"></i>${esc(gl(v))}</span>`).join("")}<span><i class="big"></i>Outpost / Seapost</span></div>
+        <div class="mapwrap"><svg class="seamap" viewBox="-22 -22 812 812" role="img" aria-label="Grade do mapa">
+          ${letters.map((l, i) => `<text x="${i * 30 + 15}" y="-8" class="gl">${l}</text>`).join("")}
+          ${letters.map((_, i) => `<text x="-12" y="${i * 30 + 19}" class="gl">${i + 1}</text>`).join("")}
+          ${letters.map((_, i) => `<line x1="${i * 30}" y1="0" x2="${i * 30}" y2="780"/><line x1="0" y1="${i * 30}" x2="780" y2="${i * 30}"/>`).join("")}
+          <rect x="0" y="0" width="780" height="780" fill="none"/>
+          ${dots}</svg>
+          <div class="mapinfo" id="map-info"><span class="muted">Toque num ponto do mapa.</span></div></div>
+        <div class="tablewrap"><table class="table" id="map-tab"><thead><tr><th>Local</th><th>Coordenada</th><th>Região</th><th>Tipo</th></tr></thead><tbody>
+          ${L.slice().sort((a, b) => a.n.localeCompare(b.n)).map(x => `<tr data-q="${esc(norm(x.n + " " + gl(x.n) + " " + x.g + " " + x.t))}" data-t="${esc(x.t)}" id="mp-${esc(norm(x.n).replace(/[^a-z0-9]+/g, "-"))}">
+            <td>${x.id ? `<a class="wl" href="#/w/${esc(x.id)}">${esc(gl(x.n))}</a>` : `<b>${esc(gl(x.n))}</b>`}</td><td><b>${esc(x.g)}</b></td><td>${esc(gl(REG[x.r] || x.r))}</td><td>${esc(x.t)}</td></tr>`).join("")}
+        </tbody></table></div>
+        <p class="sources">Fonte: <a href="${wikiUrl("Islands")}" target="_blank" rel="noopener">Islands</a> e <a href="${wikiUrl("Locations")}" target="_blank" rel="noopener">Locations</a> (seaofthieves.wiki.gg)</p>`;
+    },
+
     notFound() {
       return `${crumbs([{ name: "Não encontrado" }])}<h1>Página não encontrada</h1>
         <p>Esse link não existe (ainda). Use a busca lá em cima ou volte ao <a class="wl" href="#/">início</a>.</p>`;
@@ -537,17 +709,14 @@
 
   function treasureTables() {
     const d = D();
-    const fac = f => art(f) ? `<a class="wl" href="#/w/${esc(f)}">${esc(tt(art(f)))}</a>` : esc(f);
     return `
       <div class="panel">
         <h2>Raridade (do menor pro maior)</h2>
         <ol class="tiers">${d.treasureTiers.map(t => `<li><b>${esc(t.name)}</b> <span class="muted">${esc(t.note)}</span></li>`).join("")}</ol>
       </div>
       <div class="panel">
-        <h2>Itens e valores base</h2>
-        <div class="tablewrap"><table class="table"><thead><tr><th>Item</th><th>Vende para</th><th>Ouro</th></tr></thead><tbody>
-        ${d.treasures.map(t => `<tr><td>${t.id && art(t.id) ? `<a class="wl" href="#/w/${esc(t.id)}">${esc(t.name)}</a>` : esc(t.name)} ${confTag(t.conf)}${t.use ? `<br><small class="muted">${esc(t.use)}</small>` : ""}</td><td>${fac(t.faction)}</td><td>${gold(t.gold)}</td></tr>`).join("")}
-        </tbody></table></div>
+        <div class="row-between"><h2>Valores de todos os tesouros</h2><a class="wl small" href="#/calculadora">🧮 calculadora de entrega →</a></div>
+        ${treasureGrid("gold-hoarders")}
       </div>
       ${tipsBox(d.treasureTips)}`;
   }
@@ -679,6 +848,11 @@
     for (const [id, it] of Object.entries(D().passItems || {})) {
       if (norm(it.name).includes(q) || norm(it.pt).includes(q)) res.push({ reward: id, it, score: 1.5 });
     }
+    for (const x of D().islandsDB || []) {
+      if (x.id) continue; // já aparece como artigo
+      const n = norm(x.n + " " + gl(x.n));
+      if (n.includes(q) || norm(x.g) === q) res.push({ isl: x, score: n.startsWith(q) ? 1.6 : 1.1 });
+    }
     for (const c of cmIndex().list) {
       const n = norm(c.n);
       if (n.startsWith(q)) res.push({ cm: c, score: 1.8 });
@@ -697,6 +871,8 @@
         ? `<a href="#/${r.tool}" class="${i ? "" : "first"}"><span class="qi">${TOOLS[r.tool].icon}</span><span><b>${esc(TOOLS[r.tool].name)}</b><small>Ferramenta</small></span></a>`
         : r.reward
         ? `<a href="#/temporada/${esc(r.reward)}" class="${i ? "" : "first"}">${thumb(r.it.img, "contain")}<span><b>${esc(r.it.name)}</b><small>Passe da temporada${r.it.pt ? " · " + esc(r.it.pt) : ""}</small></span></a>`
+        : r.isl
+        ? `<a href="#/mapa/${encodeURIComponent(r.isl.n)}" class="${i ? "" : "first"}"><span class="qi">🗺️</span><span><b>${esc(gl(r.isl.n))}</b><small>${esc(r.isl.t)} · ${esc(r.isl.g)}</small></span></a>`
         : r.cm
         ? `<a href="#/cond/${esc(r.cm.id)}" class="${i ? "" : "first"}"><div class="thumb contain"><img src="${cimg(r.cm.id)}" alt="" loading="lazy" ${IMG_ERR}></div><span><b>${esc(r.cm.n)}</b><small>Condecoração · ${esc(gl((cgroup(r.cm.g) || {}).name || ""))}</small></span></a>`
         : `<a href="#/w/${esc(r.a.id)}" class="${i ? "" : "first"}">${thumb(r.a.img, r.a.imgFit)}<span><b>${esc(tt(r.a))}</b><small>${esc((cat(r.a.cat) || {}).name || "")}${subT(r.a) ? " · " + esc(subT(r.a)) : ""}</small></span></a>`).join("")
@@ -708,7 +884,7 @@
     input.addEventListener("keydown", e => {
       if (e.key === "Enter" && results[0]) {
         const r0 = results[0];
-        location.hash = r0.tool ? "#/" + r0.tool : r0.reward ? "#/temporada/" + r0.reward : r0.cm ? "#/cond/" + r0.cm.id : "#/w/" + r0.a.id;
+        location.hash = r0.tool ? "#/" + r0.tool : r0.reward ? "#/temporada/" + r0.reward : r0.isl ? "#/mapa/" + encodeURIComponent(r0.isl.n) : r0.cm ? "#/cond/" + r0.cm.id : "#/w/" + r0.a.id;
         input.value = ""; close(); input.blur();
       }
       if (e.key === "Escape") { input.value = ""; close(); input.blur(); }
@@ -732,9 +908,9 @@
       : (c.subs || []).filter(s => inCat(c.id, s.id).length).map(s => link(`#/c/${c.id}/${s.id}`, esc(s.name), curSub === s.id)).join("");
     $("#side").innerHTML = `
       ${link("#/", "🧭 Início", route.view === "home")}
+      ${favs().length ? `<div class="sidehead">Favoritos</div><div class="sidefav">${favList("")}</div>` : ""}
       <div class="sidehead">Ferramentas</div>
-      ${link("#/cozinha", "🍳 Cozinha", route.view === "cozinha")}
-      ${link("#/temporada", "🏴 Temporada", route.view === "temporada")}
+      ${Object.entries(TOOLS).map(([id, t]) => link("#/" + id, `${t.icon} ${esc(t.name)}`, route.view === id)).join("")}
       <div class="sidehead">Wiki</div>
       ${(D().categories || []).map(c => `
         ${link(catHref(c), `${c.icon} ${esc(c.name)} <span class="count">${catCount(c)}</span>`, cur === c.id && !curSub && (route.view === "category" || route.view === "cond"))}
@@ -780,6 +956,7 @@
     const a = r.art && art(r.art), cm = r.id && comm(r.id), cg = r.g && cgroup(r.g);
     document.title = (a ? tt(a) : cm ? cm.n : cg ? gl((csec(cg, r.s) || cg).name) : r.view === "cond" ? "Condecorações"
       : r.cat && cat(r.cat) ? cat(r.cat).name : TOOLS[r.view] ? TOOLS[r.view].name : "Início") + " · Guia do Pirata";
+    favStar();
     document.body.classList.remove("nav-open");
     if (keepScroll !== true) window.scrollTo(0, 0);
     if (r.arg && keepScroll !== true) setTimeout(() => goTo("rw-" + r.arg, true), 50); // #/temporada/<recompensa>
@@ -800,11 +977,14 @@
     if (cq) { cq.addEventListener("input", drawCatList); drawCatList(); }
     // condecorações: filtro da página (esconde linhas/pastas) e busca geral no índice
     const cf = $("[data-cmfilter]", main), cbox = $("[data-cmbox]", main);
-    if (cf && cbox) cf.addEventListener("input", () => {
-      const q = norm(cf.value).trim();
-      cbox.querySelectorAll("[data-q]").forEach(el => { el.hidden = !!q && !el.dataset.q.includes(q); });
-      cbox.querySelectorAll("h2.sect").forEach(h => { const l = h.nextElementSibling; h.hidden = !!l && ![...l.children].some(x => !x.hidden); });
-    });
+    if (cf && cbox) {
+      cf.addEventListener("input", cmApply);
+      main.querySelectorAll("[data-cmshow]").forEach(b => b.addEventListener("click", () => {
+        main.querySelectorAll("[data-cmshow]").forEach(x => x.classList.toggle("active", x === b));
+        cbox.dataset.show = b.dataset.cmshow;
+        cmApply();
+      }));
+    }
     const glq = $("[data-glq]", main);
     if (glq) glq.addEventListener("input", () => {
       const q = norm(glq.value).trim();
@@ -818,6 +998,21 @@
       const hits = cmIndex().list.filter(c => cmQ(c).includes(esc(q)));
       res.innerHTML = `<p class="muted small">${hits.length} encontrada${hits.length === 1 ? "" : "s"}${hits.length > 80 ? " (mostrando 80)" : ""}</p>` + cmRows(hits.slice(0, 80));
     });
+    // tabela de tesouros: companhia (chips) ou busca em todas
+    const tg = $(".tgrid", main), tq = $("[data-tgq]", main);
+    if (tg && tq) {
+      const apply = () => {
+        const v = norm(tq.value).trim();
+        tg.querySelectorAll("tbody tr").forEach(tr => { tr.hidden = v.length >= 2 ? !tr.dataset.q.includes(v) : tr.dataset.c !== tg.dataset.tg; });
+      };
+      tq.addEventListener("input", apply);
+      main.querySelectorAll("[data-tgc]").forEach(b => b.addEventListener("click", () => {
+        main.querySelectorAll("[data-tgc]").forEach(x => x.classList.toggle("active", x === b));
+        tg.dataset.tg = b.dataset.tgc; tq.value = ""; apply();
+      }));
+    }
+    if ($("#calc", main)) calcInit();
+    if ($(".seamap", main)) mapInit();
     // passe: botões que descem até a descrição (e voltam para o nível)
     main.querySelectorAll("[data-goto]").forEach(b => b.addEventListener("click", () => goTo(b.dataset.goto)));
     main.querySelectorAll("[data-pf]").forEach(b => b.addEventListener("click", () => {
@@ -830,6 +1025,128 @@
       try { localStorage.setItem(LV_KEY, String(n)); } catch (e) { /* sem storage: só não lembra */ }
       main.querySelectorAll(".lvl").forEach(c => c.classList.toggle("got", Number(c.id.slice(3)) <= n));
     });
+  }
+
+  // filtro das listas de condecorações: texto + "Todas / Faltam / Feitas"
+  function cmApply() {
+    const main = $("#view"), cf = $("[data-cmfilter]", main), cbox = $("[data-cmbox]", main);
+    if (!cf || !cbox) return;
+    const q = norm(cf.value).trim(), show = cbox.dataset.show || "all";
+    cbox.querySelectorAll("[data-q]").forEach(el => {
+      const d = el.classList.contains("done");
+      el.hidden = (!!q && !el.dataset.q.includes(q)) || (show === "todo" && d) || (show === "done" && !d);
+    });
+    cbox.querySelectorAll("h2.sect").forEach(h => { const l = h.nextElementSibling; h.hidden = !!l && ![...l.children].some(x => !x.hidden); });
+  }
+  function toggleDone(id) {
+    const on = !isDone(id);
+    setDone(id, on);
+    const main = $("#view");
+    main.querySelectorAll(`[data-cmdone="${CSS.escape(id)}"]`).forEach(b => b.setAttribute("aria-pressed", on));
+    const row = document.getElementById("cm-" + id);
+    if (row) row.classList.toggle("done", on);
+    main.querySelectorAll(".cmprog").forEach(el => { el.outerHTML = cmProg(inSec(el.dataset.g, el.dataset.s), el.dataset.g, el.dataset.s, el.classList.contains("small")); });
+    cmApply();
+  }
+
+  /* ---------- calculadora de entrega ---------- */
+  const CALC_KEY = "sotguia.calc";
+  function calcInit() {
+    const main = $("#view");
+    const st = Object.assign({ items: {}, co: "", grade: 1, ev: 1 }, load(CALC_KEY, {}));
+    const mult = t => (st.co && (t.c === st.co || st.co === "reapers-bones") ? GRADES[st.grade - 1] : 1) * st.ev;
+    const saveSt = () => save(CALC_KEY, st);
+    function draw() {
+      $("#calc-co", main).value = st.co;
+      main.querySelectorAll("[data-grade]").forEach(b => { b.classList.toggle("active", Number(b.dataset.grade) === st.grade); b.disabled = !st.co; });
+      main.querySelectorAll("[data-ev]").forEach(b => b.classList.toggle("active", Number(b.dataset.ev) === st.ev));
+      const rows = Object.entries(st.items).map(([n, q]) => ({ t: tre(n), q })).filter(r => r.t && r.q > 0);
+      let lo = 0, hi = 0, cnt = 0;
+      const by = {};
+      rows.forEach(({ t, q }) => { const m = mult(t); lo += t.v[0] * m * q; hi += (t.v[1] || t.v[0]) * m * q; cnt += q; by[t.c] = (by[t.c] || 0) + tmid(t) * m * q; });
+      $("#calc-tot", main).innerHTML = `<div class="calcbig"><small>Total estimado</small><b>${gold(Math.round((lo + hi) / 2))}</b>
+        <span class="muted small">${cnt} ${cnt === 1 ? "item" : "itens"} · faixa ${fmt(lo)}–${fmt(hi)}</span></div>
+        ${Object.keys(by).length ? `<div class="calcby">${Object.entries(by).sort((a, b) => b[1] - a[1]).map(([c, v]) => `<span><b>${esc(coName(c))}</b> ${fmt(v)}</span>`).join("")}</div>` : ""}`;
+      $("#calc-list", main).innerHTML = rows.length ? `<div class="tablewrap"><table class="table"><tbody>${rows.sort((a, b) => tmid(b.t) * b.q - tmid(a.t) * a.q).map(({ t, q }) => `
+        <tr><td><b>${esc(gl(t.n))}</b><br><small class="muted">${esc(coName(t.c))}${mult(t) !== 1 ? ` · ×${String(mult(t)).replace(".", ",")}` : ""}</small></td>
+        <td class="calcq"><button class="qbtn" data-qd="${esc(t.n)}" aria-label="Tirar um">−</button><b>${q}</b><button class="qbtn" data-qa="${esc(t.n)}" aria-label="Pôr mais um">+</button></td>
+        <td class="num">${fmt(tmid(t) * mult(t) * q)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="muted">Nada no navio ainda. Procure um tesouro acima.</p>';
+    }
+    function search() {
+      const q = norm($("#calc-q", main).value).trim();
+      const l = tdb().l.filter(t => !q ? ["Captain's Chest", "Marauder's Chest", "Seafarer's Chest", "Castaway's Chest", "Villainous Bounty Skull", "Hateful Bounty Skull", "Chest of Legends", "Reaper's Bounty", "Crate of Immaculate Diamonds", "Cradle of Virtue"].includes(t.n)
+        : norm(t.n + " " + gl(t.n)).includes(q))
+        .sort((x, y) => !q ? 0 : (norm(y.n).startsWith(q) || norm(gl(y.n)).startsWith(q)) - (norm(x.n).startsWith(q) || norm(gl(x.n)).startsWith(q))).slice(0, 14);
+      $("#calc-res", main).innerHTML = l.map(t => `<button class="calcadd" data-qa="${esc(t.n)}"><span><b>${esc(gl(t.n))}</b><small>${esc(coName(t.c))} · ${t.v.length > 1 ? fmt(t.v[0]) + "–" + fmt(t.v[1]) : fmt(t.v[0])}</small></span><i>+</i></button>`).join("") || '<p class="muted">Nada encontrado.</p>';
+    }
+    $("#calc-co", main).addEventListener("change", e => { st.co = e.target.value; saveSt(); draw(); });
+    $("#calc-q", main).addEventListener("input", search);
+    main.querySelector("#calc").addEventListener("click", e => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      if (b.dataset.grade) st.grade = Number(b.dataset.grade);
+      else if (b.dataset.ev) st.ev = Number(b.dataset.ev);
+      else if (b.dataset.qa) st.items[b.dataset.qa] = (st.items[b.dataset.qa] || 0) + 1;
+      else if (b.dataset.qd) { st.items[b.dataset.qd] = (st.items[b.dataset.qd] || 0) - 1; if (st.items[b.dataset.qd] <= 0) delete st.items[b.dataset.qd]; }
+      else if ("calcclear" in b.dataset) st.items = {};
+      else return;
+      saveSt(); draw();
+    });
+    search(); draw();
+  }
+
+  /* ---------- mapa: busca, filtro por tipo e ponto em destaque ---------- */
+  function mapInit() {
+    const main = $("#view"), L = D().islandsDB || [], q = $("#map-q", main);
+    let type = "";
+    const show = x => `<b>${esc(gl(x.n))}</b> · <b class="gold">${esc(x.g)}</b> · ${esc(x.t)}${x.id ? ` · <a class="wl" href="#/w/${esc(x.id)}">abrir página →</a>` : ""}`;
+    function apply() {
+      const v = norm(q.value).trim();
+      main.querySelectorAll(".seamap .dot").forEach(a => {
+        const x = L[a.dataset.i], hit = (!type || x.t === type) && (!v || norm(x.n + " " + gl(x.n) + " " + x.g).includes(v));
+        a.classList.toggle("dim", !hit);
+      });
+      main.querySelectorAll("#map-tab tbody tr").forEach(tr => { tr.hidden = (type && tr.dataset.t !== type) || (v && !tr.dataset.q.includes(v)); });
+    }
+    q.addEventListener("input", apply);
+    main.querySelectorAll("[data-mt]").forEach(b => b.addEventListener("click", () => {
+      main.querySelectorAll("[data-mt]").forEach(x => x.classList.toggle("active", x === b)); type = b.dataset.mt; apply();
+    }));
+    main.querySelectorAll(".seamap .dot").forEach(a => a.addEventListener("click", e => {
+      const x = L[a.dataset.i];
+      main.querySelectorAll(".seamap .dot.on").forEach(d => d.classList.remove("on"));
+      a.classList.add("on");
+      $("#map-info", main).innerHTML = show(x);
+      e.preventDefault(); // o toque mostra o nome; o link para a página fica no texto embaixo do mapa
+    }));
+    const r = parse();
+    if (r && r.arg) { q.value = r.arg; apply(); const i = L.findIndex(x => x.n === r.arg); if (i >= 0) { $("#map-info", main).innerHTML = show(L[i]); main.querySelector(`.dot[data-i="${i}"]`).classList.add("on"); } }
+  }
+
+  /* ---------- favoritos: estrela ao lado do título de qualquer página ---------- */
+  const FAV_KEY = "sotguia.favs";
+  const favs = () => load(FAV_KEY, []);
+  const isFav = h => favs().some(f => f.h === h);
+  function toggleFav(h, t) {
+    const l = favs(), i = l.findIndex(f => f.h === h);
+    if (i >= 0) l.splice(i, 1); else l.push({ h, t });
+    save(FAV_KEY, l);
+    return i < 0;
+  }
+  function favStar() {
+    const h1 = $("#view h1"), h = location.hash || "#/";
+    if (!h1 || h === "#/" || document.body.dataset.view === "notFound" || $("#view .favbtn")) return;
+    const t = document.title.replace(/ · Guia do Pirata$/, "");
+    h1.insertAdjacentHTML("beforeend", ` <button class="favbtn" type="button" data-fav="${esc(h)}" data-favt="${esc(t)}" aria-pressed="${isFav(h)}" title="Favoritar esta página">★</button>`);
+  }
+  const favList = cls => favs().map(f => `<a class="${cls}" href="${esc(f.h)}">⭐ ${esc(f.t)}</a>`).join("");
+
+  /* ---------- modo compacto (para a janela pequena do overlay da Steam) ---------- */
+  const COMPACT_KEY = "sotguia.compact";
+  function setCompact(on) {
+    document.body.classList.toggle("compact", on);
+    const b = $("#compact");
+    if (b) { b.setAttribute("aria-pressed", on); b.title = on ? "Sair do modo compacto" : "Modo compacto (bom para o overlay)"; }
   }
 
   let shownVersion = null;
@@ -847,6 +1164,14 @@
     window.addEventListener("hashchange", () => route());
     $("#sync").addEventListener("click", () => window.SOT_UPDATER.check());
     $("#menu").addEventListener("click", () => document.body.classList.toggle("nav-open"));
+    setCompact(load(COMPACT_KEY, false));
+    $("#compact").addEventListener("click", () => { const on = !document.body.classList.contains("compact"); save(COMPACT_KEY, on); setCompact(on); });
+    $("#view").addEventListener("click", e => {
+      const d = e.target.closest("[data-cmdone]");
+      if (d) { e.preventDefault(); toggleDone(d.dataset.cmdone); return; }
+      const f = e.target.closest("[data-fav]");
+      if (f) { f.setAttribute("aria-pressed", toggleFav(f.dataset.fav, f.dataset.favt)); renderSide(parse() || { view: "home" }); }
+    });
     $("#scrim").addEventListener("click", () => document.body.classList.remove("nav-open"));
     wireSearch();
     window.SOT_TIMERS.mount($("#dock-list"), true);
@@ -862,7 +1187,25 @@
     renderStatus(window.SOT_UPDATER.state);
     route();
     window.SOT_UPDATER.start();
+    if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+    checkBuild();
+    setInterval(checkBuild, 10 * 60000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) checkBuild(); });
+    $("#newver-go").addEventListener("click", () => location.reload());
   }
+
+  // versão nova publicada? (version.json sem cache) -> mostra a faixa "Atualizar agora"
+  let builtAt = Date.now();
+  function checkBuild() {
+    fetch("version.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(v => {
+      if (!v || !v.build || v.build === window.SOT_BUILD) return;
+      // logo depois de abrir, recarrega sozinho; com o site já em uso, só avisa
+      if (Date.now() - builtAt < 8000 && !sessionStorageGet("sotguia.reloaded")) { sessionStorageSet("sotguia.reloaded", v.build); location.reload(); return; }
+      $("#newver").hidden = false;
+    }).catch(() => { /* sem internet: segue com o que tem */ });
+  }
+  function sessionStorageGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function sessionStorageSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* ignora */ } }
 
   document.addEventListener("DOMContentLoaded", init);
 })();
